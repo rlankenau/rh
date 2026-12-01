@@ -5,10 +5,37 @@
 <h2>The idea in a 2 × 2 table of numbers</h2>
 <p>Before any circles, here is what “a trace computed two ways” means in the smallest case. Take the matrix</p>
 <p class="note">$$A \;=\; \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$$</p>
-<ul>
-  <li><b>First way: add the diagonal.</b> The entries from top left to bottom right are 3 and 3. Their sum is 6. This number is called the trace of \(A\).</li>
-  <li><b>Second way: add the eigenvalues.</b> An eigenvector is a vector that \(A\) only stretches. Here \(A\) sends \((1, 1)\) to \((4, 4)\), which is 4 times \((1, 1)\), and sends \((1, -1)\) to \((2, -2)\), which is 2 times \((1, -1)\). The stretch factors 4 and 2 are the eigenvalues. Their sum is also 6.</li>
-</ul>
+<p><b>First way: add the diagonal.</b> The entries from top left to bottom right are 3 and 3. Their sum is 6. This number is called the trace of \(A\).</p>
+<p>The second way needs one thing first: what a matrix does.</p>
+
+<h3>What a matrix does to a vector</h3>
+<p>A vector here is a pair of numbers \((x, y)\), drawn as an arrow from the origin to the point \((x, y)\). A matrix is a rule that turns one vector into another. The rule is: each row of the matrix produces one entry of the answer. Multiply the row's entries by \(x\) and \(y\), in order, and add.</p>
+<p class="note">$$\begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} \;=\; \begin{pmatrix} 3\cdot x + 1\cdot y \\ 1\cdot x + 3\cdot y \end{pmatrix} \qquad \begin{array}{l}\leftarrow \text{from the first row, } 3 \text{ and } 1 \\ \leftarrow \text{from the second row, } 1 \text{ and } 3\end{array}$$</p>
+<p>Four examples, with every multiplication written out:</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Vector in</th><th>First row: 3·x + 1·y</th><th>Second row: 1·x + 3·y</th><th>Vector out</th><th>What happened</th></tr></thead>
+  <tbody>
+    <tr><td>\((1, 0)\)</td><td>3·1 + 1·0 = 3</td><td>1·1 + 3·0 = 1</td><td>\((3, 1)\)</td><td>Longer, and turned: \((3, 1)\) is not a multiple of \((1, 0)\).</td></tr>
+    <tr><td>\((2, 1)\)</td><td>3·2 + 1·1 = 7</td><td>1·2 + 3·1 = 5</td><td>\((7, 5)\)</td><td>Longer, and turned a little: \((7, 5)\) is not a multiple of \((2, 1)\).</td></tr>
+    <tr><td>\((1, 1)\)</td><td>3·1 + 1·1 = 4</td><td>1·1 + 3·1 = 4</td><td>\((4, 4)\)</td><td>Not turned at all: \((4, 4) = 4 \cdot (1, 1)\).</td></tr>
+    <tr><td>\((1, -1)\)</td><td>3·1 + 1·(−1) = 2</td><td>1·1 + 3·(−1) = −2</td><td>\((2, -2)\)</td><td>Not turned at all: \((2, -2) = 2 \cdot (1, -1)\).</td></tr>
+  </tbody>
+</table></div>
+<p>Most vectors come out pointing in a new direction. A few special ones come out pointing the way they went in, only longer or shorter. Those are the eigenvectors of the matrix, and the factor by which each is stretched is its eigenvalue. For this matrix the eigenvectors are \((1, 1)\), with eigenvalue 4, and \((1, -1)\), with eigenvalue 2.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>what the matrix does to a vector, for every direction</small></div>
+  <div class="ctl">
+    <label>Direction of the vector in <input type="range" id="an" min="0" max="360" step="1" value="20"><output id="anv"></output></label>
+    <button type="button" class="play" id="playA">▶ Play</button>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>the vector in, of length 1</span><span><i style="background:var(--s2)"></i>the vector out</span><span>dashed lines: the two directions that are not turned</span></div>
+  <div class="tw"><div class="plot"><svg id="svM" viewBox="0 0 640 400" role="img" aria-label="A vector and the result of applying the matrix to it, drawn as arrows in the plane"></svg></div></div>
+  <div class="readout" id="rm"></div>
+  <figcaption>Turn the blue arrow through every direction. The orange arrow is what the matrix makes of it, computed by the row rule. Usually the two arrows point different ways. At 45° and 225° they line up and the orange one is 4 times as long; at 135° and 315° they line up and it is 2 times as long. Those four positions lie on the two dashed lines: the directions of \((1, 1)\) and \((1, -1)\).</figcaption>
+</figure>
+
+<p><b>Second way: add the eigenvalues.</b> The stretch factors are 4 and 2. Their sum is 6, the same number as the sum of the diagonal.</p>
 <p>The two sums are equal for every square matrix. The diagonal can be read straight off the table. The eigenvalues say how the matrix acts. A trace formula is this same equality for an operator that acts on functions, where “the table” has infinitely many rows. The rest of the chapter builds one such operator slowly, in six steps, and computes its trace both ways.</p>
 
 <div class="practice" id="prT">
@@ -23,7 +50,7 @@
 </div>
 
 <h2>Where the eigenvectors came from</h2>
-<p>The vectors \((1, 1)\) and \((1, -1)\) were handed over above. Here is how to find them for any 2 × 2 matrix. There are two stages: first the eigenvalues, then the vectors.</p>
+<p>The vectors \((1, 1)\) and \((1, -1)\) turned up above by trying directions. Here is how to compute them for any 2 × 2 matrix, without trying. There are two stages: first the eigenvalues, then the vectors.</p>
 <h3>Stage 1. The eigenvalues</h3>
 <p>An eigenvector is a nonzero vector \(v\) with \(Av = \lambda v\) for some number \(\lambda\). Move everything to one side: \((A - \lambda I)\,v = 0\), where \(I\) is the identity matrix, so \(A - \lambda I\) is \(A\) with \(\lambda\) subtracted from both diagonal entries. A matrix sends some nonzero vector to zero exactly when its determinant is 0. For</p>
 <p class="note">$$A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}: \qquad \det(A - \lambda I) \;=\; (a - \lambda)(d - \lambda) - bc \;=\; \lambda^{2} - (a + d)\,\lambda + (ad - bc) \;=\; 0$$</p>
@@ -58,7 +85,7 @@
 <p>It is easiest to see on a logarithmic scale. In the coordinate \(u = \ln t\), multiplying by \(\gamma\) is a step of length \(\ln\gamma\) to the right. The line is cut into equal pieces of length \(\ln\gamma\), and all the pieces are laid on top of one another. The circle has circumference \(\ln\gamma\).</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.1 <small>one point of the circle, and all the numbers that are that point</small></div>
+  <div class="title">Lab @@n@@.2 <small>one point of the circle, and all the numbers that are that point</small></div>
   <div class="ctl">
     <label>γ <input type="range" id="g1" min="1.3" max="4" step="0.01" value="2"><output id="g1v"></output></label>
     <label>t <input type="range" id="t1" min="-1.6" max="3" step="0.01" value="1.61"><output id="t1v"></output></label>
@@ -86,7 +113,7 @@
 <p>Why exactly these values of \(s\)? Because \(x^{-s}\) must not change when \(x\) is replaced by \(\gamma x\). That replacement multiplies it by \(\gamma^{-s}\), so one needs \(\gamma^{s} = 1\), which happens exactly when \(s\ln\gamma\) is a whole multiple of \(2\pi i\). (Exercise 2.)</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.2 <small>a pure tone, and a bump built out of tones</small></div>
+  <div class="title">Lab @@n@@.3 <small>a pure tone, and a bump built out of tones</small></div>
   <div class="ctl">
     <label>γ <input type="range" id="g2" min="1.3" max="4" step="0.01" value="2"><output id="g2v"></output></label>
     <label>Tone number m <input type="range" id="m2" min="0" max="6" step="1" value="2"><output id="m2v"></output></label>
@@ -111,7 +138,7 @@
 <p>A tone goes in, and the same tone comes out, multiplied by a number. So every pure tone is an eigenvector of \(A(\varphi)\), just as \((1, 1)\) was for the matrix. Because it is a function, it is usually called an eigenfunction. The number is its eigenvalue. In the picture, multiplying a wave by a complex number changes its height and slides it sideways, and does nothing else.</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.3 <small>blurring a tone gives the same tone; blurring anything else changes its shape</small></div>
+  <div class="title">Lab @@n@@.4 <small>blurring a tone gives the same tone; blurring anything else changes its shape</small></div>
   <div class="ctl">
     <label>Input <select id="f3"><option value="0" selected>a pure tone</option><option value="1">a square wave (not a tone)</option></select></label>
     <label>Tone number m <input type="range" id="m3" min="1" max="6" step="1" value="2"><output id="m3v"></output></label>
@@ -133,7 +160,7 @@
 <h2>Step 5. The trace, from the diagonal</h2>
 <p>For the matrix, the other way was to add the diagonal entries: the entry in row \(j\), column \(j\) says how much of position \(j\) is sent back to position \(j\). The operator \(A(\varphi)\) has a table too, with one row and one column for each point of the circle. It is called the integral kernel \(K(x, y)\), and it says how much the value at \(y\) contributes to the new value at \(x\):</p>
 <p class="note">$$\bigl(A(\varphi)f\bigr)(x) \;=\; \int_{\text{one turn}} K(x, y)\, f(y)\, \frac{dy}{y}$$</p>
-<p>The recipe of step 3 says the point \(y = x/t\) contributes with weight \(\varphi(t)\), that is, with weight \(\varphi(x/y)\). On the circle there is one more thing to remember: \(y\), \(\gamma y\), \(\gamma^{2}y\) and so on are the same point (Lab @@n@@.1). All of them contribute, so</p>
+<p>The recipe of step 3 says the point \(y = x/t\) contributes with weight \(\varphi(t)\), that is, with weight \(\varphi(x/y)\). On the circle there is one more thing to remember: \(y\), \(\gamma y\), \(\gamma^{2}y\) and so on are the same point (Lab @@n@@.2). All of them contribute, so</p>
 <p class="note">$$K(x, y) \;=\; \sum_{k} \varphi\!\left(\frac{\gamma^{k}x}{y}\right)$$ one term for each whole number \(k\): each number of times around the circle.</p>
 <p>The diagonal is where \(y = x\): how much of a point is sent back to itself. There the kernel is \(K(x, x) = \sum_{k}\varphi(\gamma^{k})\). A point returns to itself when it is moved by a whole number of turns, and \(\varphi(\gamma^{k})\) is the weight for \(k\) turns. This value is the same for every \(x\). “Adding the diagonal” means integrating it once around the circle, whose length is \(\ln\gamma\):</p>
 <p class="note">$$\text{trace} \;=\; \ln\gamma\cdot\sum_{k}\varphi(\gamma^{k})$$</p>
@@ -145,7 +172,7 @@
 <p>The next lab computes the two sides separately and compares them.</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.4 <small>both sides of the toy trace formula</small></div>
+  <div class="title">Lab @@n@@.5 <small>both sides of the toy trace formula</small></div>
   <div class="ctl">
     <label>Circle size γ <input type="range" id="gm" min="1.3" max="4" step="0.01" value="2"><output id="gmv"></output></label>
     <label>Bump center <input type="range" id="cc" min="-1.2" max="2" step="0.01" value="0.69"><output id="ccv"></output></label>
@@ -250,6 +277,36 @@ theorem trace_eq_zero … (hs : tsupport φ ⊆ Ioo 1 γ) :
   function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
   function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
   function f2(v) { return v.toFixed(2); }
+  // ---- the matrix [[3, 1], [1, 3]] acting on a unit vector
+  L.bind({ an: function (v) { return v + '°'; } }, function (v) {
+    var th = v.an * Math.PI / 180, x = Math.cos(th), y = Math.sin(th), ox = 3 * x + y, oy = x + 3 * y, sc = 42, cx = 320, cy = 200, h = '', k;
+    function X(a) { return cx + a * sc; } function Y(b) { return cy - b * sc; }
+    function arrow(a, b, col, wd) {
+      var len = Math.hypot(a, b), ux = a / len, uy = b / len, hx = X(a), hy = Y(b), s = 9;
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + hx + '" y2="' + hy + '" style="stroke:' + col + ';stroke-width:' + wd + '"/>' +
+        '<path d="M' + hx + ' ' + hy + 'L' + (hx - s * ux + s * 0.5 * uy) + ' ' + (hy + s * uy + s * 0.5 * ux) + 'L' + (hx - s * ux - s * 0.5 * uy) + ' ' + (hy + s * uy - s * 0.5 * ux) + 'z" style="fill:' + col + '"/>';
+    }
+    for (k = -7; k <= 7; k++) h += '<line class="gr" x1="' + X(k) + '" x2="' + X(k) + '" y1="0" y2="400"/>';
+    for (k = -4; k <= 4; k++) h += '<line class="gr" x1="0" x2="640" y1="' + Y(k) + '" y2="' + Y(k) + '"/>';
+    h += '<line x1="0" x2="640" y1="' + cy + '" y2="' + cy + '" style="stroke:var(--muted);stroke-width:1"/><line x1="' + cx + '" x2="' + cx + '" y1="0" y2="400" style="stroke:var(--muted);stroke-width:1"/>';
+    for (k = 1; k <= 4; k++) h += '<text class="tk" text-anchor="middle" x="' + X(k) + '" y="' + (cy + 14) + '">' + k + '</text><text class="tk" text-anchor="end" x="' + (cx - 5) + '" y="' + (Y(k) + 4) + '">' + k + '</text>';
+    h += '<line class="rf" x1="' + X(-4.6) + '" y1="' + Y(-4.6) + '" x2="' + X(4.6) + '" y2="' + Y(4.6) + '"/><line class="rf" x1="' + X(-4.6) + '" y1="' + Y(4.6) + '" x2="' + X(4.6) + '" y2="' + Y(-4.6) + '"/>';
+    h += '<text class="tk" x="' + (X(3.6) + 6) + '" y="' + (Y(3.6) + 16) + '">direction of (1, 1)</text><text class="tk" x="' + (X(3.6) + 6) + '" y="' + (Y(-3.6) - 8) + '">direction of (1, −1)</text>';
+    h += arrow(ox, oy, 'var(--s2)', 3) + arrow(x, y, 'var(--s1)', 3);
+    document.getElementById('svM').innerHTML = h;
+    var out = Math.hypot(ox, oy), turn = Math.acos(Math.max(-1, Math.min(1, (x * ox + y * oy) / out))) * 180 / Math.PI;
+    function pr(a) { return a < 0 ? '(' + m(a, 2) + ')' : m(a, 2); }
+    put('rm', ['in: <b>(' + m(x, 2) + ', ' + m(y, 2) + ')</b>', 'first row: 3·' + pr(x) + ' + 1·' + pr(y) + ' = <b>' + m(ox, 2) + '</b>', 'second row: 1·' + pr(x) + ' + 3·' + pr(y) + ' = <b>' + m(oy, 2) + '</b>',
+      'out: <b>(' + m(ox, 2) + ', ' + m(oy, 2) + ')</b>, ' + m(out, 2) + ' times as long', turn < 0.6 ? '<b>not turned: this is an eigenvector, with eigenvalue ' + m(out, 0) + '</b>' : 'turned by <b>' + m(turn, 0) + '°</b>']);
+  });
+  (function () {
+    var btn = document.getElementById('playA'), inp = document.getElementById('an'), timer = null;
+    btn.addEventListener('click', function () {
+      if (timer) { clearInterval(timer); timer = null; btn.textContent = '▶ Play'; return; }
+      btn.textContent = '❚❚ Pause';
+      timer = setInterval(function () { inp.value = (+inp.value + 1) % 361; inp.dispatchEvent(new Event('input', { bubbles: true })); }, 50);
+    });
+  })();
   // ---- step 1: the line and the circle
   L.bind({ g1: f2, t1: function (v) { return Math.exp(v).toFixed(2); } }, function (v) {
     var lg = Math.log(v.g1), u = v.t1, lo = -2, hi = 3.4, x0 = 30, x1 = 400, yL = 110, cx = 525, cy = 125, R = 78, h = '', k;
