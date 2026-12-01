@@ -2,27 +2,143 @@
 <p class="lede">The last step puts one particular family of test functions into the trace formula. The prime side becomes the logarithmic derivative of \(\zeta\), each zero in the strip becomes a simple fraction, and the location of the poles on the two sides is compared.</p>
 <p class="note">Based on §1.4.2–1.4.5 of the paper (pages 28–30), read in full, specialized by me to \(\zeta\). Signs follow my own derivation from chapter @@ch:trace-formula@@.</p>
 
-<h2>The test functions</h2>
-<p>For a complex number \(z\), let \(\varphi_z(t) = t^{-z}\) for \(t \gt 1\) and 0 for \(t \le 1\). Two computations:</p>
-<ul>
-  <li><b>Its transform.</b> \(\displaystyle M(\varphi_z)(w) = \int_{1}^{\infty} t^{\,w-z-1}\,dt = \frac{1}{z-w}\), valid when \(\operatorname{Re} z \gt \operatorname{Re} w\).</li>
-  <li><b>The prime sum.</b> \(\displaystyle \sum_{n} \frac{\Lambda(n)\,\varphi_z(n)}{\sqrt{n}} = \sum_{n} \frac{\Lambda(n)}{n^{\,z+1/2}} = -\frac{\zeta^{\prime}(z+\tfrac12)}{\zeta(z+\tfrac12)}\), by chapter @@ch:zeta@@.</li>
-</ul>
+<p>The argument is short, but it uses three ideas that need to be in hand first: what a pole is, what a logarithmic derivative does, and why an identity cannot have a pole on one side only. Steps 1 and 2 set those up with small examples. Steps 3 to 6 feed the special test functions into the formula one piece at a time. Step 7 is the argument itself.</p>
+
+<h2>Step 1. Poles, and a function that turns zeros into poles</h2>
+<p>A <b>pole</b> of a function is a point where it blows up like a fraction with the variable in the denominator. The simplest example is \(\dfrac{1}{s - 2}\): it is an ordinary finite number for every \(s\) except \(s = 2\), where the denominator is 0. Near \(s = 2\) it is enormous. It has a pole at 2.</p>
+<p>A function is called <b>holomorphic</b> in a region when it has no poles or other bad points there: it is analytic at every point of the region, in the sense of chapter @@ch:analytic@@. So \(\dfrac{1}{s-2}\) is holomorphic in any region that does not contain 2.</p>
+<p>Now take any function \(f\) and form \(f'/f\), its derivative divided by itself. This is called the <b>logarithmic derivative</b> of \(f\), because it is the derivative of \(\ln f\). Try it on the simplest functions with a zero:</p>
+<div class="tw"><table class="sym num">
+<thead><tr><th>\(f(s)\)</th><th>\(f'(s)\)</th><th>\(f'/f\)</th><th>zero of \(f\)</th><th>pole of \(f'/f\)</th></tr></thead>
+<tbody>
+<tr><td>\(s - 2\)</td><td>\(1\)</td><td>\(\dfrac{1}{s-2}\)</td><td>at 2</td><td>at 2</td></tr>
+<tr><td>\((s - 2)^{2}\)</td><td>\(2(s - 2)\)</td><td>\(\dfrac{2}{s-2}\)</td><td>at 2, double</td><td>at 2, with a 2 on top</td></tr>
+<tr><td>\((s - 1)(s - 3)\)</td><td>\((s - 3) + (s - 1)\)</td><td>\(\dfrac{1}{s-1} + \dfrac{1}{s-3}\)</td><td>at 1 and 3</td><td>at 1 and 3</td></tr>
+</tbody></table></div>
+<p>The third row is worth doing slowly. Divide \(f' = (s - 3) + (s - 1)\) by \(f = (s - 1)(s - 3)\), one piece at a time: \(\dfrac{s-3}{(s-1)(s-3)} = \dfrac{1}{s-1}\) and \(\dfrac{s-1}{(s-1)(s-3)} = \dfrac{1}{s-3}\).</p>
+<p>The pattern holds in general, because the logarithm turns a product into a sum:</p>
+<p class="note">Wherever \(f\) has a zero, \(f'/f\) has a pole. A zero of multiplicity \(N\) at \(\rho\) contributes the term \(\dfrac{N}{s - \rho}\). Where \(f\) is finite and not zero, \(f'/f\) is finite.</p>
+<p>So the zeros of \(f\) can be found by looking for the poles of \(f'/f\). That is how the zeros of \(\zeta\) will be read off: the formula will say where \(\zeta'/\zeta\) can and cannot have poles. (\(\zeta\) itself has a pole at \(s = 1\), and that gives one more pole of \(\zeta'/\zeta\), which is kept track of below.)</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>a function with two zeros, and its logarithmic derivative</small></div>
+  <div class="ctl">
+    <label>First zero <input type="range" id="q1" min="-3" max="3" step="0.05" value="-1"><output id="q1v"></output></label>
+    <label>Second zero <input type="range" id="q2" min="-3" max="3" step="0.05" value="1.5"><output id="q2v"></output></label>
+    <label>Multiplicity of the second <select id="n2"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>f(x) = (x − first)(x − second)<sup>N</sup></span><span>dashed lines: its zeros</span></div>
+  <div class="tw"><div class="plot" id="pF"><svg role="img" aria-label="A polynomial with two real zeros"></svg><div class="tip" hidden></div></div></div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>f′(x) / f(x)</span></div>
+  <div class="tw"><div class="plot" id="pF2"><svg role="img" aria-label="The logarithmic derivative of the polynomial, with a pole at each zero"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rF"></div>
+  <figcaption>Top: \(f\) crosses or touches 0 at each dashed line. Bottom: at exactly those places \(f'/f\) shoots off the frame, upward on one side and downward on the other. Move a zero and its pole moves with it. Raise the multiplicity and the pole gets stronger, but stays in the same place.</figcaption>
+</figure>
+
+<div class="practice" id="prD">
+  <h3>Practice 1 · from zeros to poles</h3>
+  <p>A polynomial \(f\) has a zero of multiplicity <b data-v="n1"></b> at \(x =\) <b data-v="r1"></b>, a zero of multiplicity <b data-v="n2"></b> at \(x =\) <b data-v="r2"></b>, and no other zeros.</p>
+  <ol>
+    <li>\(f'/f\) is a sum of two fractions. The number on top of the one with its pole at <b data-v="r1"></b>: <span class="ans" data-k="c1"></span></li>
+    <li>The number on top of the one with its pole at <b data-v="r2"></b>: <span class="ans" data-k="c2"></span></li>
+    <li>The value of \(f'/f\) at \(x =\) <b data-v="x"></b>: <span class="ans" data-k="val"></span></li>
+  </ol>
+</div>
+
+<h2>Step 2. An identity cannot have a pole on one side only</h2>
+<p>Suppose two functions are equal at every point of a region: \(P(z) = Q(z)\). If \(Q\) is finite at some point, then so is \(P\) there, because they are the same number. So if every term of \(Q\) is holomorphic in the region, \(P\) cannot have a pole anywhere in it.</p>
+<p>That is the whole logic of this chapter. The formula will read</p>
+<p class="note">$$\bigl(\zeta'/\zeta \text{ and a harmless term}\bigr) \;=\; \bigl(\text{terms whose poles are all known}\bigr)$$</p>
+<p>and the poles on the right will all turn out to lie in one part of the plane. Then \(\zeta'/\zeta\) has no poles anywhere else, so \(\zeta\) has no zeros anywhere else.</p>
+
+<h2>Step 3. The test functions \(\varphi_z\)</h2>
+<p>The formula of chapter @@ch:trace-formula@@ holds for every allowed test function \(\varphi\). The paper now chooses a special family, one for each complex number \(z\):</p>
+<p class="note">$$\varphi_z(t) \;=\; t^{-z} \;\text{ for } t \gt 1, \qquad \varphi_z(t) = 0 \;\text{ for } t \le 1$$</p>
+<p>For a real \(z \gt 0\) this is a function that jumps from 0 to 1 at \(t = 1\) and then decays like a power. A larger \(z\) decays faster.</p>
+<p>The reason for the choice is that its Mellin transform is as simple as a transform can be. By the recipe \(M(\varphi)(w) = \int \varphi(t)\,t^{w}\,\frac{dt}{t}\):</p>
+<p class="note">$$M(\varphi_z)(w) \;=\; \int_{1}^{\infty} t^{-z}\,t^{w}\,\frac{dt}{t} \;=\; \int_{1}^{\infty} t^{\,w-z-1}\,dt \;=\; \frac{1}{z-w}$$ valid when \(\operatorname{Re} z \gt \operatorname{Re} w\).</p>
+<p>The three powers \(t^{-z}\), \(t^{w}\) and \(t^{-1}\) combine into the single power \(t^{w-z-1}\). The integral of a power from 1 to infinity is finite exactly when the power decays faster than \(1/t\), which here means \(\operatorname{Re} z \gt \operatorname{Re} w\). Exercise 1 does the integral.</p>
+<p>For example, with \(z = 2\) and \(w = \tfrac12\) the integrand is \(t^{-2.5}\), and \(\int_1^\infty t^{-2.5}\,dt = \dfrac{1}{1.5} = 0.6667 = \dfrac{1}{2 - \tfrac12}\).</p>
+<p>So the transform of \(\varphi_z\), as a function of \(z\), is a single fraction with one pole, at \(z = w\). That is what will turn every term of the formula into a fraction.</p>
 <p>\(\varphi_z\) is not smooth at \(t = 1\) and is not zero for large \(t\), so it is not itself an allowed test function. The paper approximates it by allowed ones and passes to the limit; that takes most of the three pages.</p>
 
-<h2>The formula for \(\varphi_z\)</h2>
-<p>Insert \(\varphi_z\) into Masullo's formula of chapter @@ch:trace-formula@@ with strip half-width \(a\):</p>
+<figure class="lab">
+  <div class="title">Lab @@n@@.2 <small>the test function φ<sub>z</sub> and its Mellin transform, for real z and w</small></div>
+  <div class="ctl">
+    <label>z <input type="range" id="zz" min="0.2" max="2" step="0.01" value="1"><output id="zzv"></output></label>
+    <label>w <input type="range" id="wz" min="-0.5" max="1.5" step="0.01" value="0"><output id="wzv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>φ<sub>z</sub>(t): 0 up to t = 1, then t<sup>−z</sup></span></div>
+  <div class="tw"><div class="plot" id="pT0"><svg role="img" aria-label="The test function phi z on a logarithmic axis"></svg><div class="tip" hidden></div></div></div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>the integral of φ<sub>z</sub>(t) t<sup>w</sup> dt/t from 1 up to T</span><span>dashed line: 1/(z − w), when z &gt; w</span></div>
+  <div class="tw"><div class="plot" id="pT"><svg role="img" aria-label="The Mellin integral of phi z taken up to T, against T"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rT"></div>
+  <figcaption>Bottom: the integral taken only as far as \(T\). When \(z \gt w\) it levels off at \(1/(z - w)\). Bring \(w\) up toward \(z\): the level rises without bound. That is the pole at \(z = w\). Past it, with \(w \ge z\), the integral never levels off.</figcaption>
+</figure>
+
+<div class="practice" id="prM">
+  <h3>Practice 2 · the transform of φ<sub>z</sub></h3>
+  <p>Take \(z =\) <b data-v="z"></b> and \(w =\) <b data-v="w"></b>.</p>
+  <ol>
+    <li>The integrand \(t^{-z}\cdot t^{w}\cdot t^{-1}\) is a single power of \(t\). Its exponent: <span class="ans" data-k="e"></span></li>
+    <li>\(M(\varphi_z)(w)\), the integral from 1 to infinity: <span class="ans" data-k="full"></span></li>
+    <li>The same integral taken only from 1 to \(T =\) <b data-v="T"></b>: <span class="ans" data-k="part"></span></li>
+  </ol>
+</div>
+
+<h2>Step 4. The prime side becomes \(-\zeta'/\zeta\)</h2>
+<p>Put \(\varphi_z\) into the prime side of chapter @@ch:trace-formula@@. Every whole number \(n \ge 2\) is greater than 1, so \(\varphi_z(n) = n^{-z}\), and the two powers of \(n\) combine:</p>
+<p class="note">$$\sum_{n} \frac{\Lambda(n)\,\varphi_z(n)}{\sqrt{n}} \;=\; \sum_{n} \frac{\Lambda(n)}{n^{z}\cdot n^{1/2}} \;=\; \sum_{n} \frac{\Lambda(n)}{n^{\,z+1/2}}$$</p>
+<p>Chapter @@ch:zeta@@ met exactly this kind of sum: for \(\operatorname{Re} s \gt 1\),</p>
+<p class="note">$$\sum_{n} \frac{\Lambda(n)}{n^{s}} \;=\; -\frac{\zeta^{\prime}(s)}{\zeta(s)}$$ It is the logarithmic derivative of the Euler product: the logarithm turns the product over primes into a sum, and differentiating \(p^{-s}\) brings down the \(\ln p\).</p>
+<p>With \(s = z + \tfrac12\):</p>
+<p class="note">$$\text{prime side for } \varphi_z \;=\; -\frac{\zeta^{\prime}(z+\tfrac12)}{\zeta(z+\tfrac12)}$$</p>
+<p>A check with numbers, at \(s = 2\) (that is, \(z = 1.5\)). The first terms \(\Lambda(n)/n^{2}\) are</p>
+<div class="tw"><table class="sym num">
+<thead><tr><th>\(n\)</th><th>2</th><th>3</th><th>4</th><th>5</th><th>7</th><th>8</th><th>9</th></tr></thead>
+<tbody>
+<tr><td>\(\Lambda(n)/n^{2}\)</td><td>0.1733</td><td>0.1221</td><td>0.0433</td><td>0.0644</td><td>0.0397</td><td>0.0108</td><td>0.0136</td></tr>
+</tbody></table></div>
+<p>They add up to 0.4672. Going on to \(n = 20{,}000\) gives 0.5699, and \(-\zeta'(2)/\zeta(2) = 0.5700\).</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.3 <small>the prime sum, term by term, against −ζ′(s)/ζ(s)</small></div>
+  <div class="ctl">
+    <label>s = z + ½ <input type="range" id="sP" min="1.5" max="3" step="0.01" value="2"><output id="sPv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>the sum of Λ(n)/n<sup>s</sup> for n up to N</span><span>dashed line: −ζ′(s)/ζ(s), computed from ζ directly</span></div>
+  <div class="tw"><div class="plot" id="pP"><svg role="img" aria-label="Partial sums of the von Mangoldt series rising to minus the logarithmic derivative of zeta"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rP"></div>
+  <figcaption>The staircase climbs only at prime powers and levels off at the dashed line. The dashed line is computed separately, from \(\zeta\) itself by a finite difference. Lower \(s\) toward 1.5 and the climb is slower: the sum converges only for \(s \gt 1\).</figcaption>
+</figure>
+
+<h2>Step 5. Each term on the right becomes a fraction</h2>
+<p>The right side of the formula is made of values of the Mellin transform of the test function. For \(\varphi_z\), step 3 gives each of them at once: \(M(\varphi_z)(w) = \dfrac{1}{z - w}\).</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Piece of the formula</th><th>The value of \(w\)</th><th>What it becomes for \(\varphi_z\)</th><th>Its pole, as a function of \(z\)</th></tr></thead>
+  <tbody>
+    <tr><td>\(M(\varphi)(\tfrac12)\), first pole term</td><td>\(\tfrac12\)</td><td>\(\dfrac{1}{z - \tfrac12}\)</td><td>\(z = \tfrac12\)</td></tr>
+    <tr><td>\(M(\varphi)(-\tfrac12)\), second pole term</td><td>\(-\tfrac12\)</td><td>\(\dfrac{1}{z + \tfrac12}\)</td><td>\(z = -\tfrac12\)</td></tr>
+    <tr><td>\(M(\varphi)(\rho - \tfrac12)\), the term of a zero \(\rho\)</td><td>\(\rho - \tfrac12\)</td><td>\(\dfrac{1}{z - (\rho - \tfrac12)}\)</td><td>\(z = \rho - \tfrac12\)</td></tr>
+  </tbody>
+</table></div>
+<p>The last row is the important one. In the variable \(z\), the zero \(\rho\) shows up as a pole at \(\rho - \tfrac12\): the zero, shifted left by \(\tfrac12\). The shift moves the critical line \(\operatorname{Re} s = \tfrac12\) onto the imaginary axis \(\operatorname{Re} z = 0\). A zero on the critical line gives a pole on the imaginary axis. A zero at distance \(d\) to the right of the line would give a pole with \(\operatorname{Re} z = d\).</p>
+
+<h2>Step 6. The formula for \(\varphi_z\)</h2>
+<p>Insert \(\varphi_z\) into Masullo's formula of chapter @@ch:trace-formula@@ with strip half-width \(a\), using steps 4 and 5 for the pieces:</p>
 <p class="note">$$-\frac{\zeta^{\prime}(z+\tfrac12)}{\zeta(z+\tfrac12)} \;+\; G(z) \;=\; \frac{1}{z-\tfrac12} \;+\; \frac{1}{z+\tfrac12} \;-\; \sum_{\rho} \frac{N(\rho)}{z-(\rho-\tfrac12)}$$ The sum is over the zeros with \(\lvert\operatorname{Re}\rho - \tfrac12\rvert \lt a\).</p>
 <p>\(G(z)\) is the term from the real numbers. It is an explicit function with no poles in the half-plane \(\operatorname{Re} z \gt 0\).</p>
+<p>Both sides are now functions of the one complex variable \(z\), and the formula is an identity between them: the situation of step 2.</p>
 
-<h2>Where the poles are</h2>
+<h2>Step 7. Where the poles are</h2>
 <p>Consider the half-plane \(\operatorname{Re} z \gt a\), and ask where each term can have a pole.</p>
 <ul>
   <li>Each fraction \(\dfrac{1}{z - (\rho - \tfrac12)}\) has its pole at \(z = \rho - \tfrac12\), whose real part is less than \(a\). The paper shows that the whole sum is holomorphic for \(\operatorname{Re} z \gt a\).</li>
   <li>\(\dfrac{1}{z - \tfrac12}\) has a pole at \(z = \tfrac12\), which corresponds to the pole of \(\zeta\) at \(s = 1\). The term \(\dfrac{1}{z + \tfrac12}\) and \(G(z)\) have none there.</li>
   <li>So \(\dfrac{\zeta'(z + \tfrac12)}{\zeta(z + \tfrac12)}\) has no pole with \(\operatorname{Re} z \gt a\) other than \(z = \tfrac12\).</li>
 </ul>
-<p>But \(\zeta'/\zeta\) has a pole at every zero of \(\zeta\). A zero \(\rho\) with \(\operatorname{Re}\rho \gt \tfrac12 + a\) would give a pole at \(z = \rho - \tfrac12\) with \(\operatorname{Re} z \gt a\). So there is no such zero. Since \(a \gt 0\) was arbitrary, there is no zero with \(\operatorname{Re}\rho \gt \tfrac12\), and by the functional equation none with \(\operatorname{Re}\rho \lt \tfrac12\). That is the Riemann Hypothesis. The paper remarks that this argument does not use Weil's positivity criterion, the route that earlier trace-formula approaches aimed for.</p>
+<p>The first item is where the restriction of the sum matters. A zero in the sum has \(\lvert\operatorname{Re}\rho - \tfrac12\rvert \lt a\), so its pole \(\rho - \tfrac12\) has real part between \(-a\) and \(a\): to the left of the half-plane. The third item is step 2: the right side has no pole in the half-plane except at \(\tfrac12\), so the left side has none either.</p>
+<p>But \(\zeta'/\zeta\) has a pole at every zero of \(\zeta\) (step 1). A zero \(\rho\) with \(\operatorname{Re}\rho \gt \tfrac12 + a\) would give a pole at \(z = \rho - \tfrac12\) with \(\operatorname{Re} z \gt a\). So there is no such zero. Since \(a \gt 0\) was arbitrary, there is no zero with \(\operatorname{Re}\rho \gt \tfrac12\), and by the functional equation none with \(\operatorname{Re}\rho \lt \tfrac12\). That is the Riemann Hypothesis. The paper remarks that this argument does not use Weil's positivity criterion, the route that earlier trace-formula approaches aimed for.</p>
 
 <figure>
   <svg viewBox="0 0 560 250" role="img" aria-label="The z-plane: a strip of half-width a around the imaginary axis, and the half-plane to its right in which the formula shows there are no poles" style="max-width:100%;height:auto;color:var(--ink)">
@@ -46,11 +162,34 @@
   <figcaption>In the variable \(z = s - \tfrac12\) the critical line is the imaginary axis. The formula shows that \(\zeta'/\zeta\) has no poles in the shaded half-plane except the one from the pole of \(\zeta\). A zero to the right of the strip (open circle) would be such a pole.</figcaption>
 </figure>
 
-<h2>What a pole looks like</h2>
+<figure class="lab">
+  <div class="title">Lab @@n@@.4 <small>the same picture with sliders: does this a exclude that zero?</small></div>
+  <div class="ctl">
+    <label>Half-width a of the strip <input type="range" id="a4" min="0.02" max="0.45" step="0.01" value="0.2"><output id="a4v"></output></label>
+    <label>Real part of a made-up zero <input type="range" id="b4" min="0.5" max="0.98" step="0.01" value="0.8"><output id="b4v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--accent-soft)"></i>Re z &gt; a: no poles allowed except z = ½</span><span>● poles from the zeros on the line</span><span>○ the pole a made-up zero would give</span></div>
+  <div class="tw"><div class="plot"><svg id="svZ" viewBox="0 0 640 300" role="img" aria-label="The z-plane with the half-plane to the right of a shaded and the pole of a hypothetical zero"></svg></div></div>
+  <div class="readout" id="rZ"></div>
+  <figcaption>The plane of \(z = s - \tfrac12\). The open circle is <em>not</em> a zero of \(\zeta\); it marks where the pole of a zero with the chosen real part would be. When it lies in the shaded half-plane, the formula with this \(a\) rules that zero out. When it lies in the unshaded strip, this \(a\) says nothing about it, and a smaller \(a\) is needed. Slide \(a\) toward 0: the shaded region grows until only the imaginary axis is left outside it.</figcaption>
+</figure>
+
+<div class="practice" id="prZ">
+  <h3>Practice 3 · what one value of a rules out</h3>
+  <p>Suppose the formula is known for the strip half-width \(a =\) <b data-v="a"></b>, and someone proposes a zero with real part <b data-v="b"></b>.</p>
+  <ol>
+    <li>The real part of the pole that this zero would give, in the variable \(z\): <span class="ans" data-k="re"></span></li>
+    <li>The formula with this \(a\) rules out every zero whose real part is greater than what number? <span class="ans" data-k="hi"></span></li>
+    <li>By the functional equation, zeros come in mirror pairs about the critical line. So it also rules out every zero whose real part is less than what number? <span class="ans" data-k="lo"></span></li>
+  </ol>
+</div>
+
+<h2>Step 8. What a pole looks like</h2>
 <p>Near a simple zero \(\rho\), \(\zeta'(s)/\zeta(s) \approx 1/(s - \rho)\). On a vertical line at distance \(d\) to the right of the zero, its absolute value peaks at about \(1/d\), at the height of the zero.</p>
+<p>The zeros on the critical line are real, and so are their poles. The next lab looks at them from the side, along a vertical line a distance \(d\) to the right. In the picture of step 7, that is a vertical line inside the shaded half-plane when \(d \gt a\).</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.1 <small>|ζ′/ζ| on the vertical line Re z = d, that is, Re s = ½ + d</small></div>
+  <div class="title">Lab @@n@@.5 <small>|ζ′/ζ| on the vertical line Re z = d, that is, Re s = ½ + d</small></div>
   <div class="ctl">
     <label>Distance d from the critical line <input type="range" id="dd" min="0.05" max="1" step="0.01" value="0.2"><output id="ddv"></output></label>
   </div>
@@ -71,7 +210,10 @@
 <div class="try">
   <h3>Things to try</h3>
   <ul>
-    <li>Set \(d = 0.1\), then 0.05. The first peak, at height 14.13, doubles.</li>
+    <li>In Lab @@n@@.1, slide the two zeros together. With multiplicity 1 for each, the two poles merge into one with a 2 on top.</li>
+    <li>In Lab @@n@@.2, set \(z = 1\) and raise \(w\) from 0 toward 1. The level \(1/(z - w)\) climbs: 1, 2, 10, and at \(w = 1\) the integral grows forever.</li>
+    <li>In Lab @@n@@.4, set the made-up zero at 0.6. Find the largest \(a\) that still rules it out.</li>
+    <li>In Lab @@n@@.5, set \(d = 0.1\), then 0.05. The first peak, at height 14.13, doubles.</li>
     <li>Set \(d = 1\). The line is \(\operatorname{Re} s = 1.5\), where the Euler product converges; the peaks have merged into a gentle ripple.</li>
   </ul>
 </div>
@@ -80,7 +222,7 @@
   <h3>Exercises</h3>
   <ol>
     <li>Compute \(M(\varphi_z)(w)\) and say where the integral converges.<details><summary>Solution</summary><p>$$\int_{1}^{\infty} t^{-z}\,t^{w}\,\frac{dt}{t} \;=\; \left[\frac{t^{\,w-z}}{w-z}\right]_{1}^{\infty} \;=\; \frac{1}{z-w}$$ provided \(t^{w - z} \to 0\) as \(t \to \infty\), that is, \(\operatorname{Re} z \gt \operatorname{Re} w\).</p></details></li>
-    <li>Show that if \(f\) has a zero of multiplicity \(N\) at \(\rho\), then \(f'/f\) has a simple pole there with residue \(N\).<details><summary>Solution</summary><p>Write \(f(s) = (s - \rho)^{N} g(s)\) with \(g(\rho) \ne 0\). Then \(\dfrac{f'}{f} = \dfrac{N}{s - \rho} + \dfrac{g'}{g}\), and \(g'/g\) is holomorphic near \(\rho\). This is why the multiplicity \(N(\rho)\) appears as the coefficient in the formula.</p></details></li>
+    <li>Show that if \(f\) has a zero of multiplicity \(N\) at \(\rho\), then \(f'/f\) has a simple pole there with residue \(N\).<details><summary>Solution</summary><p>Write \(f(s) = (s - \rho)^{N} g(s)\) with \(g(\rho) \ne 0\). Then \(\dfrac{f'}{f} = \dfrac{N}{s - \rho} + \dfrac{g'}{g}\), and \(g'/g\) is holomorphic near \(\rho\). This is why the multiplicity \(N(\rho)\) appears as the coefficient in the formula. (“Residue” is the name for the number on top of the fraction.)</p></details></li>
     <li>Suppose the formula were known only for one value, \(a = 0.2\). What would it prove?<details><summary>Solution</summary><p>That \(\zeta\) has no zero with \(\operatorname{Re}\rho \gt 0.7\), and by the functional equation none with \(\operatorname{Re}\rho \lt 0.3\). Any such zero-free region would already be a major result; the hypothesis itself needs every \(a \gt 0\).</p></details></li>
   </ol>
 </div>
@@ -112,6 +254,104 @@
       refs: 1 / d <= cap ? [{ y: 1 / d, t: '1/d' }] : [], series: [{ n: '|ζ′/ζ|', c: 'var(--s1)', pts: pts }],
       marks: L.ZEROS.filter(function (g) { return g < 60; }).map(function (g) { return { x: g, y: 0 }; }) });
     document.getElementById('r1').innerHTML = '<span>1/d = <b>' + (1 / d).toFixed(2) + '</b></span><span>|ζ′/ζ| at the height of the first zero, y = 14.1347: <b>' + ld(0.5 + d, L.ZEROS[0]).toFixed(2) + '</b></span>';
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var L = Lab;
+  function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  function f2(v) { return v.toFixed(2); }
+  function cl(lo, hi) { return function (y) { return y > lo && y < hi ? y : NaN; }; }
+  // ---- step 1: zeros of f are poles of f'/f
+  L.bind({ q1: f2, q2: f2, n2: null }, function (v) {
+    var r1 = v.q1, r2 = v.q2, N = v.n2, c = cl(-8, 8), c2 = cl(-12, 12), same = Math.abs(r1 - r2) < 1e-9;
+    function f(x) { return (x - r1) * Math.pow(x - r2, N); }
+    function ldv(x) { return 1 / (x - r1) + N / (x - r2); }
+    var vl = same ? [{ x: r1 }] : [{ x: r1 }, { x: r2 }];
+    L.plot('pF', { x: [-4, 4], y: [-8, 8], xt: [-4, -2, 0, 2, 4], yt: [-8, -4, 0, 4, 8], xl: 'x', xn: 'x', dp: 3, xdp: 2, h: 200, refs: [{ y: 0, t: '' }], vlines: vl,
+      series: [{ n: 'f(x)', c: 'var(--s1)', pts: L.sample(-4, 4, 800, false, function (x) { return c(f(x)); }) }] });
+    L.plot('pF2', { x: [-4, 4], y: [-12, 12], xt: [-4, -2, 0, 2, 4], yt: [-12, -6, 0, 6, 12], xl: 'x', xn: 'x', dp: 3, xdp: 2, h: 220, refs: [{ y: 0, t: '' }], vlines: vl,
+      series: [{ n: 'f′/f', c: 'var(--s2)', pts: L.sample(-4, 4, 1601, false, function (x) { return c2(ldv(x)); }) }] });
+    put('rF', same ? ['the two zeros coincide at <b>' + m(r1, 2) + '</b>: a zero of multiplicity ' + (N + 1), 'f′/f = <b>' + (N + 1) + ' / (x − ' + (r1 < 0 ? '(' + m(r1, 2) + ')' : m(r1, 2)) + ')</b>']
+      : ['zeros of f: <b>' + m(r1, 2) + '</b> and <b>' + m(r2, 2) + '</b>' + (N > 1 ? ' (multiplicity ' + N + ')' : ''),
+        'f′/f = <b>1 / (x − ' + (r1 < 0 ? '(' + m(r1, 2) + ')' : m(r1, 2)) + ') + ' + N + ' / (x − ' + (r2 < 0 ? '(' + m(r2, 2) + ')' : m(r2, 2)) + ')</b>', 'poles of f′/f: the same two points']);
+  });
+  // ---- step 3: the test function and its transform
+  L.bind({ zz: f2, wz: f2 }, function (v) {
+    var z = v.zz, w = v.wz, e = w - z, conv = e < -1e-9, lim = conv ? 1 / (z - w) : NaN, hi = conv ? Math.min(40, 1.4 * lim) : 12, c = cl(-1, hi);
+    function part(T) { return Math.abs(e) < 1e-9 ? Math.log(T) : (Math.pow(T, e) - 1) / e; }
+    L.plot('pT0', { x: [0.3, 30], y: [0, 1.1], log: true, xt: [1, 10], yt: [0, 0.5, 1], xl: 't (log scale)', xn: 't', dp: 3, h: 170, vlines: [{ x: 1 }],
+      series: [{ n: 'φ_z(t)', c: 'var(--s1)', pts: [[0.3, 0], [1, 0]].concat(L.sample(1, 30, 400, true, function (t) { return Math.pow(t, -z); })) }] });
+    L.plot('pT', { x: [1, 10000], y: [0, hi], log: true, xt: [1, 10, 100, 1000], yt: L.ticks(0, hi, 4), xl: 'T (log scale)', xn: 'T', dp: 4, h: 220, refs: conv && lim < hi ? [{ y: lim, t: '1/(z − w)' }] : [],
+      series: [{ n: 'integral up to T', c: 'var(--s2)', pts: L.sample(1, 10000, 300, true, function (T) { return c(part(T)); }) }] });
+    put('rT', ['the integrand is t to the power w − z − 1 = <b>' + m(e - 1, 2) + '</b>', 'integral up to T = 100: <b>' + m(part(100)) + '</b>', 'up to T = 10,000: <b>' + m(part(10000)) + '</b>',
+      conv ? '1/(z − w) = <b>' + m(lim) + '</b>' : 'w is not less than z: the integral <b>grows without bound</b>']);
+  });
+  // ---- step 4: the prime sum against −ζ′/ζ
+  L.bind({ sP: f2 }, function (v) {
+    var s = v.sP, h = 1e-4, z0 = L.zeta(s, 0)[0], target = -(L.zeta(s + h, 0)[0] - L.zeta(s - h, 0)[0]) / (2 * h) / z0, run = 0, pts = [[1, 0]], n, at = {};
+    for (n = 2; n <= L.NMAX; n++) {
+      if (L.lam[n]) { pts.push([n, run]); run += L.lam[n] * Math.pow(n, -s); pts.push([n, run]); }
+      if (n === 10 || n === 100 || n === L.NMAX) at[n] = run;
+    }
+    pts.push([L.NMAX, run]);
+    var yt = L.ticks(0, target * 1.1, 4, true);
+    L.plot('pP', { x: [1, L.NMAX], y: [0, yt[yt.length - 1]], log: true, xt: [1, 10, 100, 1000, 10000], yt: yt, xl: 'N (log scale)', xn: 'N', dp: 4, h: 240, refs: [{ y: target, t: '−ζ′/ζ' }],
+      series: [{ n: 'sum up to N', c: 'var(--s2)', pts: pts }] });
+    put('rP', ['s = ' + m(s, 2) + ', so z = <b>' + m(s - 0.5, 2) + '</b>', 'sum up to 10: <b>' + m(at[10]) + '</b>', 'up to 100: <b>' + m(at[100]) + '</b>', 'up to 20,000: <b>' + m(at[L.NMAX]) + '</b>', '−ζ′(s)/ζ(s) = <b>' + m(target) + '</b>']);
+  });
+  // ---- step 7: the z-plane
+  L.bind({ a4: f2, b4: f2 }, function (v) {
+    var a = v.a4, re = v.b4 - 0.5, h = '', hy = 36, A = Math.round(a * 100), R = Math.round(re * 100);
+    function X(x) { return 300 + x * 500; }
+    function Y(ht) { return 150 - ht * 2.6; }
+    var out = R > A, col = out ? 'var(--open)' : 'var(--muted)';
+    h += '<rect x="' + X(a) + '" y="14" width="' + (626 - X(a)) + '" height="272" style="fill:var(--accent-soft)"/>';
+    h += '<line class="rf" x1="14" x2="626" y1="150" y2="150"/>';
+    h += '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="14" y2="286" style="stroke:var(--fg);stroke-width:1.2"/>';
+    h += '<line class="rf" x1="' + X(a) + '" x2="' + X(a) + '" y1="14" y2="286"/><line class="rf" x1="' + X(-a) + '" x2="' + X(-a) + '" y1="14" y2="286"/>';
+    L.ZEROS.forEach(function (g) { if (g < 50) { h += '<circle cx="' + X(0) + '" cy="' + Y(g) + '" r="3.5" style="fill:var(--fg)"/><circle cx="' + X(0) + '" cy="' + Y(-g) + '" r="3.5" style="fill:var(--fg)"/>'; } });
+    h += '<circle cx="' + X(0.5) + '" cy="150" r="5" style="fill:var(--accent)"/><text class="tk" text-anchor="middle" x="' + X(0.5) + '" y="170">z = ½</text>';
+    if (R > 0) [re, -re].forEach(function (x) { h += '<circle cx="' + X(x) + '" cy="' + Y(hy) + '" r="6" style="fill:var(--panel);stroke:' + col + ';stroke-width:2.5"/>'; });
+    h += '<text class="tk" text-anchor="middle" x="' + X(a) + '" y="298">Re z = a</text><text class="tk" text-anchor="middle" x="' + X(-a) + '" y="298">−a</text>';
+    h += '<text class="tk" x="18" y="26">the z-plane, z = s − ½</text><text class="tk" text-anchor="end" x="622" y="26">no poles allowed here except z = ½</text>';
+    document.getElementById('svZ').innerHTML = h;
+    put('rZ', R === 0 ? ['a zero with real part 0.50 is on the critical line: its pole is on the imaginary axis, never in the shaded half-plane']
+      : ['the made-up zero has real part <b>' + m(v.b4, 2) + '</b>', 'its pole would be at Re z = ' + m(v.b4, 2) + ' − 0.50 = <b>' + m(re, 2) + '</b>', 'a = <b>' + m(a, 2) + '</b>',
+        out ? 'the pole would be in the shaded half-plane: <b>ruled out</b> by the formula with this a' : 'the pole would be in the unshaded strip: <b>not ruled out</b> by this a; any a below ' + m(re, 2) + ' rules it out']);
+  });
+  // ---- practice
+  function pick(q) { return q[Math.floor(Math.random() * q.length)]; }
+  function n(v) { return String(v).replace('-', '−'); }
+  Practice.add('prD', function () {
+    var r1 = pick([-3, -2, -1, 0, 1]), r2 = r1 + pick([1, 2, 3, 4]), n1 = pick([1, 2, 3]), n2 = pick([1, 2, 3]), x;
+    do { x = pick([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]); } while (x === r1 || x === r2);
+    var val = n1 / (x - r1) + n2 / (x - r2);
+    function pr(q) { return q < 0 ? '(' + n(q) + ')' : n(q); }
+    function pm(q) { return q < 0 ? '(' + m(q) + ')' : m(q); }
+    return { v: { n1: n1, n2: n2, r1: n(r1), r2: n(r2), x: n(x) }, a: { c1: n1, c2: n2, val: val }, tol: { c1: 0, c2: 0, val: 0.005 },
+      hint: 'Each zero gives one fraction: its multiplicity on top, and (x − the zero) underneath. To get the value, put the number in for x in both fractions and add.',
+      sol: 'f′/f = ' + n1 + '/(x − ' + pr(r1) + ') + ' + n2 + '/(x − ' + pr(r2) + '). So the numbers on top are <b>' + n1 + '</b> and <b>' + n2 + '</b>. At x = ' + n(x) + ': ' + n1 + '/' + pr(x - r1) + ' + ' + n2 + '/' + pr(x - r2) + ' = ' + pm(n1 / (x - r1)) + ' + ' + pm(n2 / (x - r2)) + ' = <b>' + m(val) + '</b>.',
+      after: 'The poles of f′/f are at ' + n(r1) + ' and ' + n(r2) + ', exactly the zeros of f, and the numbers on top are their multiplicities. In the formula of step 6 the multiplicity N(ρ) is on top of each fraction for the same reason.' };
+  });
+  Practice.add('prM', function () {
+    var z = pick([1, 1.5, 2]), w = pick([0, 0.5]), T = pick([2, 4]), e = w - z;
+    var full = 1 / (z - w), part = (1 - Math.pow(T, e)) / (z - w);
+    return { v: { z: n(z), w: n(w), T: T }, a: { e: e - 1, full: full, part: part }, tol: 0.005,
+      hint: 'Powers of the same number multiply by adding exponents: −z + w − 1. The integral of t<sup>c − 1</sup> from 1 to T is (T<sup>c</sup> − 1)/c; here c = w − z is negative, so T<sup>c</sup> goes to 0 as T grows.',
+      sol: 'The exponent is −' + z + ' + ' + (w < 0 ? '(' + n(w) + ')' : w) + ' − 1 = <b>' + m(e - 1, 1) + '</b>. With c = w − z = ' + m(e, 1) + ', the full integral is (0 − 1)/c = 1/(z − w) = 1/' + m(z - w, 1) + ' = <b>' + m(full) + '</b>. Up to T = ' + T + ' it is (1 − ' + T + '<sup>' + m(e, 1) + '</sup>)/' + m(z - w, 1) + ' = (1 − ' + m(Math.pow(T, e)) + ')/' + m(z - w, 1) + ' = <b>' + m(part) + '</b>.',
+      after: 'As a function of z, the answer 1/(z − w) has a single pole, at z = w = ' + n(w) + '. In the formula, w is ½, −½, or a zero shifted by ½, and each gives one such fraction.' };
+  });
+  Practice.add('prZ', function () {
+    var A = pick([5, 10, 20, 25, 30]), B = pick([60, 65, 70, 80, 90]);
+    function s(q) { return (q / 100).toFixed(2); }
+    return { v: { a: s(A), b: s(B) }, a: { re: (B - 50) / 100, hi: (50 + A) / 100, lo: (50 - A) / 100 }, tol: 0.001,
+      hint: 'A zero ρ gives a pole at z = ρ − ½, so subtract 0.50 from its real part. The formula allows no pole with Re z greater than a; translate that back to s by adding 0.50.',
+      sol: 'The pole would have real part ' + s(B) + ' − 0.50 = <b>' + s(B - 50) + '</b>. No pole is allowed with Re z &gt; ' + s(A) + ', which is Re s &gt; 0.50 + ' + s(A) + ' = <b>' + s(50 + A) + '</b>. The mirror image of that region is Re s &lt; 0.50 − ' + s(A) + ' = <b>' + s(50 - A) + '</b>.',
+      after: B - 50 > A ? 'The proposed zero has real part ' + s(B) + ', greater than ' + s(50 + A) + ', so the formula with this a rules it out.' : 'The proposed zero has real part ' + s(B) + ', which is not greater than ' + s(50 + A) + ', so this a does not rule it out. A smaller a would: any a below ' + s(B - 50) + '.' };
   });
 })();
 </script>
