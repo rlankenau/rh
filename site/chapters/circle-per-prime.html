@@ -2,21 +2,122 @@
 <p class="lede">The factor of \(\zeta\) belonging to a prime \(p\) is \(1/(1 - p^{-s})\), and \(1 - p^{-s}\) is the function whose zeros were the modes of the circle with \(\gamma = p\). The paper uses this to split the geometric side of its trace into one piece per prime, each computed as in chapter @@ch:m1-trace-two-ways@@.</p>
 <p class="note">Based on §1.2.9 of the paper (pages 18–21), read in full, which summarizes the construction. The construction itself is in later chapters that I have not read.</p>
 
-<h2>Removing one Euler factor</h2>
-<p>Take the sum over whole numbers of chapter @@ch:theta-sums@@, \(F(x) = \sum_{n \ge 1} f(nx)\), and subtract its rescaling by \(p\):</p>
+<h2>Where we are</h2>
+<p>Chapter @@ch:thin-strip@@ dealt with the spectral side of the trace: the sum over zeros. This chapter is about the other side, the geometric side, which should be a sum over primes. The idea is that \(\zeta\) is built from one factor for each prime, and each factor separately is something already met: the circle of chapter @@ch:m1-trace-two-ways@@, with the prime in the role of \(\gamma\). The chapter takes it in six steps.</p>
+
+<h2>Step 1. One factor of \(\zeta\) for each prime</h2>
+<p>Chapter @@ch:zeta@@ wrote \(\zeta\) as a product with one factor per prime, the Euler product:</p>
+<p class="note">$$\zeta(s) \;=\; \frac{1}{1-2^{-s}}\cdot\frac{1}{1-3^{-s}}\cdot\frac{1}{1-5^{-s}}\cdot\frac{1}{1-7^{-s}}\cdots$$ The factor \(\dfrac{1}{1-p^{-s}}\) is called the Euler factor of the prime \(p\).</p>
+<p><b>With numbers</b>, at \(s = 2\). The factor of 2 is \(\dfrac{1}{1 - \frac14} = \dfrac43 = 1.3333\). The factor of 3 is \(\dfrac{1}{1 - \frac19} = \dfrac98 = 1.125\). The factor of 5 is \(\dfrac{1}{1 - \frac1{25}} = 1.0417\). Their product is 1.5625, already close to \(\zeta(2) = 1.6449\), and the remaining primes supply the rest.</p>
+<p>Multiplying \(\zeta(s)\) by \(1 - p^{-s}\) cancels the factor of \(p\) and leaves the product over all the other primes. The next step shows what that multiplication does to a sum over whole numbers.</p>
+
+<h2>Step 2. Removing one Euler factor: strike out the multiples of \(p\)</h2>
+<p>Take the sum over whole numbers of chapter @@ch:theta-sums@@, \(F(x) = \sum_{n \ge 1} f(nx)\). Written out:</p>
+<p class="note">$$F(x) \;=\; f(x) + f(2x) + f(3x) + f(4x) + f(5x) + f(6x) + \cdots$$</p>
+<p>Now rescale by a prime, say \(p = 2\): replace \(x\) by \(2x\).</p>
+<p class="note">$$F(2x) \;=\; f(2x) + f(4x) + f(6x) + f(8x) + \cdots$$</p>
+<p>These are exactly the terms of \(F(x)\) with an even \(n\). Subtract, and they cancel:</p>
+<p class="note">$$F(x) - F(2x) \;=\; f(x) + f(3x) + f(5x) + f(7x) + \cdots$$</p>
+<p>Only the odd \(n\) are left. The same works for any prime: \(F(px)\) collects the terms whose \(n\) is a multiple of \(p\), so</p>
 <p class="note">$$F(x) - F(px) \;=\; \sum_{p\,\nmid\,n} f(nx)$$ The sum on the right runs over the \(n\) that are <em>not</em> divisible by \(p\).</p>
-<p>On Mellin transforms, rescaling by \(p\) is multiplication by \(p^{-s}\) (chapter @@ch:mellin@@), so the operation \(F(x) \mapsto F(x) - F(px)\) multiplies the transform by \(1 - p^{-s}\). That turns \(\zeta(s) \cdot M(f)(s)\) into \(\zeta(s)(1 - p^{-s}) \cdot M(f)(s)\): the Euler product with the factor for \(p\) removed. The paper calls its version of this operation \(\mathrm{PV}_p\).</p>
-
-<h2>The circle of a prime</h2>
-<p>The functions of the form \(g(x) - g(px)\) are exactly the ones that \(\Phi_p\) sends to 0 in chapter @@ch:circle-slots@@. Regarding them as zero leaves the functions on the circle \((0, \infty)\) modulo \(p\), with one slot at each zero of \(1 - p^{-s}\). The trace of \(A(\varphi)\) on that circle was computed in chapter @@ch:m1-trace-two-ways@@: \(\ln p \cdot \sum_{k} \varphi(p^{k})\). In the paper's normalization (the factor \(\sqrt{x}\) in a \(\theta\)-function) the term for \(p^{k}\) is divided by \(p^{k/2}\), and if \(\varphi\) is zero for \(t \le 1\) only \(k \ge 1\) occurs:</p>
-<p class="note">$$\text{contribution of the prime } p \;=\; \ln p \cdot \sum_{k\ge 1} \frac{\varphi(p^{k})}{p^{k/2}}$$</p>
-<p>Added over all primes this is \(\sum_{n} \Lambda(n)\,\varphi(n)/\sqrt{n}\), with the weights \(\Lambda(n)\) of chapter @@ch:primes@@. The paper relates this picture to a proposal of Deninger: a space on which each prime \(p\) appears as a closed orbit of length \(\ln p\).</p>
-
-<h2>Only finitely many primes contribute</h2>
-<p>If \(\varphi\) is zero outside \([A, B]\) with \(A \gt 1\), a prime \(p \gt B\) has no power inside the interval, and its contribution is 0. So for a fixed test function, all but finitely many primes drop out. This is the same observation as "the trace is zero when \(\varphi\) is supported in \((1, \gamma)\)" in chapter @@ch:m1-trace-two-ways@@.</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.1 <small>the contribution of each prime for a test function φ</small></div>
+  <div class="title">Lab @@n@@.1 <small>which whole numbers survive when the multiples of p are struck out</small></div>
+  <div class="ctl">
+    <label>Prime p <select id="pA"><option value="2" selected>2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></label>
+    <label>Exponent s <input type="range" id="sA" min="1.2" max="4" step="0.01" value="2"><output id="sAv"></output></label>
+  </div>
+  <div class="lg"><span><b style="color:var(--s1)">■</b> n not divisible by p: kept</span><span><b style="color:var(--muted)">■</b> multiples of p: these are the terms of F(px), and they cancel</span></div>
+  <div class="tw"><div class="plot"><svg id="svA" viewBox="0 0 640 170" role="img" aria-label="The whole numbers from 1 to 60 with the multiples of the chosen prime struck out"></svg></div></div>
+  <div class="readout" id="rA"></div>
+  <figcaption>The whole numbers 1 to 60. The readout does the same thing to the sum for \(\zeta\) itself, where \(f(n)\) is \(1/n^{s}\): the sum over the surviving \(n\) equals \(\zeta(s)\) times \(1 - p^{-s}\), which is \(\zeta(s)\) with the Euler factor of \(p\) removed.</figcaption>
+</figure>
+
+<div class="practice" id="prS">
+  <h3>Practice 1 · strike out the multiples of a prime</h3>
+  <p>Take \(p =\) <b data-v="p"></b>.</p>
+  <ol>
+    <li>How many of the whole numbers from 1 to <b data-v="N"></b> are not divisible by \(p\)? <span class="ans" data-k="cnt"></span></li>
+    <li>The number \(1 - p^{-2}\): <span class="ans" data-k="fac"></span></li>
+    <li>The sum of \(1/n^{2}\) over all \(n\) not divisible by \(p\). Use \(\zeta(2) = 1.6449\). <span class="ans" data-k="sum"></span></li>
+  </ol>
+</div>
+
+<h2>Step 3. The same thing on the Mellin side</h2>
+<p>Chapter @@ch:mellin@@ showed that rescaling a function by \(p\) multiplies its Mellin transform by \(p^{-s}\). So if the transform of \(F(x)\) is some function \(G(s)\), then the transform of \(F(px)\) is \(p^{-s}\,G(s)\), and</p>
+<p class="note">$$\text{the transform of } F(x) - F(px) \;\text{ is }\; G(s) - p^{-s}G(s) \;=\; \left(1 - p^{-s}\right)\cdot G(s)$$</p>
+<p>The operation “subtract the rescaling by \(p\)” multiplies the transform by \(1 - p^{-s}\). By chapter @@ch:theta-sums@@ the transform of \(F\) is \(\zeta(s) \cdot M(f)(s)\). So the operation turns it into</p>
+<p class="note">$$\zeta(s)\left(1 - p^{-s}\right) \cdot M(f)(s)$$ the Euler product with the factor for \(p\) removed.</p>
+<p>That is step 2 again, seen from the other side: striking out the multiples of \(p\) in the sum is the same as cancelling the Euler factor of \(p\) in the transform. The paper calls its version of this operation \(\mathrm{PV}_p\).</p>
+
+<h2>Step 4. Where \(1 - p^{-s}\) is zero</h2>
+<p>The factor \(1 - p^{-s}\) has been met before with a different letter. In chapters @@ch:m1-trace-two-ways@@ and @@ch:circle-slots@@ the circle made by wrapping \((0, \infty)\) so that \(t\) and \(\gamma t\) are the same point had pure tones \(x^{-s}\), one for each \(s\) with \(\gamma^{s} = 1\). Those are the zeros of \(1 - \gamma^{-s}\). Put \(\gamma = p\):</p>
+<p class="note">$$1 - p^{-s} = 0 \quad\text{exactly when}\quad s = \frac{2\pi i m}{\ln p}, \qquad m \text{ a whole number}$$</p>
+<p>These points lie on the imaginary axis, equally spaced, \(\dfrac{2\pi}{\ln p}\) apart. For \(p = 2\) the spacing is \(\dfrac{6.2832}{0.6931} = 9.065\). For \(p = 3\) it is \(\dfrac{6.2832}{1.0986} = 5.719\). Larger primes have more closely spaced zeros.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.2 <small>the size of 1 − p<sup>−s</sup> along the imaginary axis, s = it</small></div>
+  <div class="ctl">
+    <label>Prime p <select id="pB"><option value="2" selected>2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option></select></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>|1 − p<sup>−it</sup>|</span><span>● its zeros: the tones of the circle with γ = p</span></div>
+  <div class="tw"><div class="plot" id="qB"><svg role="img" aria-label="The absolute value of one minus p to the minus i t, touching zero at equally spaced heights"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rB"></div>
+  <figcaption>The horizontal axis is the height \(t\) of the point \(s = it\). The curve touches 0 at equally spaced heights. Each of those is one tone of the circle of circumference \(\ln p\). Choose a larger prime: the circle is longer, and its tones are closer together.</figcaption>
+</figure>
+
+<div class="practice" id="prT2">
+  <h3>Practice 2 · the tones of a prime's circle</h3>
+  <p>Take \(p =\) <b data-v="p"></b>. The zeros of \(1 - p^{-s}\) are at heights \(0, \pm h, \pm 2h, \dots\) on the imaginary axis.</p>
+  <ol>
+    <li>The spacing \(h\): <span class="ans" data-k="h"></span></li>
+    <li>The height of zero number <b data-v="m"></b> above the real axis: <span class="ans" data-k="hm"></span></li>
+    <li>How many zeros have height above 0 and at most 20? <span class="ans" data-k="cnt"></span></li>
+  </ol>
+</div>
+
+<h2>Step 5. The circle of a prime, and what it contributes</h2>
+<p>The functions of the form \(g(x) - g(px)\) are exactly the ones that \(\Phi_p\) sends to 0 in chapter @@ch:circle-slots@@. Regarding them as zero leaves the functions on the circle \((0, \infty)\) modulo \(p\), with one slot at each zero of \(1 - p^{-s}\). So each prime comes with its own circle, of circumference \(\ln p\).</p>
+<p>The trace of \(A(\varphi)\) on that circle was computed in chapter @@ch:m1-trace-two-ways@@ from the diagonal of the kernel: the circumference, times the values of \(\varphi\) at the powers of \(\gamma\). With \(\gamma = p\) that is \(\ln p \cdot \sum_{k} \varphi(p^{k})\). Two adjustments give the form used here.</p>
+<ul>
+  <li>In the paper's normalization (the factor \(\sqrt{x}\) in a \(\theta\)-function) the term for \(p^{k}\) is divided by \(p^{k/2}\), the square root of \(p^{k}\).</li>
+  <li>If \(\varphi\) is zero for \(t \le 1\), the powers \(p^{0} = 1\), \(p^{-1}\), \(p^{-2}\), … contribute nothing, and only \(k \ge 1\) occurs.</li>
+</ul>
+<p class="note">$$\text{contribution of the prime } p \;=\; \ln p \cdot \sum_{k\ge 1} \frac{\varphi(p^{k})}{p^{k/2}}$$ Read it as: go through the powers \(p, p^{2}, p^{3}, \dots\); at each one take the value of \(\varphi\) there, divide by the square root of that power, add these up, and multiply by \(\ln p\).</p>
+<p><b>With numbers.</b> Take \(p = 2\) and a \(\varphi\) that is zero outside \([3, 20]\). The powers of 2 are 2, 4, 8, 16, 32, …. Of these, 4, 8 and 16 are inside the interval. So the contribution of 2 is</p>
+<p class="note">$$\ln 2\cdot\left(\frac{\varphi(4)}{2}+\frac{\varphi(8)}{2.828}+\frac{\varphi(16)}{4}\right)$$</p>
+<p>For \(p = 3\) the powers inside are 3 and 9 (and \(\varphi(3) = 0\) if \(\varphi\) is continuous, since 3 is the end of the interval). For \(p = 23\) no power is inside, and the contribution is 0.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.3 <small>one prime's circle: the values of φ at its powers</small></div>
+  <div class="ctl">
+    <label>Prime p <select id="pC"><option value="2" selected>2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option></select></label>
+    <label>Center of φ <input type="range" id="cC" min="0.5" max="4" step="0.01" value="2.1"><output id="cCv"></output></label>
+    <label>Width of φ <input type="range" id="wC" min="0.2" max="1.5" step="0.01" value="0.9"><output id="wCv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>the test function φ(t)</span><span>dashed lines: the powers of p</span><span><b style="color:var(--s2)">●</b> the values of φ that enter this prime's contribution</span></div>
+  <div class="tw"><div class="plot" id="qC"><svg role="img" aria-label="A test function on a logarithmic axis with the powers of the chosen prime marked"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rC"></div>
+  <figcaption>This is the top picture of the two-sided lab in chapter @@ch:m1-trace-two-ways@@, with \(\gamma\) replaced by a prime. The dashed lines are one turn of that prime's circle apart on the logarithmic scale. The readout lists each term \(\ln p \cdot \varphi(p^{k})/p^{k/2}\) and their sum. Change the prime: the dashed lines move, and different values of the same \(\varphi\) are picked out.</figcaption>
+</figure>
+
+<p>Added over all primes, the contributions are \(\sum_{n} \Lambda(n)\,\varphi(n)/\sqrt{n}\), with the weights \(\Lambda(n)\) of chapter @@ch:primes@@: \(\Lambda(n)\) is \(\ln p\) when \(n\) is a power of the prime \(p\), and 0 otherwise. Each prime power \(n = p^{k}\) appears once, in the contribution of its own prime, with weight \(\ln p\). The paper relates this picture to a proposal of Deninger: a space on which each prime \(p\) appears as a closed orbit of length \(\ln p\).</p>
+
+<div class="practice" id="prC">
+  <h3>Practice 3 · the contribution of one prime</h3>
+  <p>Suppose \(\varphi\) is zero outside the interval from <b data-v="A"></b> to <b data-v="B"></b>, and equals 1 at every whole number inside it. Take \(p =\) <b data-v="p"></b>.</p>
+  <ol>
+    <li>How many powers \(p^{k}\) with \(k \ge 1\) lie inside the interval? <span class="ans" data-k="cnt"></span></li>
+    <li>The contribution of \(p\), \(\ln p \cdot \sum \varphi(p^{k})/p^{k/2}\): <span class="ans" data-k="con"></span></li>
+    <li>The largest prime that contributes anything for this \(\varphi\): <span class="ans" data-k="big"></span></li>
+  </ol>
+</div>
+
+<h2>Step 6. Only finitely many primes contribute</h2>
+<p>If \(\varphi\) is zero outside \([A, B]\) with \(A \gt 1\), a prime \(p \gt B\) has no power inside the interval, and its contribution is 0. So for a fixed test function, all but finitely many primes drop out. This is the same observation as "the trace is zero when \(\varphi\) is supported in \((1, \gamma)\)" in chapter @@ch:m1-trace-two-ways@@: for a prime \(p \gt B\), the whole of \(\varphi\) sits strictly inside the first turn of that prime's circle, between 1 and \(p\).</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.4 <small>the contribution of each prime for a test function φ</small></div>
   <div class="ctl">
     <label>Center of φ <input type="range" id="cc" min="0.5" max="4" step="0.01" value="2"><output id="ccv"></output></label>
     <label>Width of φ <input type="range" id="ww" min="0.2" max="1" step="0.01" value="0.6"><output id="wwv"></output></label>
@@ -29,12 +130,14 @@
 
 <h2>What the paper does with this</h2>
 <p>The paper works in the completed spaces of chapter @@ch:thin-strip@@. It splits the kernel of the operator into one piece for each prime outside a finite set \(S\), plus a remainder; \(S\) depends on the test function and on the character. For the pieces outside \(S\) it shows that the integral along the diagonal is 0. The remainder involves only the finitely many primes in \(S\) and the real numbers, and is computed with a version of an existing result, the "S-local trace formula" of Connes and Meyer. The paper notes that the non-vanishing of the L-function on the line \(\operatorname{Re} s = 1\), a classical theorem, is used as an input.</p>
-<p class="note warn">The lab shows the arithmetic that the construction is designed to reproduce. It does not test the construction: the splitting of the kernel and the vanishing of the pieces are statements about operators on the completed spaces, and they are where the paper's new work lies.</p>
+<p class="note warn">The labs show the arithmetic that the construction is designed to reproduce. They do not test the construction: the splitting of the kernel and the vanishing of the pieces are statements about operators on the completed spaces, and they are where the paper's new work lies.</p>
 
 <div class="try">
   <h3>Things to try</h3>
   <ul>
-    <li>Narrow \(\varphi\) and slide its center. Dots light up one at a time as primes pass through the interval.</li>
+    <li>In Lab @@n@@.1, choose \(p = 3\) and count the surviving numbers in the first row. Two out of every three survive.</li>
+    <li>In Lab @@n@@.3, keep \(\varphi\) fixed and step through the primes. Find a prime for which no dashed line falls under the bump.</li>
+    <li>In Lab @@n@@.4, narrow \(\varphi\) and slide its center. Dots light up one at a time as primes pass through the interval.</li>
     <li>Center \(\varphi\) near \(t = 8\) with a small width. The prime 2 contributes through its cube, and 7 directly.</li>
     <li>Move \(\varphi\) far to the right. More primes contribute, but each term is divided by \(\sqrt{p}\).</li>
   </ul>
@@ -46,6 +149,7 @@
     <li>Prove that \(F(x) - F(px)\) is the sum of \(f(nx)\) over \(n\) not divisible by \(p\).<details><summary>Solution</summary><p>\(F(px) = \sum_{n} f(npx) = \sum f(mx)\) over the multiples \(m = np\) of \(p\). Subtracting it from the sum over all \(m\) leaves the \(m\) that are not multiples of \(p\).</p></details></li>
     <li>\(\varphi\) is zero outside \([2, 30]\). Which values of \(\varphi\) appear in the contribution of the prime 2, and of the prime 31?<details><summary>Solution</summary><p>For 2: the powers inside \([2, 30]\) are 2, 4, 8, 16, so the contribution is \(\ln 2 \cdot \left(\dfrac{\varphi(2)}{\sqrt{2}} + \dfrac{\varphi(4)}{2} + \dfrac{\varphi(8)}{\sqrt{8}} + \dfrac{\varphi(16)}{4}\right)\). For 31: no power is inside, so the contribution is 0.</p></details></li>
     <li>Where are the zeros of \(1 - 5^{-s}\), and how far apart are they?<details><summary>Solution</summary><p>\(5^{-s} = 1\) when \(s \ln 5 = 2\pi i m\): at \(s = \dfrac{2\pi i m}{\ln 5}\), on the imaginary axis, spaced \(\dfrac{2\pi}{\ln 5} \approx 3.90\) apart. Larger primes have more closely spaced zeros.</p></details></li>
+    <li>Apply the operation of step 2 twice, first with \(p = 2\) and then with \(p = 3\). Which \(n\) are left, and what factor multiplies the transform?<details><summary>Solution</summary><p>After the first, the odd \(n\) are left. The second strikes out the multiples of 3 among them. What remains is the \(n\) divisible by neither 2 nor 3: 1, 5, 7, 11, 13, …. The transform has been multiplied by \((1 - 2^{-s})(1 - 3^{-s})\), so two Euler factors are gone.</p></details></li>
   </ol>
 </div>
 
@@ -57,15 +161,61 @@
   <li data-a="1"><p>What plays the role of the circle's \(\gamma\) for the prime 7, and what is the "length" of its circle?</p>
     <ul><li>\(\gamma = 7\), length \(\ln 7\)</li><li>\(\gamma = \ln 7\), length 7</li><li>\(\gamma = \sqrt{7}\), length \(\tfrac12\)</li></ul>
     <p class="why">The factor \(1 - 7^{-s}\) is the circle factor with \(\gamma = 7\). In the coordinate \(\ln t\) the circle has circumference \(\ln 7\), which is the weight in front of its contribution.</p></li>
-  <li data-a="3"><p>The lab adds up \(\ln p \cdot \varphi(p^{k})/p^{k/2}\). What does that establish about the paper?</p>
+  <li data-a="3"><p>Lab @@n@@.4 adds up \(\ln p \cdot \varphi(p^{k})/p^{k/2}\). What does that establish about the paper?</p>
     <ul><li>That the paper's splitting of the kernel is correct</li><li>That only finitely many primes exist</li><li>Only what the construction is meant to reproduce; the splitting itself is a claim about operators on the completed spaces that the lab does not touch</li></ul>
     <p class="why">The arithmetic is classical. The new and unverified part is that the operator's kernel really decomposes this way after completion, and that the pieces outside the finite set \(S\) integrate to 0.</p></li>
 </ol>
 
 <script>
 (function () {
-  var L = Lab;
+  var L = Lab, TAU = 2 * Math.PI;
   function bump(u) { return Math.abs(u) < 1 ? Math.exp(1 - 1 / (1 - u * u)) : 0; }
+  function f2(v) { return v.toFixed(2); }
+  function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+
+  // ---- step 2: strike out the multiples of p
+  L.bind({ pA: null, sA: f2 }, function (v) {
+    var p = v.pA, s = v.sA, h = '', n, cw = 30, x0 = 20, y0 = 14, rh = 30, kept = 0, sum = 0;
+    for (n = 1; n <= 60; n++) {
+      var col = (n - 1) % 20, row = Math.floor((n - 1) / 20), x = x0 + col * cw, y = y0 + row * (rh + 14), out = n % p === 0;
+      if (!out) kept++;
+      h += '<rect x="' + x + '" y="' + y + '" width="' + (cw - 4) + '" height="' + rh + '" rx="3" style="fill:' + (out ? 'none' : 'var(--accent-soft)') + ';stroke:' + (out ? 'var(--rule)' : 'var(--s1)') + ';stroke-width:1.2"/>';
+      h += '<text class="tk" text-anchor="middle" x="' + (x + (cw - 4) / 2) + '" y="' + (y + rh / 2 + 4) + '" style="' + (out ? 'text-decoration:line-through;opacity:.55' : 'fill:var(--fg);font-weight:600') + '">' + n + '</text>';
+      if (out) h += '<line x1="' + (x + 3) + '" y1="' + (y + rh - 3) + '" x2="' + (x + cw - 7) + '" y2="' + (y + 3) + '" style="stroke:var(--muted);stroke-width:1"/>';
+    }
+    document.getElementById('svA').innerHTML = h;
+    for (n = 1; n <= 20000; n++) if (n % p) sum += Math.pow(n, -s);
+    sum += Math.pow(20000, 1 - s) / (s - 1) * (1 - 1 / p);  // the rest of the sum, estimated by an integral as in the zeta chapters
+    var z = L.zeta(s, 0)[0];
+    put('rA', ['kept, out of 60: <b>' + kept + '</b>', 'sum of 1/n<sup>s</sup> over all n: ζ(s) = <b>' + m(z) + '</b>', 'over n not divisible by ' + p + ': <b>' + m(sum) + '</b>',
+      'ζ(s) · (1 − ' + p + '<sup>−s</sup>) = ' + m(z) + ' · ' + m(1 - Math.pow(p, -s)) + ' = <b>' + m(z * (1 - Math.pow(p, -s))) + '</b>']);
+  });
+
+  // ---- step 4: zeros of 1 - p^(-s) on the imaginary axis
+  L.bind({ pB: null }, function (v) {
+    var p = v.pB, lp = Math.log(p), h = TAU / lp, marks = [], k;
+    for (k = 0; k * h <= 30; k++) marks.push({ x: k * h, y: 0, c: 'var(--s2)' });
+    L.plot('qB', { x: [0, 30], y: [0, 2.2], xt: [0, 5, 10, 15, 20, 25, 30], yt: [0, 1, 2], xl: 'height t', xn: 't', dp: 3, xdp: 2, h: 220, marks: marks,
+      series: [{ n: '|1 − p^(−it)|', c: 'var(--s2)', pts: L.sample(0, 30, 900, false, function (t) { return 2 * Math.abs(Math.sin(t * lp / 2)); }) }] });
+    put('rB', ['circumference of the circle: ln ' + p + ' = <b>' + m(lp) + '</b>', 'spacing of the zeros: 2π / ln ' + p + ' = <b>' + m(h, 3) + '</b>', 'zeros with height from 0 to 30: <b>' + marks.length + '</b>']);
+  });
+
+  // ---- step 5: one prime's circle
+  L.bind({ pC: null, cC: function (v) { return 't = ' + Math.exp(v).toFixed(2); }, wC: f2 }, function (v) {
+    var p = v.pC, c = v.cC, w = Math.min(v.wC, c - 0.02), A = Math.exp(c - w), B = Math.exp(c + w), vl = [{ x: 1, t: '1' }], marks = [], terms = [], total = 0, q, k, val;
+    for (k = 1, q = p; q <= 200; k++, q *= p) {
+      vl.push({ x: q, t: k === 1 ? '' + p : p + SUP.charAt(k) });
+      val = bump((Math.log(q) - c) / w);
+      if (val > 0) { marks.push({ x: q, y: val, c: 'var(--s2)' }); terms.push('at ' + q + ': ln ' + p + ' · ' + m(val, 3) + ' / ' + m(Math.sqrt(q), 3) + ' = <b>' + m(Math.log(p) * val / Math.sqrt(q)) + '</b>'); total += Math.log(p) * val / Math.sqrt(q); }
+    }
+    L.plot('qC', { x: [0.8, 200], y: [0, 1.15], log: true, xt: [1, 2, 5, 10, 20, 50, 100, 200], yt: [0, 0.5, 1], xl: 't (log scale)', xn: 't', dp: 3, h: 230, vlines: vl, marks: marks,
+      series: [{ n: 'φ(t)', c: 'var(--s1)', pts: L.sample(0.8, 200, 900, true, function (t) { return bump((Math.log(t) - c) / w); }) }] });
+    put('rC', ['φ is zero outside [<b>' + A.toFixed(2) + '</b>, <b>' + B.toFixed(2) + '</b>]'].concat(terms.length ? terms : ['no power of ' + p + ' lies inside'], ['contribution of ' + p + ': <b>' + m(total) + '</b>']));
+  });
+
+  // ---- step 6: every prime at once
   L.bind({ cc: function (v) { return 't = ' + Math.exp(v).toFixed(2); }, ww: function (v) { return v.toFixed(2); } }, function (v) {
     var c = v.cc, w = Math.min(v.ww, c - 0.02), A = Math.exp(c - w), B = Math.exp(c + w), marks = [], total = 0, count = 0, top = 0;
     L.primes.forEach(function (p) {
@@ -80,6 +230,32 @@
       vlines: [{ x: Math.max(A, 1.5), t: A.toFixed(1) }, { x: B, t: B.toFixed(1) }], marks: marks,
       series: [{ n: 'zero', c: 'var(--rule)', pts: [[1.5, 0], [200, 0]] }] });
     document.getElementById('r1').innerHTML = '<span>φ is zero outside [<b>' + A.toFixed(2) + '</b>, <b>' + B.toFixed(2) + '</b>]</span><span>primes with a nonzero contribution: <b>' + count + '</b></span><span>total Σ Λ(n) φ(n) / √n = <b>' + total.toFixed(4) + '</b></span>';
+  });
+
+  // ---- practice
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  Practice.add('prS', function () {
+    var p = pick([2, 3, 5, 7]), N = pick([20, 30, 50, 100]), mult = Math.floor(N / p), fac = 1 - 1 / (p * p);
+    return { v: { p: p, N: N }, a: { cnt: N - mult, fac: fac, sum: 1.6449 * fac }, tol: { cnt: 0, fac: 0.005, sum: 0.005 },
+      hint: 'Count the multiples of p up to N (divide N by p and round down) and subtract them. For the last blank, striking out the multiples of p multiplies the whole sum by 1 − p<sup>−s</sup>, here with s = 2.',
+      sol: 'The multiples of ' + p + ' up to ' + N + ' number ' + mult + ' (' + N + '/' + p + ' rounded down), so <b>' + (N - mult) + '</b> numbers are left. 1 − ' + p + '<sup>−2</sup> = 1 − 1/' + p * p + ' = <b>' + m(fac) + '</b>. The sum is ζ(2) · ' + m(fac) + ' = 1.6449 · ' + m(fac) + ' = <b>' + m(1.6449 * fac) + '</b>.',
+      after: 'The Euler factor of ' + p + ' at s = 2 is 1/' + m(fac) + ' = ' + m(1 / fac) + '. Removing it from ζ(2) leaves the product over all the other primes.' };
+  });
+  Practice.add('prT2', function () {
+    var p = pick([2, 3, 5, 7, 11]), mm = pick([2, 3, 4]), h = TAU / Math.log(p);
+    return { v: { p: p, m: mm }, a: { h: h, hm: mm * h, cnt: Math.floor(20 / h) }, tol: { h: 0.01, hm: 0.02, cnt: 0 },
+      hint: 'p<sup>−s</sup> = 1 when s · ln p is a whole multiple of 2πi. So the spacing is 2π / ln p, with 2π = 6.2832.',
+      sol: 'ln ' + p + ' = ' + m(Math.log(p)) + ', so h = 6.2832 / ' + m(Math.log(p)) + ' = <b>' + m(h, 3) + '</b>. Zero number ' + mm + ' is at ' + mm + ' · ' + m(h, 3) + ' = <b>' + m(mm * h, 3) + '</b>. Up to height 20 there are 20/' + m(h, 3) + ' = ' + m(20 / h, 2) + ', rounded down: <b>' + Math.floor(20 / h) + '</b>.',
+      after: 'These are the tones of the circle of circumference ln ' + p + ' = ' + m(Math.log(p), 3) + '. A longer circle has more tones below any given height.' };
+  });
+  Practice.add('prC', function () {
+    var I = pick([[1.5, 30.5], [2.5, 100.5], [1.5, 10.5], [4.5, 50.5], [3.5, 20.5]]), p = pick([2, 3, 5]), A = I[0], B = I[1], q, ks = [], sum = 0, big = 2;
+    for (q = p; q <= B; q *= p) if (q >= A) { ks.push(q); sum += 1 / Math.sqrt(q); }
+    L.primes.forEach(function (r) { if (r <= B) big = r; });
+    return { v: { A: A, B: B, p: p }, a: { cnt: ks.length, con: Math.log(p) * sum, big: big }, tol: { cnt: 0, con: 0.005, big: 0 },
+      hint: 'List the powers p, p², p³, … and keep those between ' + A + ' and ' + B + '. Each kept power n adds 1/√n, and the total is multiplied by ln p. A prime contributes when one of its powers is inside, and the prime itself is its smallest power.',
+      sol: 'The powers of ' + p + ' inside the interval are ' + ks.join(', ') + ': <b>' + ks.length + '</b> of them. The contribution is ln ' + p + ' · (' + ks.map(function (n) { return '1/√' + n; }).join(' + ') + ') = ' + m(Math.log(p)) + ' · ' + m(sum) + ' = <b>' + m(Math.log(p) * sum) + '</b>. The largest prime not exceeding ' + B + ' is <b>' + big + '</b>; every larger prime has no power inside.',
+      after: 'So for this φ the geometric side involves only the primes up to ' + big + ', a finite list. That is what makes the reduction of step 6 possible.' };
   });
 })();
 </script>
