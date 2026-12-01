@@ -733,5 +733,39 @@
   ],
   "def": "One of the ways of measuring the size of numbers in a number field: one for each prime (the finite places) and finitely many ordinary ones (the infinite places).",
   "wiki": "Valuation_(algebra)"
+ },
+ {
+  "term": "matrix",
+  "match": [
+   "matrices",
+   "matrix"
+  ],
+  "def": "A rectangular table of numbers, used as a rule that turns one vector into another: each row of the table produces one entry of the answer.",
+  "wiki": "Matrix_(mathematics)"
+ },
+ {
+  "term": "determinant",
+  "match": [
+   "determinant"
+  ],
+  "def": "A single number computed from a square matrix. For a 2 × 2 matrix with rows a, b and c, d it is ad − bc. It is the factor by which the matrix multiplies areas, and it is 0 exactly when the matrix squashes the plane onto a line or a point.",
+  "wiki": "Determinant"
+ },
+ {
+  "term": "eigenvector",
+  "match": [
+   "eigenvectors",
+   "eigenvector"
+  ],
+  "def": "A nonzero vector that a matrix does not turn: it comes out pointing along the same line, multiplied by a number. That number is the eigenvalue.",
+  "wiki": "Eigenvalues_and_eigenvectors"
+ },
+ {
+  "term": "identity matrix",
+  "match": [
+   "identity matrix"
+  ],
+  "def": "The matrix that leaves every vector as it is: 1 in every diagonal position and 0 everywhere else.",
+  "wiki": "Identity_matrix"
  }
 ]

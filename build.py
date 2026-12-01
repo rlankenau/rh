@@ -24,6 +24,7 @@ PARTS = [
         ("primes", "Counting primes"),
         ("zeta", "The zeta function"),
         ("complex-zeta", "Complex inputs"),
+        ("matrices", "Matrices"),
         ("taylor", "Taylor series"),
         ("analytic", "Analytic functions"),
         ("continuation", "Analytic continuation"),

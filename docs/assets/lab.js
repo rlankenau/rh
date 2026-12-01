@@ -161,8 +161,13 @@
     go();
   }
 
+  // A matrix (or, with one column, a column vector) as HTML, for readouts and practice solutions: mx([[3, 1], [1, 3]]).
+  function mx(rows) {
+    return '<span class="mx" style="--c:' + rows[0].length + '">' + rows.map(function (r) { return r.map(function (v) { return '<span>' + String(v).replace(/^-/, '−') + '</span>'; }).join(''); }).join('') + '</span>';
+  }
+
   var Lab = { ZEROS: ZEROS, NMAX: NMAX, EULER: EULER, LOG2PI: LOG2PI, primes: primes, lam: lam, psiP: psiP,
     psi: psi, primePi: primePi, gz: gz, psiWaves: psiWaves, gzWaves: gzWaves, li: li, zeta: zeta, zetaAbs: zetaAbs,
-    sample: sample, steps: steps, ticks: ticks, fmt: fmt, plot: plot, bind: bind };
+    sample: sample, steps: steps, ticks: ticks, fmt: fmt, plot: plot, bind: bind, mx: mx };
   if (typeof module !== 'undefined' && module.exports) module.exports = Lab; else root.Lab = Lab;
 })(typeof window !== 'undefined' ? window : this);

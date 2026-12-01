@@ -36,18 +36,18 @@ main{min-width:0;display:flex;flex-direction:column;gap:1.1rem}
 h1{font-family:var(--display);font-weight:600;font-size:2.1rem;line-height:1.15;margin:0;text-wrap:balance}
 h2{font-family:var(--display);font-weight:600;font-size:1.4rem;margin:1.2rem 0 0;text-wrap:balance}
 h3{font-size:1rem;font-weight:600;margin:.4rem 0 0}
-p,ul,ol{margin:0;max-width:80ch}
+p,ul,ol{margin:0}
 main li{margin-bottom:.35rem}
-.lede{font-size:1.1rem;color:var(--muted);max-width:72ch}
+.lede{font-size:1.1rem;color:var(--muted)}
 code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere}
 pre{font-family:var(--mono);font-size:.82rem;line-height:1.5;background:var(--code-bg);border:1px solid var(--rule);border-radius:4px;padding:.8rem 1rem;margin:0;overflow-x:auto;white-space:pre;max-width:100%}
 .chip{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.03em;padding:.1rem .5rem;border-radius:999px;white-space:nowrap}
 .chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.open{background:var(--open-soft);color:var(--open)}
 
 /* callouts */
-.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:.7rem 1rem;max-width:80ch}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:.7rem 1rem}
 .note.warn{border-left-color:var(--warn);background:var(--warn-soft)}
-.box{border:1px solid var(--rule);border-radius:6px;background:var(--panel);padding:.9rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;max-width:80ch}
+.box{border:1px solid var(--rule);border-radius:6px;background:var(--panel);padding:.9rem 1.1rem;display:flex;flex-direction:column;gap:.5rem}
 .box h3{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
 /* labs */
@@ -72,8 +72,8 @@ pre{font-family:var(--mono);font-size:.82rem;line-height:1.5;background:var(--co
 .tip[hidden]{display:none}
 .readout{display:flex;gap:.5rem 1.6rem;flex-wrap:wrap;font-size:.9rem;font-variant-numeric:tabular-nums}
 .readout b{font-weight:600}
-.lab figcaption{font-size:.88rem;color:var(--muted);max-width:80ch}
-.try{border:1px dashed var(--rule);border-radius:6px;padding:.8rem 1.1rem;max-width:80ch}
+.lab figcaption{font-size:.88rem;color:var(--muted)}
+.try{border:1px dashed var(--rule);border-radius:6px;padding:.8rem 1.1rem}
 .try h3{margin:0 0 .4rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 
 /* glossary */
@@ -87,7 +87,7 @@ button.g:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gpop[hidden]{display:none}
 .gpop p{margin:0;max-width:none}
 .gpop .gl{display:flex;gap:1rem;font-size:.85rem}
-.glist{display:flex;flex-direction:column;gap:.9rem;max-width:80ch;margin:0;padding:0}
+.glist{display:flex;flex-direction:column;gap:.9rem;margin:0;padding:0}
 .glist div{display:flex;flex-direction:column;gap:.15rem;scroll-margin-top:1rem}
 .glist dt{font-weight:600}
 .glist dd{margin:0}
@@ -106,13 +106,13 @@ table.sym code{white-space:nowrap}
 .toc .extra a[aria-current="page"]{color:var(--accent);font-weight:600}
 
 /* exercises and quizzes */
-.ex{border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:6px;padding:.8rem 1.1rem;max-width:80ch;display:flex;flex-direction:column;gap:.5rem}
+.ex{border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:6px;padding:.8rem 1.1rem;display:flex;flex-direction:column;gap:.5rem}
 .ex h3{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .ex ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.7rem}
 .ex details{margin-top:.3rem}
 .ex summary{cursor:pointer;color:var(--accent);font-size:.9rem;width:fit-content}
 .ex details>p{margin:.4rem 0 0;padding:.5rem .8rem;background:var(--accent-soft);border-radius:4px}
-ol.quiz{max-width:80ch;margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:1.4rem}
+ol.quiz{margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:1.4rem}
 ol.quiz>li>p{margin:0 0 .5rem}
 ol.quiz ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 ol.quiz .opt{font:inherit;color:inherit;text-align:left;width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.5rem .8rem;cursor:pointer}
@@ -124,7 +124,7 @@ ol.quiz .opt.right::after{content:" ✓";color:var(--ok);font-weight:600}
 ol.quiz .opt.wrong{border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn);opacity:1}
 ol.quiz .opt.wrong::after{content:" ✗";color:var(--warn);font-weight:600}
 ol.quiz .why{margin:.5rem 0 0;padding:.5rem .8rem;background:var(--accent-soft);border-radius:4px}
-.qbar{max-width:80ch;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;padding:.6rem .9rem;border:1px solid var(--rule);border-radius:6px;background:var(--panel)}
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;padding:.6rem .9rem;border:1px solid var(--rule);border-radius:6px;background:var(--panel)}
 .qbar.stick{position:sticky;bottom:.5rem}
 .qbar button{font:inherit;color:var(--accent);background:none;border:1px solid var(--rule);border-radius:6px;padding:.25rem .7rem;cursor:pointer}
 
@@ -173,7 +173,7 @@ footer.site{color:var(--muted);font-size:.9rem;margin-top:1rem}
 .cbox button.send{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
 .cbox button:disabled{opacity:.6;cursor:default}
 .cbox .note{color:var(--muted);font-size:.8rem}
-.comments{max-width:80ch;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.95rem}
+.comments{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.95rem}
 .comments h2{font-size:1.05rem;margin:0 0 .4rem}
 .comments p{margin:0 0 .5rem}
 .comments .add{font:inherit;font-size:.9rem;color:var(--accent);background:none;border:1px solid var(--rule);border-radius:6px;padding:.25rem .7rem;cursor:pointer}
@@ -201,7 +201,7 @@ h3 .chip{margin-left:.4rem;vertical-align:middle}
 .path{font-family:var(--mono);font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
 .fig{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.8rem}
 .fig .tw svg{display:block;width:100%;min-width:30rem;height:auto}
-.fig figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem;max-width:80ch}
+.fig figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem}
 svg.dg{color:var(--fg)}
 .dg text{fill:currentColor;font-family:var(--body);font-size:12px}
 .dg .mu{fill:var(--muted)}
@@ -221,7 +221,7 @@ main [id]{scroll-margin-top:1rem}
 }
 
 /* practice problems with typed answers */
-.practice{border:1px solid var(--rule);border-top:3px solid var(--ok);border-radius:6px;background:var(--panel);padding:1rem;display:flex;flex-direction:column;gap:.6rem;max-width:80ch}
+.practice{border:1px solid var(--rule);border-top:3px solid var(--ok);border-radius:6px;background:var(--panel);padding:1rem;display:flex;flex-direction:column;gap:.6rem}
 .practice h3{margin:0}
 .practice h3 small{font-weight:400;color:var(--muted);margin-left:.5rem}
 .practice ol{padding-left:1.3rem;display:flex;flex-direction:column;gap:.6rem}
@@ -253,3 +253,13 @@ main [id]{scroll-margin-top:1rem}
 
 /* a block that holds a displayed formula may use the whole reading column */
 .note:has(.katex-display),main p:has(.katex-display),main li:has(.katex-display),.ex:has(.katex-display),.practice:has(.katex-display){max-width:none}
+
+/* matrices and column vectors written in HTML, for places where the entries are filled in by a script.
+   <span class="mx"><b>3</b><b>1</b><b>1</b><b>3</b></span> is a 2 x 2 matrix; style="--c:1" makes a column vector. */
+.mx{display:inline-grid;grid-template-columns:repeat(var(--c,2),auto);gap:.1em .9em;align-items:center;justify-items:center;vertical-align:middle;position:relative;
+  padding:.15em .6em;margin:0 .25em;font-variant-numeric:tabular-nums;line-height:1.35}
+.mx>*{font-weight:inherit}
+.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:.4em;border:1.5px solid currentColor}
+.mx::before{left:0;border-right:0;border-radius:.45em 0 0 .45em/50% 0 0 50%;border-top-color:transparent;border-bottom-color:transparent}
+.mx::after{right:0;border-left:0;border-radius:0 .45em .45em 0/0 50% 50% 0;border-top-color:transparent;border-bottom-color:transparent}
+.practice .mx{margin:.25em .35em}

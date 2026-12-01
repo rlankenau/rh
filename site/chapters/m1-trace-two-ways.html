@@ -3,7 +3,7 @@
 <p class="note">Based on the toy example in the paper's introduction (pages 11–33), which I read in full. The lab computes both sides numerically; the Lean file <code>RH/Toy.lean</code> states the identity and proves one consequence from it.</p>
 
 <h2>The idea in a 2 × 2 table of numbers</h2>
-<p>Before any circles, here is what “a trace computed two ways” means in the smallest case. Take the matrix</p>
+<p>Before any circles, here is what “a trace computed two ways” means in the smallest case. Chapter @@ch:matrices@@ goes through matrices from the beginning; this section and the next repeat the two facts from it that this chapter uses. Take the matrix</p>
 <p class="note">$$A \;=\; \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$$</p>
 <p><b>First way: add the diagonal.</b> The entries from top left to bottom right are 3 and 3. Their sum is 6. This number is called the trace of \(A\).</p>
 <p>The second way needs one thing first: what a matrix does.</p>
@@ -40,7 +40,7 @@
 
 <div class="practice" id="prT">
   <h3>Practice 1 · a trace, two ways</h3>
-  <p>Take the matrix with <b data-v="a"></b> in both diagonal positions and <b data-v="b"></b> in the other two. It stretches \((1, 1)\) by one factor and \((1, -1)\) by another.</p>
+  <p>Take the matrix <span class="mx"><b data-v="a"></b><b data-v="b"></b><b data-v="b"></b><b data-v="a"></b></span>. It stretches \((1, 1)\) by one factor and \((1, -1)\) by another.</p>
   <ol>
     <li>The sum of the diagonal: <span class="ans" data-k="tr"></span></li>
     <li>The factor by which it stretches \((1, 1)\): <span class="ans" data-k="e1"></span></li>
@@ -68,7 +68,7 @@
 
 <div class="practice" id="prE">
   <h3>Practice 2 · find the eigenvalues and eigenvectors</h3>
-  <p>Take the matrix whose first row is <b data-v="a"></b>, <b data-v="b"></b> and whose second row is <b data-v="c"></b>, <b data-v="d"></b>.</p>
+  <p>Take the matrix <span class="mx"><b data-v="a"></b><b data-v="b"></b><b data-v="c"></b><b data-v="d"></b></span>, and call its entries \(a, b\) in the first row and \(c, d\) in the second.</p>
   <ol>
     <li>The sum of the diagonal, \(a + d\): <span class="ans" data-k="tr"></span></li>
     <li>The determinant, \(ad - bc\): <span class="ans" data-k="det"></span></li>

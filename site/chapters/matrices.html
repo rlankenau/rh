@@ -1,0 +1,421 @@
+<h1>Matrices</h1>
+<p class="lede">A matrix is a table of numbers used as a rule: it turns one vector into another. Part II of this site is about operators, which are matrices with infinitely many rows, and about their eigenvalues and their traces. This chapter is a refresher on the 2 × 2 case, where every idea can be drawn.</p>
+<p class="note">Standard material from a first course in linear algebra, with nothing about primes or \(\zeta\) in it. It is used from chapter @@ch:m1-trace-two-ways@@ on. If matrices are fresh in your mind, read steps 7 to 10 and skip the rest.</p>
+
+<h2>Step 1. Vectors</h2>
+<p>A vector is a pair of numbers \((x, y)\). Draw it as an arrow from the origin to the point \((x, y)\). Chapter @@ch:complex-zeta@@ drew complex numbers the same way.</p>
+<p>Two things can be done with vectors.</p>
+<ul>
+  <li><b>Add them</b>, entry by entry: \((2, 1) + (1, 2) = (3, 3)\). In the picture, slide the second arrow so that it starts at the tip of the first. The sum is the arrow from the origin to where you end up.</li>
+  <li><b>Scale one</b> by a number, entry by entry: \(2 \cdot (2, 1) = (4, 2)\). The arrow keeps its direction and becomes twice as long. A negative number also reverses it.</li>
+</ul>
+<p>In a calculation a vector is written as a column, \(\begin{pmatrix} 2 \\ 1 \end{pmatrix}\). In a sentence it is written \((2, 1)\) to save space. They mean the same thing.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>adding two vectors, and scaling one</small></div>
+  <div class="ctl">
+    <label>v, first entry <input type="range" id="vx" min="-3" max="3" step="0.1" value="1"><output id="vxv"></output></label>
+    <label>v, second entry <input type="range" id="vy" min="-3" max="3" step="0.1" value="2"><output id="vyv"></output></label>
+    <label>Scale u by <input type="range" id="sc" min="-2" max="2" step="0.1" value="1.5"><output id="scv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>u = (2, 1)</span><span><i style="background:var(--s2)"></i>v</span><span><i style="background:var(--ok)"></i>u + v</span><span><i style="background:var(--muted)"></i>the scaled copy of u</span><span>dashed: v moved to the tip of u</span></div>
+  <div class="tw"><div class="plot"><svg id="sv1" viewBox="0 0 640 400" role="img" aria-label="Two vectors, their sum, and a scaled copy of the first, drawn as arrows"></svg></div></div>
+  <div class="readout" id="r1"></div>
+  <figcaption>The green arrow ends where the dashed copy of \(v\) ends: adding is “one arrow, then the other”. The gray arrow always lies along the line of \(u\); scaling never turns a vector.</figcaption>
+</figure>
+
+<h2>Step 2. A matrix, and the row rule</h2>
+<p>A 2 × 2 matrix is four numbers in a square. It is a machine: a vector goes in and a vector comes out. The rule is that each row of the matrix produces one entry of the answer. Multiply the row's two numbers by \(x\) and \(y\), in order, and add.</p>
+<p class="note">$$\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} \;=\; \begin{pmatrix} a\cdot x + b\cdot y \\ c\cdot x + d\cdot y \end{pmatrix} \qquad \begin{array}{l}\leftarrow \text{from the first row, } a \text{ and } b \\ \leftarrow \text{from the second row, } c \text{ and } d\end{array}$$</p>
+<p>This chapter's running example is</p>
+<p class="note">$$A \;=\; \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$$</p>
+<p>Here it is applied to four vectors, with every multiplication written out.</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Vector in</th><th>First row: 2·x + 1·y</th><th>Second row: 0·x + 3·y</th><th>Vector out</th></tr></thead>
+  <tbody>
+    <tr><td>\((1, 0)\)</td><td>2·1 + 1·0 = 2</td><td>0·1 + 3·0 = 0</td><td>\((2, 0)\)</td></tr>
+    <tr><td>\((0, 1)\)</td><td>2·0 + 1·1 = 1</td><td>0·0 + 3·1 = 3</td><td>\((1, 3)\)</td></tr>
+    <tr><td>\((1, 1)\)</td><td>2·1 + 1·1 = 3</td><td>0·1 + 3·1 = 3</td><td>\((3, 3)\)</td></tr>
+    <tr><td>\((2, -1)\)</td><td>2·2 + 1·(−1) = 3</td><td>0·2 + 3·(−1) = −3</td><td>\((3, -3)\)</td></tr>
+  </tbody>
+</table></div>
+<p>Look at the first two rows of the table. The vector \((1, 0)\) comes out as \((2, 0)\), which is the first column of \(A\). The vector \((0, 1)\) comes out as \((1, 3)\), the second column. That is true for every matrix: <b>the columns of a matrix are where it sends \((1, 0)\) and \((0, 1)\)</b>.</p>
+
+<div class="practice" id="pM1">
+  <h3>Practice 1 · a matrix times a vector <small>step 2</small></h3>
+  <p>Apply the matrix <span class="mx"><b data-v="a"></b><b data-v="b"></b><b data-v="c"></b><b data-v="d"></b></span> to the vector <span class="mx" style="--c:1"><b data-v="x"></b><b data-v="y"></b></span>.</p>
+  <ol>
+    <li>The first entry of the answer (from the first row): <span class="ans" data-k="top"></span></li>
+    <li>The second entry (from the second row): <span class="ans" data-k="bot"></span></li>
+  </ol>
+</div>
+
+<h2>Step 3. What a matrix does to the whole plane</h2>
+<p>Applying a matrix to one vector at a time hides the pattern. Apply it to every point of the plane at once and the pattern shows: the square grid becomes a grid of parallelograms. Straight lines stay straight, evenly spaced lines stay evenly spaced, and the origin stays where it is.</p>
+<p>The reason is two facts that follow from the row rule. For any vectors \(u\) and \(v\) and any number \(k\),</p>
+<p class="note">$$A(u + v) = Au + Av \qquad\text{and}\qquad A(k\,u) = k\,(Au)$$ A matrix respects adding and scaling. A rule with these two properties is called linear.</p>
+<p>So a matrix is completely known once you know where it sends \((1, 0)\) and \((0, 1)\). Every other vector is built from those two: \((x, y) = x\cdot(1, 0) + y\cdot(0, 1)\), so it is sent to \(x\) times the first column plus \(y\) times the second.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.2 <small>what a matrix does to the grid</small></div>
+  <div class="ctl">
+    <label>Matrix <select id="pre"><option value="0" selected>the running example</option><option value="1">stretch one direction</option><option value="2">rotate by 30°</option><option value="3">shear</option><option value="4">mirror in a line</option><option value="5">squash onto a line</option><option value="6">the identity (do nothing)</option></select></label>
+  </div>
+  <div class="ctl">
+    <label>a <input type="range" id="ma" min="-3" max="3" step="0.05" value="2"><output id="mav"></output></label>
+    <label>b <input type="range" id="mb" min="-3" max="3" step="0.05" value="1"><output id="mbv"></output></label>
+    <label>c <input type="range" id="mc" min="-3" max="3" step="0.05" value="0"><output id="mcv"></output></label>
+    <label>d <input type="range" id="md" min="-3" max="3" step="0.05" value="3"><output id="mdv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>where (1, 0) goes: the first column</span><span><i style="background:var(--s2)"></i>where (0, 1) goes: the second column</span><span><i style="background:var(--accent-soft)"></i>where the unit square goes</span><span>thin lines: the grid after the matrix</span></div>
+  <div class="tw"><div class="plot"><svg id="sv2" viewBox="0 0 640 440" role="img" aria-label="The square grid and its image under the matrix, with the images of the two unit vectors"></svg></div></div>
+  <div class="readout" id="r2"></div>
+  <figcaption>The faint square grid is the plane before, and the colored grid is the plane after. Choose a matrix from the list or set the four entries yourself. The blue and orange arrows are the two columns. The shaded shape is what the square with corners \((0,0)\), \((1,0)\), \((1,1)\), \((0,1)\) becomes.</figcaption>
+</figure>
+
+<h2>Step 4. A small gallery</h2>
+<p>The list in Lab @@n@@.2 has the basic kinds of matrix. Each one is worth a look in the lab.</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Matrix</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>\(\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}\)</td><td>Stretches the horizontal direction by 2 and leaves the vertical direction alone.</td></tr>
+    <tr><td>\(\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}\)</td><td>Rotates everything by the angle \(\theta\). Multiplying a complex number by \(e^{i\theta}\) (chapter @@ch:complex-zeta@@) is this matrix applied to its vector.</td></tr>
+    <tr><td>\(\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\)</td><td>A shear: pushes each point sideways by its height. The horizontal axis does not move.</td></tr>
+    <tr><td>\(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\)</td><td>Swaps the two entries: a mirror in the line \(y = x\).</td></tr>
+    <tr><td>\(\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}\)</td><td>Sends every vector onto the line \(y = x\). The plane is squashed flat.</td></tr>
+    <tr><td>\(\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\)</td><td>Leaves every vector as it is. This one is called the identity matrix and written \(I\).</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Step 5. One matrix after another</h2>
+<p>Apply a matrix \(A\) to a vector, then apply a second matrix \(B\) to the result. The combined effect is again a matrix. It is called the product and written \(BA\): the one applied first is written on the right, next to the vector, because \(B(Av)\) is read from the inside out.</p>
+<p>Its columns can be found from step 2: the columns of \(BA\) are where \((1, 0)\) and \((0, 1)\) end up. First \(A\) sends them to its own columns, then \(B\) is applied to those. So</p>
+<p class="note">$$\text{each column of } BA \;=\; B \text{ applied to the matching column of } A$$</p>
+<p>For example, with the running example \(A\) and the mirror \(B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\):</p>
+<ul>
+  <li>The first column of \(A\) is \((2, 0)\). The mirror swaps its entries: \((0, 2)\).</li>
+  <li>The second column of \(A\) is \((1, 3)\). Swapped: \((3, 1)\).</li>
+</ul>
+<p class="note">$$BA \;=\; \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} \;=\; \begin{pmatrix} 0 & 3 \\ 2 & 1 \end{pmatrix} \qquad\text{but}\qquad AB \;=\; \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \;=\; \begin{pmatrix} 1 & 2 \\ 3 & 0 \end{pmatrix}$$</p>
+<p>The two answers differ. <b>The order matters</b>: stretching and then mirroring is not the same as mirroring and then stretching. This is the main way in which matrices differ from numbers.</p>
+<p>Entry by entry, the rule is: the entry of \(BA\) in a given row and column is that row of \(B\) times that column of \(A\), multiplied in order and added, exactly as in the row rule.</p>
+
+<div class="practice" id="pM2">
+  <h3>Practice 2 · a product of two matrices <small>step 5</small></h3>
+  <p>Let \(B =\) <span class="mx"><b data-v="b1"></b><b data-v="b2"></b><b data-v="b3"></b><b data-v="b4"></b></span> and \(A =\) <span class="mx"><b data-v="a1"></b><b data-v="a2"></b><b data-v="a3"></b><b data-v="a4"></b></span>. Find \(BA\): apply \(B\) to each column of \(A\).</p>
+  <ol>
+    <li>First row, first column of \(BA\): <span class="ans" data-k="p1"></span></li>
+    <li>First row, second column: <span class="ans" data-k="p2"></span></li>
+    <li>Second row, first column: <span class="ans" data-k="p3"></span></li>
+    <li>Second row, second column: <span class="ans" data-k="p4"></span></li>
+  </ol>
+</div>
+
+<h2>Step 6. The determinant: what happens to areas</h2>
+<p>In Lab @@n@@.2 the unit square, of area 1, becomes a parallelogram. Its area is a single number that says how much the matrix expands or shrinks things. For the matrix with rows \(a, b\) and \(c, d\) that number is</p>
+<p class="note">$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} \;=\; ad - bc$$ called the determinant. Every region of the plane has its area multiplied by the size of this number.</p>
+<p>For the running example, \(\det A = 2\cdot 3 - 1\cdot 0 = 6\): areas become 6 times larger. Three cases are worth separating.</p>
+<ul>
+  <li><b>Positive.</b> Areas are multiplied by the determinant.</li>
+  <li><b>Negative.</b> Areas are multiplied by its size, and the plane is also flipped over, as by a mirror. The mirror in step 4 has determinant \(0\cdot 0 - 1\cdot 1 = -1\).</li>
+  <li><b>Zero.</b> The parallelogram is flat, with no area: the whole plane has been squashed onto a line (or onto the origin). Then some nonzero vector is sent to \((0, 0)\), and the matrix cannot be undone, because different vectors have been sent to the same place.</li>
+</ul>
+<p>When the determinant is not 0, the matrix can be undone. The matrix that undoes \(A\) is called its inverse, written \(A^{-1}\): applying \(A\) and then \(A^{-1}\) gives the identity. A rotation by \(\theta\) is undone by the rotation by \(-\theta\); a stretch by 2 is undone by a stretch by \(\tfrac12\).</p>
+
+<div class="practice" id="pM3">
+  <h3>Practice 3 · determinants and areas <small>step 6</small></h3>
+  <p>Take the matrix <span class="mx"><b data-v="a"></b><b data-v="b"></b><b data-v="c"></b><b data-v="d"></b></span>.</p>
+  <ol>
+    <li>Its determinant: <span class="ans" data-k="det"></span></li>
+    <li>A rectangle of area <b data-v="area"></b> is put through the matrix. The area of what comes out: <span class="ans" data-k="out"></span></li>
+    <li>Can the matrix be undone? Type 1 for yes, 0 for no: <span class="ans" data-k="inv"></span></li>
+  </ol>
+</div>
+
+<h2>Step 7. Eigenvectors: the directions that are not turned</h2>
+<p>Most vectors come out of a matrix pointing in a new direction. Go back to the table in step 2. The vector \((2, -1)\) came out as \((3, -3)\), which points somewhere else. But \((1, 0)\) came out as \((2, 0)\), which is 2 times \((1, 0)\). And \((1, 1)\) came out as \((3, 3)\), which is 3 times \((1, 1)\). Those two were only stretched.</p>
+<p class="note">A nonzero vector \(v\) is an <b>eigenvector</b> of \(A\) if \(A\) only stretches it: $$Av \;=\; \lambda\,v \qquad\text{for some number } \lambda$$ The number \(\lambda\) (the Greek letter lambda) is the <b>eigenvalue</b> that goes with it.</p>
+<p>So the running example has eigenvectors \((1, 0)\), with eigenvalue 2, and \((1, 1)\), with eigenvalue 3. Any multiple of an eigenvector is again one, with the same eigenvalue, so what matters is the line it lies on.</p>
+<p>The eigenvectors are the simplest thing to say about a matrix: along those lines it acts like plain multiplication by a number.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.3 <small>looking for the directions that are not turned</small></div>
+  <div class="ctl">
+    <label>Matrix <select id="ek"><option value="0" selected>the running example</option><option value="1">the matrix of chapter @@ch:m1-trace-two-ways@@</option><option value="2">rotate by 30°</option><option value="3">shear</option><option value="4">squash onto a line</option></select></label>
+    <label>Direction of the vector in <input type="range" id="ea" min="0" max="360" step="1" value="70"><output id="eav"></output></label>
+    <button type="button" class="play" id="playE">▶ Play</button>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>the vector in, of length 1</span><span><i style="background:var(--s2)"></i>the vector out</span><span>dashed lines: the directions that are not turned, if there are any</span></div>
+  <div class="tw"><div class="plot"><svg id="sv3" viewBox="0 0 640 400" role="img" aria-label="A unit vector and its image under the chosen matrix, with the eigenvector directions marked"></svg></div></div>
+  <div class="readout" id="r3"></div>
+  <figcaption>Turn the blue arrow all the way round. Where the orange arrow lines up with it, you have found an eigenvector. The running example has two such lines. The rotation has none: it turns every vector by 30°. The shear has only one. The squashing matrix has a line on which the orange arrow shrinks to nothing: an eigenvector with eigenvalue 0.</figcaption>
+</figure>
+
+<h2>Step 8. Computing eigenvalues and eigenvectors</h2>
+<p>The lab finds eigenvectors by trying every direction. Here is how to compute them. There are two stages: first the eigenvalues, then the vectors.</p>
+<h3>Stage 1. The eigenvalues</h3>
+<p>Start from \(Av = \lambda v\) and move everything to one side: \((A - \lambda I)\,v = 0\). Here \(A - \lambda I\) is \(A\) with \(\lambda\) subtracted from both diagonal entries. This says that the matrix \(A - \lambda I\) sends the nonzero vector \(v\) to zero. By step 6 that happens exactly when its determinant is 0:</p>
+<p class="note">$$\det\begin{pmatrix} a - \lambda & b \\ c & d - \lambda \end{pmatrix} \;=\; (a - \lambda)(d - \lambda) - bc \;=\; \lambda^{2} - (a + d)\,\lambda + (ad - bc) \;=\; 0$$</p>
+<p>This is a quadratic equation for \(\lambda\). Its roots are the eigenvalues.</p>
+<p>For the running example \(a + d = 5\) and \(ad - bc = 6\). The equation is \(\lambda^{2} - 5\lambda + 6 = 0\), which factors as \((\lambda - 2)(\lambda - 3) = 0\). So \(\lambda = 2\) or \(\lambda = 3\), as the table showed.</p>
+<h3>Stage 2. The vector for each eigenvalue</h3>
+<p>Put one eigenvalue back into \((A - \lambda I)\,v = 0\) and solve for \(v = (x, y)\).</p>
+<ul>
+  <li>For \(\lambda = 3\): \(A - 3I = \begin{pmatrix} -1 & 1 \\ 0 & 0 \end{pmatrix}\). The first row says \(-x + y = 0\), so \(y = x\). Taking \(x = 1\) gives \((1, 1)\).</li>
+  <li>For \(\lambda = 2\): \(A - 2I = \begin{pmatrix} 0 & 1 \\ 0 & 1 \end{pmatrix}\). The first row says \(0\cdot x + 1\cdot y = 0\), so \(y = 0\) and \(x\) can be anything. Taking \(x = 1\) gives \((1, 0)\).</li>
+</ul>
+<p>Each time, the two rows say the same thing or one of them says nothing. That is what determinant 0 means, and it is why the answer is a whole line of vectors.</p>
+<p class="note warn">Not every matrix has eigenvectors with ordinary real entries. For the rotation by 30° the equation is \(\lambda^{2} - \sqrt{3}\,\lambda + 1 = 0\), and the quantity under the square root in the quadratic formula is negative. The roots are the complex numbers \(e^{\pm i\pi/6}\). This matches the picture: a rotation turns every real vector. The matrices and operators in Part II do have enough eigenvectors.</p>
+
+<div class="practice" id="pM4">
+  <h3>Practice 4 · find the eigenvalues and eigenvectors <small>step 8</small></h3>
+  <p>Take the matrix <span class="mx"><b data-v="a"></b><b data-v="b"></b><b data-v="c"></b><b data-v="d"></b></span>, and call its entries \(a, b\) in the first row and \(c, d\) in the second.</p>
+  <ol>
+    <li>The sum of the diagonal, \(a + d\): <span class="ans" data-k="tr"></span></li>
+    <li>The determinant, \(ad - bc\): <span class="ans" data-k="det"></span></li>
+    <li>The larger root of \(\lambda^{2} - (a + d)\lambda + (ad - bc) = 0\): <span class="ans" data-k="l1"></span></li>
+    <li>The smaller root: <span class="ans" data-k="l2"></span></li>
+    <li>The eigenvector for the larger root can be written \((1, y)\). Its \(y\): <span class="ans" data-k="y1"></span></li>
+    <li>The eigenvector for the smaller root can be written \((1, y)\). Its \(y\): <span class="ans" data-k="y2"></span></li>
+  </ol>
+</div>
+
+<h2>Step 9. The trace</h2>
+<p>The sum of the diagonal entries of a square matrix is called its <b>trace</b>. For the running example it is \(2 + 3 = 5\).</p>
+<p>The quadratic equation of step 8 contains the trace and the determinant as its two coefficients. For any quadratic, \((\lambda - \lambda_1)(\lambda - \lambda_2) = \lambda^{2} - (\lambda_1 + \lambda_2)\,\lambda + \lambda_1\lambda_2\). Compare this with \(\lambda^{2} - (a + d)\,\lambda + (ad - bc)\):</p>
+<p class="note">$$\underbrace{\lambda_1 + \lambda_2}_{\text{sum of the eigenvalues}} \;=\; \underbrace{a + d}_{\text{the trace}} \qquad\text{and}\qquad \underbrace{\lambda_1\,\lambda_2}_{\text{product of the eigenvalues}} \;=\; \underbrace{ad - bc}_{\text{the determinant}}$$</p>
+<p>Check with the running example: \(2 + 3 = 5\) and \(2\cdot 3 = 6\).</p>
+<p>The first of these is the fact the rest of the site leans on. The trace can be computed in two ways that look unrelated. One reads numbers straight off the table. The other needs the eigenvalues, which say how the matrix acts. Whenever one of them is easy to compute and the other is interesting, setting them equal says something. Chapter @@ch:m1-trace-two-ways@@ does this for an operator, and the result is called a trace formula.</p>
+
+<h2>Step 10. Eigenvectors as a second set of axes</h2>
+<p>Why are eigenvectors so useful? Because in terms of them, the matrix does nothing but multiply.</p>
+<p>Take the vector \((3, 1)\) and the running example. First split it into eigenvectors: \((3, 1) = 2\cdot(1, 0) + 1\cdot(1, 1)\). Now apply \(A\). By step 3 it can be applied to each piece separately, and each piece is only multiplied by its eigenvalue:</p>
+<p class="note">$$A\begin{pmatrix} 3 \\ 1 \end{pmatrix} \;=\; 2\cdot\underbrace{2\begin{pmatrix} 1 \\ 0 \end{pmatrix}}_{A \text{ of } (1,0)} \;+\; 1\cdot\underbrace{3\begin{pmatrix} 1 \\ 1 \end{pmatrix}}_{A \text{ of } (1,1)} \;=\; \begin{pmatrix} 4 \\ 0 \end{pmatrix} + \begin{pmatrix} 3 \\ 3 \end{pmatrix} \;=\; \begin{pmatrix} 7 \\ 3 \end{pmatrix}$$</p>
+<p>The row rule gives the same: \(2\cdot 3 + 1\cdot 1 = 7\) and \(0\cdot 3 + 3\cdot 1 = 3\).</p>
+<p>A set of vectors out of which every vector can be built in exactly one way is called a <b>basis</b>. The pair \((1, 0)\), \((0, 1)\) is the usual one. The pair of eigenvectors \((1, 0)\), \((1, 1)\) is another, and in it the matrix is as simple as a matrix can be: “multiply the first coordinate by 2 and the second by 3”. Finding a basis of eigenvectors is the standard way to understand a linear rule, in two dimensions or in infinitely many.</p>
+
+<h2>Step 11. From tables to operators</h2>
+<p>Nothing so far depended on the vectors having two entries. A vector with \(N\) entries is a list of \(N\) numbers, a matrix for it is an \(N\) × \(N\) table, and the row rule is the same: each row, multiplied entry by entry with the vector and added up, gives one entry of the answer. Eigenvectors, eigenvalues and the trace mean the same things, and the trace is still the sum of the eigenvalues.</p>
+<p>Now think of a function sampled at \(N\) points around a circle. Its \(N\) values are a vector. A rule that turns one function into another and respects adding and scaling is then an \(N\) × \(N\) matrix. One such rule is blurring: replace each value by a weighted average of the values near it. The entry of the matrix in row \(i\), column \(j\) is the weight that point \(j\) has in the new value at point \(i\).</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.4 <small>blurring a sampled function is multiplying by a matrix</small></div>
+  <div class="ctl">
+    <label>Number of sample points N <input type="range" id="bn" min="6" max="36" step="1" value="12"><output id="bnv"></output></label>
+    <label>Width of the blur <input type="range" id="bw" min="1" max="5" step="1" value="2"><output id="bwv"></output></label>
+    <label>Function in <select id="bf"><option value="0" selected>a single spike</option><option value="1">a wave with 1 crest</option><option value="2">a wave with 2 crests</option><option value="3">a step</option></select></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--accent)"></i>the matrix: darker cells are larger weights</span><span><i style="background:var(--muted)"></i>the function in</span><span><i style="background:var(--s2)"></i>the function out</span></div>
+  <div class="tw"><div class="plot"><svg id="sv4" viewBox="0 0 640 330" role="img" aria-label="An N by N matrix of blur weights drawn as shaded cells, with the input and output functions as bars"></svg></div></div>
+  <div class="readout" id="r4"></div>
+  <figcaption>Left: the table, one row and one column for each sample point. Each row holds the weights for one new value; the weights sit near the diagonal because only nearby points are averaged, and they wrap around the corners because the points are on a circle. Right: a function before and after. Put in a wave: the same wave comes out, lower. A wave is an eigenvector of this matrix. Put in the spike or the step: the shape changes. Raise \(N\) and the picture approaches a function of a continuous variable.</figcaption>
+</figure>
+
+<p>Let \(N\) grow without bound. The list of values becomes a function \(f(y)\). The table becomes a function of two variables \(K(x, y)\), called a kernel: the weight that the point \(y\) has in the new value at \(x\). The sum in the row rule becomes an integral:</p>
+<p class="note">$$\underbrace{(Af)_i \;=\; \sum_{j} A_{ij}\, f_j}_{\text{a matrix: the row rule}} \qquad\longrightarrow\qquad \underbrace{(Af)(x) \;=\; \int K(x, y)\, f(y)\, dy}_{\text{an operator: the same rule, with an integral}}$$</p>
+<p>Such a rule is called a linear operator. Everything in this chapter carries over, with new names.</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>For a matrix</th><th>For an operator on functions</th></tr></thead>
+  <tbody>
+    <tr><td>vector, a list of numbers</td><td>function</td></tr>
+    <tr><td>the table of entries \(A_{ij}\)</td><td>the kernel \(K(x, y)\)</td></tr>
+    <tr><td>the row rule, a sum</td><td>an integral</td></tr>
+    <tr><td>eigenvector</td><td>eigenfunction</td></tr>
+    <tr><td>trace: add the diagonal entries \(A_{ii}\)</td><td>trace: integrate the kernel along the diagonal, \(\int K(x, x)\,dx\)</td></tr>
+    <tr><td>trace = sum of the eigenvalues</td><td>the same, when the sums and integrals converge</td></tr>
+  </tbody>
+</table></div>
+<p>The last row is where care is needed. With infinitely many eigenvalues, their sum may not converge, and whether it does depends on which space of functions the operator is allowed to act on. That question is at the center of Part II.</p>
+
+<div class="try">
+  <h3>Things to try</h3>
+  <ul>
+    <li>In Lab @@n@@.2, choose the shear, then change \(b\). The horizontal grid lines never move. Those are the shear's only eigenvectors.</li>
+    <li>In Lab @@n@@.2, set \(a = 2\), \(b = 1\), \(c = 4\), \(d = 2\). The determinant is 0 and the shaded square collapses onto a line.</li>
+    <li>In Lab @@n@@.3, choose the matrix of chapter @@ch:m1-trace-two-ways@@. Its two unturned directions are at right angles. That happens whenever the matrix is symmetric: equal to its own mirror image across the diagonal.</li>
+    <li>In Lab @@n@@.4, put in the wave with 2 crests and widen the blur. The output shrinks faster than for the wave with 1 crest: its eigenvalue is smaller.</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Check the two linearity facts for the running example with \(u = (1, 0)\), \(v = (1, 1)\) and \(k = 2\).<details><summary>Solution</summary><p>\(u + v = (2, 1)\), and \(A(2, 1) = (2\cdot 2 + 1\cdot 1,\; 0\cdot 2 + 3\cdot 1) = (5, 3)\). Separately, \(Au + Av = (2, 0) + (3, 3) = (5, 3)\). For scaling: \(A(2u) = A(2, 0) = (4, 0) = 2\cdot(2, 0) = 2\,(Au)\).</p></details></li>
+    <li>Find the eigenvalues of the shear \(\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\), and explain why it has only one line of eigenvectors.<details><summary>Solution</summary><p>The trace is 2 and the determinant is 1, so the equation is \(\lambda^{2} - 2\lambda + 1 = (\lambda - 1)^{2} = 0\): the only eigenvalue is 1, twice. Then \(A - I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\), whose first row says \(y = 0\). The only eigenvectors are the horizontal ones. A repeated eigenvalue can come with fewer eigenvectors than expected.</p></details></li>
+    <li>The rotation by 90° is \(\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\). Compute its trace, its determinant and its eigenvalues.<details><summary>Solution</summary><p>The trace is 0 and the determinant is \(0\cdot 0 - (-1)\cdot 1 = 1\). The equation is \(\lambda^{2} + 1 = 0\), so \(\lambda = \pm i\). There are no real eigenvalues, as expected for a matrix that turns every vector. The eigenvalues still add up to the trace, \(i + (-i) = 0\), and multiply to the determinant, \(i\cdot(-i) = 1\).</p></details></li>
+    <li>In Lab @@n@@.4 every diagonal entry of the blur matrix is the same number \(w_0\), the weight a point has in its own average. What is the trace, and what does it say about the eigenvalues?<details><summary>Solution</summary><p>The trace is \(N \cdot w_0\). So the \(N\) eigenvalues of the blur add up to \(N \cdot w_0\), whatever they are individually. This is the finite version of the geometric side in chapter @@ch:m1-trace-two-ways@@: the diagonal value times the length of the circle.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-matrices">
+  <li data-a="2"><p>A matrix sends \((1, 0)\) to \((4, 1)\) and \((0, 1)\) to \((2, 5)\). Where does it send \((1, 1)\)?</p>
+    <ul><li>There is not enough information</li><li>\((6, 6)\), the sum of the two, because a matrix respects adding</li><li>\((8, 5)\)</li></ul>
+    <p class="why">\((1, 1) = (1, 0) + (0, 1)\), and \(A(u + v) = Au + Av\). Knowing the two columns is knowing the whole matrix.</p></li>
+  <li data-a="3"><p>A matrix has determinant 0. Which of these must be true?</p>
+    <ul><li>All of its entries are 0</li><li>It has no eigenvectors</li><li>It sends some nonzero vector to \((0, 0)\), so 0 is one of its eigenvalues</li></ul>
+    <p class="why">Determinant 0 means the plane is squashed onto a line or a point, so some direction is crushed to nothing. That direction is an eigenvector with eigenvalue 0. It also follows from step 9: the product of the eigenvalues is the determinant.</p></li>
+  <li data-a="1"><p>A 2 × 2 matrix has trace 7, and one of its eigenvalues is 5. What is the other?</p>
+    <ul><li>2, because the eigenvalues add up to the trace</li><li>It cannot be found without the whole matrix</li><li>35</li></ul>
+    <p class="why">The sum of the eigenvalues equals the sum of the diagonal. This is the small version of how a trace formula is used: knowing one side of the equality gives information about the other.</p></li>
+</ol>
+
+<script>
+(function () {
+  var L = Lab;
+  function m(v, d) { var t = v.toFixed(d == null ? 2 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  function n(v) { return String(v).replace('-', '−'); }
+  function pr(v) { return v < 0 ? '(' + n(v) + ')' : n(v); }
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  function f2(v) { return m(v, 2); }
+  // a drawing of the plane: origin in the middle of a W x H picture, sc pixels per unit
+  function plane(W, H, sc) {
+    var cx = W / 2, cy = H / 2, P = {};
+    P.X = function (a) { return cx + a * sc; }; P.Y = function (b) { return cy - b * sc; };
+    P.grid = function () {
+      var h = '', k, nx = Math.floor(cx / sc), ny = Math.floor(cy / sc);
+      for (k = -nx; k <= nx; k++) h += '<line class="gr" x1="' + P.X(k) + '" x2="' + P.X(k) + '" y1="0" y2="' + H + '"/>';
+      for (k = -ny; k <= ny; k++) h += '<line class="gr" x1="0" x2="' + W + '" y1="' + P.Y(k) + '" y2="' + P.Y(k) + '"/>';
+      h += '<line x1="0" x2="' + W + '" y1="' + cy + '" y2="' + cy + '" style="stroke:var(--muted);stroke-width:1"/><line x1="' + cx + '" x2="' + cx + '" y1="0" y2="' + H + '" style="stroke:var(--muted);stroke-width:1"/>';
+      for (k = 1; k <= nx; k++) h += '<text class="tk" text-anchor="middle" x="' + P.X(k) + '" y="' + (cy + 14) + '">' + k + '</text>';
+      for (k = 1; k <= ny; k++) h += '<text class="tk" text-anchor="end" x="' + (cx - 5) + '" y="' + (P.Y(k) + 4) + '">' + k + '</text>';
+      return h;
+    };
+    // an arrow from (x0, y0) to (x1, y1), in plane units
+    P.arrow = function (x0, y0, x1, y1, col, wd, dash) {
+      var dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), s = 9, hx = P.X(x1), hy = P.Y(y1), ux, uy, h;
+      h = '<line x1="' + P.X(x0) + '" y1="' + P.Y(y0) + '" x2="' + hx + '" y2="' + hy + '" style="stroke:' + col + ';stroke-width:' + wd + (dash ? ';stroke-dasharray:5 4' : '') + '"/>';
+      if (len * sc < 4) return h + '<circle cx="' + hx + '" cy="' + hy + '" r="3.5" style="fill:' + col + '"/>';
+      ux = dx / len; uy = dy / len;
+      return h + '<path d="M' + hx + ' ' + hy + 'L' + (hx - s * ux + s * 0.5 * uy) + ' ' + (hy + s * uy + s * 0.5 * ux) + 'L' + (hx - s * ux - s * 0.5 * uy) + ' ' + (hy + s * uy - s * 0.5 * ux) + 'z" style="fill:' + col + '"/>';
+    };
+    return P;
+  }
+  // ---- step 1: adding and scaling
+  L.bind({ vx: f2, vy: f2, sc: f2 }, function (v) {
+    var P = plane(640, 400, 40), ux = 2, uy = 1, h = P.grid();
+    h += P.arrow(0, 0, v.sc * ux, v.sc * uy, 'var(--muted)', 5);
+    h += P.arrow(ux, uy, ux + v.vx, uy + v.vy, 'var(--s2)', 1.5, true);
+    h += P.arrow(0, 0, ux + v.vx, uy + v.vy, 'var(--ok)', 3) + P.arrow(0, 0, v.vx, v.vy, 'var(--s2)', 3) + P.arrow(0, 0, ux, uy, 'var(--s1)', 3);
+    document.getElementById('sv1').innerHTML = h;
+    put('r1', ['u + v = (2 + ' + (v.vx < 0 ? '(' + m(v.vx, 1) + ')' : m(v.vx, 1)) + ', 1 + ' + (v.vy < 0 ? '(' + m(v.vy, 1) + ')' : m(v.vy, 1)) + ') = <b>(' + m(ux + v.vx, 1) + ', ' + m(uy + v.vy, 1) + ')</b>', m(v.sc, 1) + ' · u = (' + m(v.sc, 1) + '·2, ' + m(v.sc, 1) + '·1) = <b>(' + m(v.sc * ux, 1) + ', ' + m(v.sc * uy, 1) + ')</b>']);
+  });
+  // ---- step 3: the grid
+  var C30 = Math.cos(Math.PI / 6), PRE = [[2, 1, 0, 3], [2, 0, 0, 1], [C30, -0.5, 0.5, C30], [1, 1, 0, 1], [0, 1, 1, 0], [1, 1, 1, 1], [1, 0, 0, 1]];
+  document.getElementById('pre').addEventListener('change', function () {
+    var q = PRE[+this.value];
+    ['ma', 'mb', 'mc', 'md'].forEach(function (id, i) { document.getElementById(id).value = q[i]; });
+    document.getElementById('ma').dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  L.bind({ ma: f2, mb: f2, mc: f2, md: f2 }, function (v) {
+    var a = v.ma, b = v.mb, c = v.mc, d = v.md, P = plane(640, 440, 34), h = P.grid(), k, R = 12;
+    function T(x, y) { return P.X(a * x + b * y) + ' ' + P.Y(c * x + d * y); }
+    h += '<path d="M' + T(0, 0) + 'L' + T(1, 0) + 'L' + T(1, 1) + 'L' + T(0, 1) + 'z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>';
+    for (k = -R; k <= R; k++) {
+      h += '<path d="M' + T(k, -R) + 'L' + T(k, R) + '" style="stroke:var(--accent);stroke-width:' + (k ? 0.7 : 1.4) + ';opacity:.7"/>';
+      h += '<path d="M' + T(-R, k) + 'L' + T(R, k) + '" style="stroke:var(--accent);stroke-width:' + (k ? 0.7 : 1.4) + ';opacity:.7"/>';
+    }
+    h += P.arrow(0, 0, a, c, 'var(--s1)', 3) + P.arrow(0, 0, b, d, 'var(--s2)', 3);
+    document.getElementById('sv2').innerHTML = h;
+    var det = a * d - b * c, flat = Math.abs(det) < 0.005;
+    put('r2', ['the matrix: ' + L.mx([[m(a), m(b)], [m(c), m(d)]]), '(1, 0) goes to <b>(' + m(a) + ', ' + m(c) + ')</b>', '(0, 1) goes to <b>(' + m(b) + ', ' + m(d) + ')</b>',
+      'determinant ad − bc = <b>' + m(det) + '</b>', flat ? '<b>the plane is squashed flat</b>' : 'areas are multiplied by <b>' + m(Math.abs(det)) + '</b>' + (det < 0 ? ', and the plane is flipped over' : '')]);
+  });
+  // ---- step 7: directions that are not turned
+  var EM = [[2, 1, 0, 3], [3, 1, 1, 3], [C30, -0.5, 0.5, C30], [1, 1, 0, 1], [1, 1, 1, 1]];
+  L.bind({ ek: null, ea: function (v) { return v + '°'; } }, function (v) {
+    var q = EM[v.ek], a = q[0], b = q[1], c = q[2], d = q[3], th = v.ea * Math.PI / 180, x = Math.cos(th), y = Math.sin(th), ox = a * x + b * y, oy = c * x + d * y;
+    var P = plane(640, 400, 42), h = P.grid(), tr = a + d, det = a * d - b * c, disc = tr * tr - 4 * det, lines = [];
+    if (disc >= -1e-9) {
+      [(tr + Math.sqrt(Math.max(0, disc))) / 2, (tr - Math.sqrt(Math.max(0, disc))) / 2].forEach(function (lam, i) {
+        if (i === 1 && disc < 1e-9) return;
+        var ex = b, ey = lam - a; if (Math.hypot(ex, ey) < 1e-9) { ex = lam - d; ey = c; } if (Math.hypot(ex, ey) < 1e-9) { ex = 1; ey = 0; }
+        var len = Math.hypot(ex, ey); lines.push({ lam: lam, x: ex / len, y: ey / len });
+      });
+    }
+    lines.forEach(function (e) {
+      h += '<line class="rf" x1="' + P.X(-6.5 * e.x) + '" y1="' + P.Y(-6.5 * e.y) + '" x2="' + P.X(6.5 * e.x) + '" y2="' + P.Y(6.5 * e.y) + '"/>';
+    });
+    h += P.arrow(0, 0, ox, oy, 'var(--s2)', 3) + P.arrow(0, 0, x, y, 'var(--s1)', 3);
+    document.getElementById('sv3').innerHTML = h;
+    var out = Math.hypot(ox, oy), cross = x * oy - y * ox, dot = x * ox + y * oy, turn = out < 1e-9 ? 0 : Math.atan2(cross, dot) * 180 / Math.PI;
+    var aligned = out < 0.02 || Math.abs(Math.sin(turn * Math.PI / 180)) < 0.012, lam = dot;
+    put('r3', ['the matrix: ' + L.mx([[m(a), m(b)], [m(c), m(d)]]), 'in: <b>(' + m(x) + ', ' + m(y) + ')</b>', 'out: <b>(' + m(ox) + ', ' + m(oy) + ')</b>',
+      aligned ? '<b>not turned: an eigenvector, with eigenvalue ' + m(lam, 1) + '</b>' : 'turned by <b>' + m(Math.abs(turn), 0) + '°</b>',
+      lines.length ? 'eigenvalues of this matrix: <b>' + lines.map(function (e) { return m(e.lam, 2); }).join('</b> and <b>') + '</b>' : 'this matrix has no real eigenvalues']);
+  });
+  (function () {
+    var btn = document.getElementById('playE'), inp = document.getElementById('ea'), timer = null;
+    btn.addEventListener('click', function () {
+      if (timer) { clearInterval(timer); timer = null; btn.textContent = '▶ Play'; return; }
+      btn.textContent = '❚❚ Pause';
+      timer = setInterval(function () { inp.value = (+inp.value + 1) % 361; inp.dispatchEvent(new Event('input', { bubbles: true })); }, 50);
+    });
+  })();
+  // ---- step 11: a blur as an N x N matrix
+  L.bind({ bn: null, bw: null, bf: null }, function (v) {
+    var N = v.bn, w = Math.min(v.bw, Math.floor((N - 1) / 2)), wt = [], i, j, k, tot = 0, h = '';
+    for (k = -w; k <= w; k++) { wt[k + w] = w + 1 - Math.abs(k); tot += wt[k + w]; }
+    function W(i, j) { var dd = ((i - j) % N + N) % N; if (dd > N / 2) dd -= N; return Math.abs(dd) <= w ? wt[dd + w] / tot : 0; }
+    var f = [], g = [];
+    for (j = 0; j < N; j++) f.push(v.bf === 0 ? (j === Math.floor(N / 3) ? 1 : 0) : v.bf === 3 ? (j < N / 2 ? 1 : 0) : Math.cos(2 * Math.PI * v.bf * j / N));
+    for (i = 0; i < N; i++) { var s = 0; for (j = 0; j < N; j++) s += W(i, j) * f[j]; g.push(s); }
+    var S = 290, x0 = 16, y0 = 20, cs = S / N, wmax = wt[w] / tot;
+    for (i = 0; i < N; i++) for (j = 0; j < N; j++) {
+      var q = W(i, j);
+      h += '<rect x="' + (x0 + j * cs) + '" y="' + (y0 + i * cs) + '" width="' + cs + '" height="' + cs + '" style="fill:var(--accent);fill-opacity:' + (q / wmax * 0.9).toFixed(3) + ';stroke:var(--rule);stroke-width:.5"/>';
+    }
+    h += '<text class="tk" x="' + x0 + '" y="14">the ' + N + ' × ' + N + ' matrix: row i, column j</text>';
+    function bars(vals, top, col, label) {
+      var bx = 350, bwid = 270, mid = top + 60, amp = 52, o = '<text class="tk" x="' + bx + '" y="' + (top - 4) + '">' + label + '</text><line x1="' + bx + '" x2="' + (bx + bwid) + '" y1="' + mid + '" y2="' + mid + '" style="stroke:var(--muted);stroke-width:1"/>';
+      vals.forEach(function (y, t) { var hh = y * amp; o += '<rect x="' + (bx + t * bwid / N + 1) + '" y="' + (hh >= 0 ? mid - hh : mid) + '" width="' + Math.max(1, bwid / N - 2) + '" height="' + Math.abs(hh) + '" style="fill:' + col + '"/>'; });
+      return o;
+    }
+    h += bars(f, 30, 'var(--muted)', 'the function in: ' + N + ' values') + bars(g, 190, 'var(--s2)', 'the function out: the matrix times that vector');
+    document.getElementById('sv4').innerHTML = h;
+    var amp = 0, ain = 0; g.forEach(function (y) { amp = Math.max(amp, Math.abs(y)); }); f.forEach(function (y) { ain = Math.max(ain, Math.abs(y)); });
+    var lam = 0; for (k = -w; k <= w; k++) lam += wt[k + w] / tot * Math.cos(2 * Math.PI * v.bf * k / N);
+    put('r4', ['each row averages <b>' + (2 * w + 1) + '</b> neighboring values', 'diagonal entry: <b>' + m(wmax, 3) + '</b>', 'trace = ' + N + ' × ' + m(wmax, 3) + ' = <b>' + m(N * wmax, 3) + '</b>',
+      v.bf === 1 || v.bf === 2 ? 'the wave comes out multiplied by <b>' + m(lam, 3) + '</b>: its eigenvalue' : 'height in: <b>' + m(ain, 2) + '</b>, height out: <b>' + m(amp, 2) + '</b>; the shape has changed']);
+  });
+  // ---- practice
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var SMALL = [-3, -2, -1, 0, 1, 2, 3, 4];
+  Practice.add('pM1', function () {
+    var a = pick(SMALL), b = pick(SMALL), c = pick(SMALL), d = pick(SMALL), x = pick([-2, -1, 1, 2, 3]), y = pick([-2, -1, 1, 2, 3]);
+    return { v: { a: n(a), b: n(b), c: n(c), d: n(d), x: n(x), y: n(y) }, a: { top: a * x + b * y, bot: c * x + d * y }, tol: 0,
+      hint: 'Each row gives one entry. For the first entry use the first row: (its first number) times ' + n(x) + ', plus (its second number) times ' + n(y) + '.',
+      sol: 'First row: ' + pr(a) + '·' + pr(x) + ' + ' + pr(b) + '·' + pr(y) + ' = ' + n(a * x) + ' + ' + pr(b * y) + ' = <b>' + n(a * x + b * y) + '</b>. Second row: ' + pr(c) + '·' + pr(x) + ' + ' + pr(d) + '·' + pr(y) + ' = ' + n(c * x) + ' + ' + pr(d * y) + ' = <b>' + n(c * x + d * y) + '</b>.',
+      after: 'So ' + L.mx([[a, b], [c, d]]) + L.mx([[x], [y]]) + ' = ' + L.mx([[a * x + b * y], [c * x + d * y]]) + '. Another way to get it: ' + n(x) + ' times the first column plus ' + n(y) + ' times the second.' };
+  });
+  Practice.add('pM2', function () {
+    var T = [-2, -1, 0, 1, 2, 3], B = [pick(T), pick(T), pick(T), pick(T)], A = [pick(T), pick(T), pick(T), pick(T)];
+    var p1 = B[0] * A[0] + B[1] * A[2], p2 = B[0] * A[1] + B[1] * A[3], p3 = B[2] * A[0] + B[3] * A[2], p4 = B[2] * A[1] + B[3] * A[3];
+    var q1 = A[0] * B[0] + A[1] * B[2], q2 = A[0] * B[1] + A[1] * B[3], q3 = A[2] * B[0] + A[3] * B[2], q4 = A[2] * B[1] + A[3] * B[3];
+    return { v: { b1: n(B[0]), b2: n(B[1]), b3: n(B[2]), b4: n(B[3]), a1: n(A[0]), a2: n(A[1]), a3: n(A[2]), a4: n(A[3]) }, a: { p1: p1, p2: p2, p3: p3, p4: p4 }, tol: 0,
+      hint: 'The first column of A is (' + n(A[0]) + ', ' + n(A[2]) + '). Apply B to it with the row rule: that gives the first column of BA, which is the first and third blanks. Then do the same with the second column of A, (' + n(A[1]) + ', ' + n(A[3]) + ').',
+      sol: 'B applied to the first column (' + n(A[0]) + ', ' + n(A[2]) + '): ' + pr(B[0]) + '·' + pr(A[0]) + ' + ' + pr(B[1]) + '·' + pr(A[2]) + ' = <b>' + n(p1) + '</b> and ' + pr(B[2]) + '·' + pr(A[0]) + ' + ' + pr(B[3]) + '·' + pr(A[2]) + ' = <b>' + n(p3) + '</b>. B applied to the second column (' + n(A[1]) + ', ' + n(A[3]) + '): ' + pr(B[0]) + '·' + pr(A[1]) + ' + ' + pr(B[1]) + '·' + pr(A[3]) + ' = <b>' + n(p2) + '</b> and ' + pr(B[2]) + '·' + pr(A[1]) + ' + ' + pr(B[3]) + '·' + pr(A[3]) + ' = <b>' + n(p4) + '</b>.',
+      after: 'BA = ' + L.mx([[p1, p2], [p3, p4]]) + '. In the other order, AB = ' + L.mx([[q1, q2], [q3, q4]]) + (p1 === q1 && p2 === q2 && p3 === q3 && p4 === q4 ? ', which happens to be the same here. Usually it is not.' : ', which is different: the order matters.') };
+  });
+  Practice.add('pM3', function () {
+    var a, b, c, d, area = pick([2, 3, 4, 5]);
+    if (Math.random() < 0.3) { var r = pick([1, 2, 3, -1, -2]); a = pick([1, 2, 3]); b = pick([1, 2, -1]); c = r * a; d = r * b; }
+    else { a = pick(SMALL); b = pick(SMALL); c = pick(SMALL); d = pick(SMALL); }
+    var det = a * d - b * c;
+    return { v: { a: n(a), b: n(b), c: n(c), d: n(d), area: area }, a: { det: det, out: area * Math.abs(det), inv: det === 0 ? 0 : 1 }, tol: 0,
+      hint: 'The determinant is (top left)·(bottom right) − (top right)·(bottom left). Areas are multiplied by its size, ignoring the sign. The matrix can be undone exactly when the determinant is not 0.',
+      sol: 'ad − bc = ' + pr(a) + '·' + pr(d) + ' − ' + pr(b) + '·' + pr(c) + ' = ' + n(a * d) + ' − ' + pr(b * c) + ' = <b>' + n(det) + '</b>. The area becomes ' + area + ' × ' + Math.abs(det) + ' = <b>' + area * Math.abs(det) + '</b>. ' + (det === 0 ? 'The determinant is 0, so the matrix cannot be undone: <b>0</b>.' : 'The determinant is not 0, so the matrix can be undone: <b>1</b>.'),
+      after: det === 0 ? 'The second row is a multiple of the first, so both entries of every output are in the same proportion: everything lands on one line.' : det < 0 ? 'The determinant is negative, so besides changing areas this matrix flips the plane over, like a mirror.' : 'The determinant is positive: the plane is stretched or sheared but not flipped.' };
+  });
+  Practice.add('pM4', function () {
+    // built backwards from whole-number eigenvalues p > q with eigenvectors (1, u) and (1, u + 1)
+    var p, q, u = pick([1, 2, -2, -3]);
+    do { p = pick([1, 2, 3, 4, 5, 6]); q = pick([-2, -1, 0, 1, 2, 3]); } while (p <= q);
+    var a = p * (u + 1) - q * u, b = q - p, c = u * (u + 1) * (p - q), d = q * (u + 1) - p * u, w = u + 1;
+    return { v: { a: n(a), b: n(b), c: n(c), d: n(d) }, a: { tr: a + d, det: a * d - b * c, l1: p, l2: q, y1: u, y2: w }, tol: 0,
+      hint: 'For the roots, look for two numbers that add up to a + d and multiply to ad − bc, or use the quadratic formula. For a vector, subtract the root from both diagonal entries and read the first row: (a − λ)·1 + b·y = 0.',
+      sol: 'a + d = <b>' + n(a + d) + '</b> and ad − bc = ' + pr(a) + '·' + pr(d) + ' − ' + pr(b) + '·' + pr(c) + ' = <b>' + n(a * d - b * c) + '</b>. The equation λ² − ' + pr(a + d) + 'λ + ' + pr(a * d - b * c) + ' = 0 has roots <b>' + n(p) + '</b> and <b>' + n(q) + '</b> (they add up to ' + n(p + q) + ' and multiply to ' + n(p * q) + '). For λ = ' + n(p) + ' the first row of A − λI gives ' + pr(a - p) + ' + ' + pr(b) + '·y = 0, so y = <b>' + n(u) + '</b>. For λ = ' + n(q) + ' it gives ' + pr(a - q) + ' + ' + pr(b) + '·y = 0, so y = <b>' + n(w) + '</b>.',
+      after: 'Check with the row rule: ' + L.mx([[a, b], [c, d]]) + L.mx([[1], [u]]) + ' = ' + L.mx([[a + b * u], [c + d * u]]) + ', which is ' + n(p) + ' times the vector, and ' + L.mx([[a, b], [c, d]]) + L.mx([[1], [w]]) + ' = ' + L.mx([[a + b * w], [c + d * w]]) + ', which is ' + n(q) + ' times it. The eigenvalues add up to ' + n(p + q) + ', the trace.' };
+  });
+})();
+</script>
