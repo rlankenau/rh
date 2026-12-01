@@ -1,24 +1,105 @@
 <h1>One slot per zero</h1>
 <p class="lede">Take the smooth functions and regard two as equal when they differ by a θ-function. The paper's first main claim is that an element of the resulting quotient space is determined by one number for each zero of the L-function. The convolution operator acts on this space, and its eigenvalues are the values of \(M(\varphi)\) at the zeros.</p>
-<p class="note">Based on §1.2.1 of the paper (pages 13–14), read in full. The identification of the quotient with the zeros rests on the paper's "Structure Theorems", which I have not read.</p>
+<p class="note">Based on §1.2.1 of the paper (pages 13–14), read in full. The identification of the quotient with the zeros rests on the paper's "Structure Theorems", which I have not read. The polynomial example, the labs and the practice boxes are mine.</p>
 
-<h2>The quotient \(H\)</h2>
-<p>The paper's first structural claim combines chapters @@ch:circle-slots@@ and @@ch:theta-sums@@. Let \(S\) be the space of smooth, rapidly decaying functions on the group where \(\Theta\) is defined. The θ-functions form a subspace of \(S\). Form the quotient space \(H\): elements of \(S\), with two regarded as equal when they differ by a θ-function.</p>
+<h2>Where this chapter is going</h2>
+<p>Chapter @@ch:theta-sums@@ showed that every θ-function has a Mellin transform that vanishes at the zeros of \(\zeta\). This chapter turns that around. If θ-functions are declared to count as nothing, what is left of a function? The paper's answer: one number for each zero. The chapter gets there in six steps, and the first is about polynomials, where everything can be computed by hand.</p>
+
+<h2>Step 1. “Equal up to a multiple”: a small example</h2>
+<p>Take polynomials in \(x\), and agree to regard two of them as equal when they differ by a multiple of \((x - 1)(x - 3)\). For example</p>
+<p class="note">$$p(x) = x^{2} + 1 \qquad\text{and}\qquad q(x) = x^{2} + 1 + 2\,(x-1)(x-3)$$ count as the same, because \(q - p = 2\,(x-1)(x-3)\).</p>
+<p>What do \(p\) and \(q\) still have in common, as ordinary functions? The polynomial \((x-1)(x-3)\) is 0 at \(x = 1\) and at \(x = 3\), so adding a multiple of it changes nothing at those two points:</p>
 <ul>
-  <li>The Mellin transforms of elements of \(S\) are entire functions of \(s\).</li>
-  <li>The transforms of θ-functions are the multiples of the L-function, shifted by ½. In the zeta case there is an extra factor \((s + \tfrac12)(s - \tfrac12)\) that cancels its pole.</li>
-  <li>So an element of \(H\) is determined by the values of its transform at the zeros, together with derivatives at a zero of higher multiplicity: <b>one slot per zero</b>, counted with multiplicity.</li>
+  <li>\(p(1) = 1 + 1 = 2\), and \(q(1) = 2 + 2\cdot 0\cdot(-2) = 2\).</li>
+  <li>\(p(3) = 9 + 1 = 10\), and \(q(3) = 10 + 2\cdot 2\cdot 0 = 10\).</li>
 </ul>
-<p>Masullo calls \(0 \to \theta\text{-functions} \to S \to H \to 0\) the fundamental divisor exact sequence. It has the same form as a standard fact in geometry: functions modulo those that vanish on a set of points correspond to functions on that set of points. He credits the idea to Connes. What he claims as new is keeping \(S\) and \(H\) as topological spaces of smooth functions, where earlier work passed immediately to square-integrable functions.</p>
-<p class="note warn">Lab @@ch:theta-sums@@.1 shows one direction: the transform of every θ-function is a multiple of \(\zeta\). The claim also needs the converse, that every suitable multiple of the L-function is the transform of a θ-function, and a statement about the topology of \(H\). The paper says this "requires all the Structure Theorems" plus known facts about L-functions (the convexity bound, and control of \(1/L\) on a sequence of horizontal lines). Those theorems take up a substantial part of the 940 pages. I have not checked them.</p>
-
-
-<h2>The convolution operator on \(H\)</h2>
-<p>The convolution operator \(A(\varphi)\) of chapter @@ch:m1-trace-two-ways@@ sends θ-functions to θ-functions, so it acts on the quotient \(H\). On transforms it is multiplication by \(M(\varphi)(s)\), so on the slot belonging to a zero \(\rho\) it multiplies by the number \(M(\varphi)(\rho - \tfrac12)\). Its trace is the sum of those numbers:</p>
-<p class="note">$$\text{trace} \;=\; \sum_{\rho} N(\rho)\cdot M(\varphi)\!\left(\rho-\tfrac12\right)$$ Here \(N(\rho)\) is the multiplicity of the zero. This is the spectral side of the trace formula: the sum over modes in chapter @@ch:m1-trace-two-ways@@, with zeros of \(\zeta\) in place of zeros of \(1 - \gamma^{-s}\).</p>
+<p>Everywhere else they differ: \(p(2) = 5\) but \(q(2) = 5 + 2\cdot 1\cdot(-1) = 3\).</p>
+<p>The converse also holds. If two polynomials have the same values at 1 and at 3, their difference is 0 at both points, so it is divisible by \((x-1)\) and by \((x-3)\): it is a multiple of \((x-1)(x-3)\). So:</p>
+<p class="note">A polynomial, taken up to multiples of \((x-1)(x-3)\), is the same thing as a pair of numbers: its value at 1 and its value at 3. <b>One slot for each zero of the thing divided out.</b></p>
+<p>The collection of polynomials-up-to-multiples is called a quotient, and the phrase for the equivalence is “modulo”: polynomials modulo \((x-1)(x-3)\). Dividing out more leaves less. Here all that survives of a polynomial is two numbers.</p>
+<p>One refinement. If the polynomial divided out has a double zero, as in \((x-1)^{2}\), then both it and its derivative vanish at 1. Adding a multiple of it changes neither the value nor the slope at 1. So a double zero carries two slots: the value and the first derivative.</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.1 <small>the eigenvalues of A(φ): the transform of φ sampled at the zeros</small></div>
+  <div class="title">Lab @@n@@.1 <small>adding a multiple of (x − 1)(x − 3) moves the curve everywhere except at 1 and 3</small></div>
+  <div class="ctl">
+    <label>Multiple added: c <input type="range" id="ca" min="-2" max="2" step="0.01" value="1"><output id="cav"></output></label>
+    <label>and d <input type="range" id="da" min="-1" max="1" step="0.01" value="0"><output id="dav"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>p(x) = x² + 1</span><span><i style="background:var(--s2)"></i>q(x) = p(x) + (c + d·x)(x − 1)(x − 3)</span><span>● the two slots: the values at 1 and 3</span></div>
+  <div class="tw"><div class="plot" id="pa"><svg role="img" aria-label="A polynomial and the same polynomial plus a multiple of x minus 1 times x minus 3"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="ra"></div>
+  <figcaption>Move the sliders. The orange curve changes shape, but it always passes through the two dots. Those two heights are everything that the quotient remembers about \(p\).</figcaption>
+</figure>
+
+<div class="practice" id="prP">
+  <h3>Practice 1 · the slots of a polynomial</h3>
+  <p>Take \(p(x) =\) <b data-v="p"></b>, and regard polynomials as equal when they differ by a multiple of \((x - r_1)(x - r_2)\) with \(r_1 =\) <b data-v="r1"></b> and \(r_2 =\) <b data-v="r2"></b>.</p>
+  <ol>
+    <li>The first slot, \(p(r_1)\): <span class="ans" data-k="s1"></span></li>
+    <li>The second slot, \(p(r_2)\): <span class="ans" data-k="s2"></span></li>
+    <li>Let \(q(x) = p(x) + k\,(x - r_1)(x - r_2)\) with \(k =\) <b data-v="k"></b>. The value \(q(r_1)\): <span class="ans" data-k="q1"></span></li>
+    <li>The value of \(q\) halfway between, at \(x =\) <b data-v="mid"></b>: <span class="ans" data-k="qm"></span></li>
+  </ol>
+</div>
+
+<h2>Step 2. The same thing with transforms</h2>
+<p>Now replace the polynomials by Mellin transforms.</p>
+<ul>
+  <li>In place of “all polynomials”: let \(S\) be the space of smooth, rapidly decaying functions on the group where \(\Theta\) is defined. (For \(\zeta\), think of functions on \((0, \infty)\) that die away quickly at both ends.) The Mellin transforms of elements of \(S\) are entire functions of \(s\): they have a value at every complex \(s\).</li>
+  <li>In place of “multiples of \((x-1)(x-3)\)”: the θ-functions. They form a subspace of \(S\), and their transforms are the multiples of the L-function, shifted by ½. For \(\zeta\) that is chapter @@ch:theta-sums@@: \(M(\Theta_f)(s) = \zeta(s + \tfrac12)\cdot M(f)(s + \tfrac12)\). In the zeta case there is an extra factor \((s + \tfrac12)(s - \tfrac12)\) that cancels its pole.</li>
+  <li>In place of “the points 1 and 3”: the zeros of the L-function, shifted by ½. A zero \(\rho\) sits at \(s = \rho - \tfrac12\).</li>
+</ul>
+<p>Form the quotient space \(H\): elements of \(S\), with two regarded as equal when they differ by a θ-function. Adding a θ-function to \(g\) adds a multiple of \(\zeta(s + \tfrac12)\) to its transform. That changes the transform everywhere except where \(\zeta(s + \tfrac12) = 0\). So, exactly as for the polynomials:</p>
+<p class="note">An element of \(H\) is determined by the values of its transform at the zeros, together with derivatives at a zero of higher multiplicity: <b>one slot per zero</b>, counted with multiplicity.</p>
+<p>The slot belonging to a zero \(\rho\) is the number \(M(g)(\rho - \tfrac12)\). There are infinitely many zeros, so an element of \(H\) is an infinite list of numbers, where the polynomial example had two.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.2 <small>adding a θ-function changes the transform everywhere except at the zeros of ζ</small></div>
+  <div class="ctl">
+    <label>Amount of θ-function added: c <input type="range" id="cb" min="-3" max="3" step="0.01" value="1.5"><output id="cbv"></output></label>
+    <label>Read the values at height y = <input type="range" id="yb" min="5" max="45" step="0.01" value="18"><output id="ybv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>|M(g)(iy)|</span><span><i style="background:var(--s2)"></i>|M(g + c·Θ)(iy)|</span><span>● the slots: the values at the zeros of ζ</span></div>
+  <div class="tw"><div class="plot" id="pb"><svg role="img" aria-label="The transform of a function and of the same function plus a theta function, on the imaginary axis"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rb"></div>
+  <figcaption>\(g\) is a bump, and \(\Theta\) is a θ-function built by summing as in chapter @@ch:theta-sums@@; both transforms are computed by numerical integration. Each is scaled so that its largest value in the picture is 1. Move \(c\): the orange curve moves away from the blue one everywhere except at the dots, where the two always meet. This is the picture of Lab @@n@@.1 with the zeros of \(\zeta\) in place of the points 1 and 3. The sizes are plotted; the complex values agree at the dots too.</figcaption>
+</figure>
+
+<h2>Step 3. The name: the fundamental divisor exact sequence</h2>
+<p>Masullo calls \(0 \to \theta\text{-functions} \to S \to H \to 0\) the fundamental divisor exact sequence. Read from left to right it says: the θ-functions sit inside \(S\), and \(H\) is what is left of \(S\) when they are divided out. It has the same form as a standard fact in geometry: functions modulo those that vanish on a set of points correspond to functions on that set of points. Step 1 was the smallest instance of that fact. He credits the idea to Connes. What he claims as new is keeping \(S\) and \(H\) as topological spaces of smooth functions, where earlier work passed immediately to square-integrable functions.</p>
+<p class="note warn">Lab @@ch:theta-sums@@.3 and Lab @@n@@.2 show one direction: the transform of every θ-function is a multiple of \(\zeta\). The claim also needs the converse, that every suitable multiple of the L-function is the transform of a θ-function, and a statement about the topology of \(H\). The paper says this "requires all the Structure Theorems" plus known facts about L-functions (the convexity bound, and control of \(1/L\) on a sequence of horizontal lines). Those theorems take up a substantial part of the 940 pages. I have not checked them.</p>
+
+<h2>Step 4. An operator on a quotient, in the small example</h2>
+<p>Go back to polynomials modulo \((x-1)(x-3)\), and consider the operation “multiply by \(x^{2}\)”. Two questions.</p>
+<p><b>Does it make sense on the quotient?</b> It must give equal answers for equal inputs. If \(q = p + (\text{a multiple of } (x-1)(x-3))\), then \(x^{2}q = x^{2}p + (\text{a multiple of } (x-1)(x-3))\), so yes. The reason is that multiplying a multiple by \(x^{2}\) gives a multiple again.</p>
+<p><b>What does it do to the slots?</b> The slot at 1 of \(x^{2}p\) is its value at 1, which is \(1^{2}\cdot p(1) = 1\cdot p(1)\). The slot at 3 is \(3^{2}\cdot p(3) = 9\cdot p(3)\). So the operation multiplies the first slot by 1 and the second by 9. In the language of chapter @@ch:m1-trace-two-ways@@: each slot is an eigenvector, the eigenvalues are 1 and 9, and the trace is \(1 + 9 = 10\).</p>
+<p class="note">On the quotient, multiplying by a function \(m\) has one eigenvalue for each zero of the thing divided out: the value of \(m\) at that zero. Its trace is the sum of those values.</p>
+
+<div class="practice" id="prM">
+  <h3>Practice 2 · eigenvalues on a quotient</h3>
+  <p>Polynomials are taken modulo \((x - r_1)(x - r_2)\) with \(r_1 =\) <b data-v="r1"></b> and \(r_2 =\) <b data-v="r2"></b>. The operation is “multiply by \(m(x)\)” with \(m(x) =\) <b data-v="m"></b>.</p>
+  <ol>
+    <li>The eigenvalue on the slot at \(r_1\): <span class="ans" data-k="e1"></span></li>
+    <li>The eigenvalue on the slot at \(r_2\): <span class="ans" data-k="e2"></span></li>
+    <li>The trace of the operation on the quotient: <span class="ans" data-k="tr"></span></li>
+    <li>A polynomial has slots \(p(r_1) =\) <b data-v="a"></b> and \(p(r_2) =\) <b data-v="b"></b>. The slot at \(r_2\) of \(m(x)\,p(x)\): <span class="ans" data-k="new2"></span></li>
+  </ol>
+</div>
+
+<h2>Step 5. The convolution operator on \(H\)</h2>
+<p>The operator of this proof is the convolution operator \(A(\varphi)\) of chapter @@ch:m1-trace-two-ways@@: blur a function with a test function \(\varphi\). On the transform side, blurring is a multiplication:</p>
+<p class="note">$$M\bigl(A(\varphi)g\bigr)(s) \;=\; M(\varphi)(s)\cdot M(g)(s)$$ The transform of the blurred function is the transform of \(g\) times the transform of \(\varphi\). (Chapter @@ch:m1-trace-two-ways@@ saw this for the pure tones; it follows in general from the rescaling rule of chapter @@ch:mellin@@.)</p>
+<p>So \(A(\varphi)\) is “multiply by \(m\)” with \(m = M(\varphi)\), and the two questions of step 4 have the same answers.</p>
+<ul>
+  <li><b>It makes sense on \(H\).</b> The transform of a θ-function is a multiple of \(\zeta(s + \tfrac12)\). Multiplying it by \(M(\varphi)(s)\) gives a multiple again. So \(A(\varphi)\) sends θ-functions to θ-functions, and it acts on the quotient \(H\).</li>
+  <li><b>It multiplies each slot by a number.</b> The slot belonging to a zero \(\rho\) is the value of the transform at \(s = \rho - \tfrac12\), so \(A(\varphi)\) multiplies it by the number \(M(\varphi)(\rho - \tfrac12)\). That number is the eigenvalue for the zero \(\rho\).</li>
+</ul>
+<p>Its trace is the sum of those numbers:</p>
+<p class="note">$$\text{trace} \;=\; \sum_{\rho} N(\rho)\cdot M(\varphi)\!\left(\rho-\tfrac12\right)$$ Here \(N(\rho)\) is the multiplicity of the zero. This is the spectral side of the trace formula: the sum over modes in chapter @@ch:m1-trace-two-ways@@, with zeros of \(\zeta\) in place of zeros of \(1 - \gamma^{-s}\).</p>
+<p>For a zero on the critical line, \(\rho = \tfrac12 + i\gamma\), the eigenvalue is \(M(\varphi)(i\gamma)\): the transform of \(\varphi\) read off on the imaginary axis at height \(\gamma\). The next lab draws that transform and marks the heights of the zeros.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.3 <small>the eigenvalues of A(φ): the transform of φ sampled at the zeros</small></div>
   <div class="ctl">
     <label>Center of φ <input type="range" id="cc" min="0.3" max="3" step="0.01" value="1"><output id="ccv"></output></label>
     <label>Width of φ <input type="range" id="ww" min="0.3" max="1" step="0.01" value="0.5"><output id="wwv"></output></label>
@@ -29,21 +110,49 @@
   <figcaption>The curve is the transform of the test function on the imaginary axis. The operator \(A(\varphi)\) on \(H\) has one eigenvalue for each dot. The readout adds them up over the first 30 zeros and their complex conjugates. All of these zeros are on the critical line, so they sit at \(s = \rho - \tfrac12 = \pm i\gamma\).</figcaption>
 </figure>
 
-<h2>The difficulty</h2>
-<p>The proof uses test functions \(\varphi\) that are zero for \(t \le 1\). By property 2 of chapter @@ch:mellin@@, for a zero \(\rho = \beta + i\gamma\) the eigenvalue \(M(\varphi)(\rho - \tfrac12)\) involves the factor \(|t^{\rho - 1/2}| = t^{\beta - 1/2}\), which for \(t \gt 1\) grows with \(\beta\). So the eigenvalue is larger for a zero to the right of the critical line than for its mirror image to the left. Nothing so far shows that the sum over all zeros converges, or that it is the trace of an operator on a Hilbert space.</p>
+<h2>Step 6. The difficulty</h2>
+<p>The proof uses test functions \(\varphi\) that are zero for \(t \le 1\). Look at what that does to the eigenvalue of a zero \(\rho = \beta + i\gamma\):</p>
+<p class="note">$$M(\varphi)\!\left(\rho-\tfrac12\right) \;=\; \int_{1}^{\infty} \varphi(t)\,t^{\rho-\frac12}\,\frac{dt}{t}, \qquad \bigl\lvert t^{\rho-\frac12}\bigr\rvert \;=\; t^{\beta-\frac12}$$ The size of the factor \(t^{\rho - 1/2}\) depends only on the real part \(\beta\) of the zero. (The imaginary part only turns it, as in chapter @@ch:complex-zeta@@.)</p>
+<p>With numbers: at \(t = 10\), a zero on the line (\(\beta = 0.5\)) gets the factor \(10^{0} = 1\). A zero at \(\beta = 0.8\) would get \(10^{0.3} = 1.995\), and its mirror image at \(\beta = 0.2\) would get \(10^{-0.3} = 0.501\). Since \(\varphi\) lives where \(t \gt 1\), the factor \(t^{\beta - 1/2}\) grows with \(\beta\) (this is the chapter @@ch:mellin@@ fact that the real part of \(s\) weighs large \(t\) against small \(t\)). So the eigenvalue is larger for a zero to the right of the critical line than for its mirror image to the left.</p>
+<p>Nothing so far shows that the sum over all zeros converges, or that it is the trace of an operator on a Hilbert space. Chapter @@ch:thin-strip@@ is the paper's answer to that.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.4 <small>how much a zero's real part β amplifies its eigenvalue</small></div>
+  <div class="ctl">
+    <label>Center of φ <input type="range" id="cd" min="0.3" max="3" step="0.01" value="1.5"><output id="cdv"></output></label>
+    <label>Real part β of a hypothetical zero <input type="range" id="bd" min="0.5" max="1" step="0.01" value="0.8"><output id="bdv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>the integral of φ(t)·t<sup>β − ½</sup> dt/t, as a function of β</span><span>● the zero at β and its mirror image at 1 − β</span></div>
+  <div class="tw"><div class="plot" id="pd"><svg role="img" aria-label="The bound on the size of an eigenvalue as a function of the real part of the zero"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rd"></div>
+  <figcaption>\(\varphi\) is a bump with total weight 1, centered at the value of \(t\) shown. The curve is the largest size the eigenvalue of a zero with real part \(\beta\) can have (the size it has when \(\gamma = 0\)). It rises from left to right, the more steeply the further \(\varphi\) sits from \(t = 1\). The two dots are a zero and its mirror image: the right one is always higher.</figcaption>
+</figure>
+
+<div class="practice" id="prD">
+  <h3>Practice 3 · a zero and its mirror image</h3>
+  <p>A hypothetical zero has real part \(\beta =\) <b data-v="b"></b>. Look at the single point \(t =\) <b data-v="t"></b>.</p>
+  <ol>
+    <li>The size of the factor \(t^{\rho - 1/2}\) for this zero, which is \(t^{\beta - 1/2}\): <span class="ans" data-k="f1"></span></li>
+    <li>The same for its mirror image, with real part \(1 - \beta\): <span class="ans" data-k="f2"></span></li>
+    <li>How many times larger the first is than the second: <span class="ans" data-k="ratio"></span></li>
+  </ol>
+</div>
 
 <div class="try">
   <h3>Things to try</h3>
   <ul>
-    <li>Narrow \(\varphi\). Its transform decays more slowly, so more zeros have eigenvalues of noticeable size.</li>
-    <li>Move the center of \(\varphi\). The sizes of the eigenvalues barely change, but the trace does: it depends on their phases.</li>
+    <li>In Lab @@n@@.1, set \(c = 0\) and \(d = 0\): the two curves coincide. Then move \(d\) alone. The curve bends differently but still passes through both dots.</li>
+    <li>In Lab @@n@@.2, set \(c = 0\), then move it slowly. Put the reading height on a dot (14.13 or 21.02) and then between two dots, and compare the two numbers in the readout.</li>
+    <li>In Lab @@n@@.3, narrow \(\varphi\). Its transform decays more slowly, so more zeros have eigenvalues of noticeable size.</li>
+    <li>In Lab @@n@@.4, move the center of \(\varphi\) toward \(t = 1\). The curve flattens: a test function near 1 barely distinguishes a zero from its mirror image.</li>
+    <li>In Lab @@n@@.3, move the center of \(\varphi\). The sizes of the eigenvalues barely change, but the trace does: it depends on their phases.</li>
   </ul>
 </div>
 
 <div class="ex">
   <h3>Exercises</h3>
   <ol>
-    <li>Why does \(A(\varphi)\) send θ-functions to θ-functions?<details><summary>Solution</summary><p>On transforms \(A(\varphi)\) is multiplication by \(M(\varphi)(s)\) (chapter @@ch:mellin@@, property 1). The transform of a θ-function is \(\zeta(s + \tfrac12)\) times an entire function. Multiplying by the entire function \(M(\varphi)(s)\) gives another function of that form.</p></details></li>
+    <li>Why does \(A(\varphi)\) send θ-functions to θ-functions?<details><summary>Solution</summary><p>On transforms \(A(\varphi)\) is multiplication by \(M(\varphi)(s)\) (step 5). The transform of a θ-function is \(\zeta(s + \tfrac12)\) times an entire function. Multiplying by the entire function \(M(\varphi)(s)\) gives another function of that form.</p></details></li>
     <li>Suppose \(\rho\) were a zero of multiplicity 2. How many numbers does an element of \(H\) carry at \(\rho\)?<details><summary>Solution</summary><p>Two: the value and the first derivative of its transform at \(\rho - \tfrac12\). Adding a multiple of \(\zeta(s + \tfrac12)\) changes neither, because \(\zeta(s + \tfrac12)\) and its first derivative both vanish there.</p></details></li>
     <li>Let \(\varphi\) be real-valued and let \(\rho = \tfrac12 + i\gamma\) be a zero on the critical line. Show that the eigenvalues for \(\rho\) and for its conjugate add up to a real number.<details><summary>Solution</summary><p>The two eigenvalues are \(M(\varphi)(i\gamma)\) and \(M(\varphi)(-i\gamma)\). For real \(\varphi\) these are complex conjugates of each other, since \(t^{-i\gamma}\) is the conjugate of \(t^{i\gamma}\). Their sum is \(2\operatorname{Re} M(\varphi)(i\gamma) = 2\int \varphi(t)\cos(\gamma\ln t)\,\frac{dt}{t}\).</p></details></li>
   </ol>
@@ -51,7 +160,7 @@
 
 <h2>Check your understanding</h2>
 <ol class="quiz" data-quiz="ch-m2-one-slot-per-zero">
-  <li data-a="2"><p>The lab of the previous chapter shows that the transform of a θ-function is a multiple of \(\zeta\). Why is the converse also needed for "one slot per zero"?</p>
+  <li data-a="2"><p>Lab @@ch:theta-sums@@.3 shows that the transform of a θ-function is a multiple of \(\zeta\). Why is the converse also needed for "one slot per zero"?</p>
     <ul><li>It is not needed</li><li>If some multiples of \(\zeta\) were not transforms of θ-functions, the quotient \(H\) would be larger than one slot per zero</li><li>Because otherwise \(H\) would be empty</li></ul>
     <p class="why">\(H\) is \(S\) modulo θ-functions. Dividing by a smaller subspace leaves a bigger quotient, with extra elements unrelated to the zeros. The paper's Structure Theorems are what rule that out.</p></li>
   <li data-a="3"><p>For a test function supported at \(t \gt 1\), compare the eigenvalue of a hypothetical zero with \(\beta = 0.8\) with that of its mirror image at \(\beta = 0.2\).</p>
@@ -81,6 +190,89 @@
     L.plot('p1', { x: [0, 60], y: [0, yt[yt.length - 1]], xt: [0, 10, 20, 30, 40, 50, 60], yt: yt, xl: 'y', xn: 'y', dp: 4, h: 260, marks: marks,
       series: [{ n: '|M(φ)(iy)|', c: 'var(--s1)', pts: curve }] });
     document.getElementById('r1').innerHTML = '<span>sum of the eigenvalues for the first 30 zeros and their conjugates: <b>' + tr.toFixed(4) + '</b></span><span>zeros (of 30) with |eigenvalue| above 1% of M(φ)(0): <b>' + big + '</b></span>';
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var L = Lab;
+  function bump(u) { return Math.abs(u) < 1 ? Math.exp(1 - 1 / (1 - u * u)) : 0; }
+  function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  function f2(v) { return v.toFixed(2); }
+  // ---- step 1: polynomials modulo (x − 1)(x − 3)
+  function P(x) { return x * x + 1; }
+  L.bind({ ca: f2, da: f2 }, function (v) {
+    function Q(x) { return P(x) + (v.ca + v.da * x) * (x - 1) * (x - 3); }
+    L.plot('pa', { x: [0, 4], y: [-4, 18], xt: [0, 1, 2, 3, 4], yt: [0, 5, 10, 15], xl: 'x', xn: 'x', dp: 3, xdp: 2, h: 280, refs: [{ y: 0, t: '' }], vlines: [{ x: 1 }, { x: 3 }],
+      marks: [{ x: 1, y: 2 }, { x: 3, y: 10 }],
+      series: [{ n: 'p(x)', c: 'var(--s1)', pts: L.sample(0, 4, 200, false, P) }, { n: 'q(x)', c: 'var(--s2)', pts: L.sample(0, 4, 200, false, function (x) { var y = Q(x); return y > -4 && y < 18 ? y : NaN; }) }] });
+    put('ra', ['at x = 1: p = <b>2</b>, q = <b>' + m(Q(1), 2) + '</b>', 'at x = 3: p = <b>10</b>, q = <b>' + m(Q(3), 2) + '</b>', 'at x = 2: p = <b>5</b>, q = <b>' + m(Q(2), 2) + '</b>']);
+  });
+  // ---- step 2: a function, a θ-function, and their transforms on the imaginary axis (computed once)
+  function fu(u) { return bump(u / 0.08) - Math.exp(-0.16) * bump((u - 0.16) / 0.08); }   // f(e^u); total area zero
+  var U0 = -5.5, U1 = 0.24, NT = 2400, HT = (U1 - U0) / NT, TH = new Float64Array(NT + 1);
+  (function () {
+    var lo = Math.exp(-0.08), hi = Math.exp(0.24), i, j, x, s;
+    for (i = 0; i <= NT; i++) { x = Math.exp(U0 + i * HT); s = 0; for (j = Math.max(1, Math.floor(lo / x)); j * x <= hi; j++) s += fu(Math.log(j * x)); TH[i] = Math.sqrt(x) * s; }
+  })();
+  function gu(u) { return bump((u - 0.2) / 0.05); }
+  // complex value of the integral of h(u) e^{iyu} du, for h tabulated or given
+  function trTheta(y) { var re = 0, im = 0, i, u; for (i = 1; i < NT; i++) { u = U0 + i * HT; re += TH[i] * Math.cos(y * u); im += TH[i] * Math.sin(y * u); } return [re * HT, im * HT]; }
+  function trG(y) { var n = 300, h = 0.1 / n, re = 0, im = 0, i, u; for (i = 1; i < n; i++) { u = 0.15 + i * h; re += gu(u) * Math.cos(y * u); im += gu(u) * Math.sin(y * u); } return [re * h, im * h]; }
+  var YS = [], i0; for (i0 = 0; i0 <= 400; i0++) YS.push(5 + 40 * i0 / 400);
+  L.ZEROS.forEach(function (g) { if (g > 5 && g < 45) YS.push(g); });
+  YS.sort(function (a, b) { return a - b; });
+  var TG = YS.map(trG), TT = YS.map(trTheta), sg = 0, st = 0;
+  TG.forEach(function (z) { sg = Math.max(sg, Math.hypot(z[0], z[1])); }); TT.forEach(function (z) { st = Math.max(st, Math.hypot(z[0], z[1])); });
+  function both(y, c) { var a = trG(y), b = trTheta(y); return [Math.hypot(a[0], a[1]) / sg, Math.hypot(a[0] / sg + c * b[0] / st, a[1] / sg + c * b[1] / st)]; }
+  var ZS = L.ZEROS.filter(function (g) { return g > 5 && g < 45; });
+  L.bind({ cb: f2, yb: f2 }, function (v) {
+    var c = v.cb, A = [], B = [], top = 1;
+    YS.forEach(function (y, i) { var a = Math.hypot(TG[i][0], TG[i][1]) / sg, b = Math.hypot(TG[i][0] / sg + c * TT[i][0] / st, TG[i][1] / sg + c * TT[i][1] / st); A.push([y, a]); B.push([y, b]); top = Math.max(top, b); });
+    var yt = L.ticks(0, top, 4, true), at = both(v.yb, c), near = ZS.reduce(function (p, g) { return Math.abs(g - v.yb) < Math.abs(p - v.yb) ? g : p; }, ZS[0]), az = both(near, c);
+    L.plot('pb', { x: [5, 45], y: [0, yt[yt.length - 1]], xt: [5, 15, 25, 35, 45], yt: yt, xl: 'height y', xn: 'y', dp: 4, xdp: 2, h: 280, vlines: [{ x: v.yb }],
+      marks: ZS.map(function (g) { var z = trG(g); return { x: g, y: Math.hypot(z[0], z[1]) / sg }; }),
+      series: [{ n: '|M(g)|', c: 'var(--s1)', pts: A }, { n: '|M(g + cΘ)|', c: 'var(--s2)', pts: B }] });
+    put('rb', ['at y = ' + m(v.yb, 2) + ': |M(g)| = <b>' + m(at[0]) + '</b>, |M(g + cΘ)| = <b>' + m(at[1]) + '</b>', 'at the nearest zero, y = ' + m(near, 2) + ': <b>' + m(az[0]) + '</b> and <b>' + m(az[1]) + '</b>']);
+  });
+  // ---- step 6: amplification by the real part
+  L.bind({ cd: function (v) { return 't = ' + Math.exp(v).toFixed(2); }, bd: f2 }, function (v) {
+    var c = v.cd, w = Math.min(0.25, c - 0.02), n = 300, i, norm = 0;
+    for (i = 1; i < n; i++) norm += bump(-1 + 2 * i / n);
+    function size(beta) { var s = 0, j, q; for (j = 1; j < n; j++) { q = -1 + 2 * j / n; s += bump(q) * Math.exp((beta - 0.5) * (c + w * q)); } return s / norm; }
+    var pts = L.sample(0, 1, 100, false, size), top = size(1), yt = L.ticks(0, top, 4, true), b = v.bd;
+    L.plot('pd', { x: [0, 1], y: [0, yt[yt.length - 1]], xt: [0, 0.25, 0.5, 0.75, 1], yt: yt, xl: 'real part β', xn: 'β', dp: 3, xdp: 2, h: 250, vlines: [{ x: 0.5, t: 'critical line' }],
+      marks: [{ x: b, y: size(b), c: 'var(--s2)' }, { x: 1 - b, y: size(1 - b), c: 'var(--s2)' }], series: [{ n: 'largest size of the eigenvalue', c: 'var(--s2)', pts: pts }] });
+    put('rd', ['at β = ' + m(b, 2) + ': <b>' + m(size(b), 3) + '</b>', 'at the mirror image, β = ' + m(1 - b, 2) + ': <b>' + m(size(1 - b), 3) + '</b>', 'ratio: <b>' + m(size(b) / size(1 - b), 2) + '</b>']);
+  });
+  // ---- practice
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function nn(v) { return String(v).replace('-', '−'); }
+  function poly(a, b, c) { return (a === 1 ? '' : a) + 'x² ' + (b < 0 ? '− ' + (-b === 1 ? '' : -b) + 'x ' : b > 0 ? '+ ' + (b === 1 ? '' : b) + 'x ' : '') + (c < 0 ? '− ' + (-c) : '+ ' + c); }
+  Practice.add('prP', function () {
+    var a = pick([1, 2]), b = pick([-3, -2, -1, 0, 1, 2]), c = pick([1, 2, 3, 4, 5]), r1 = pick([0, 1, 2]), r2 = r1 + 2, k = pick([-3, -2, 2, 3, 4]), mid = r1 + 1;
+    function p(x) { return a * x * x + b * x + c; }
+    return { v: { p: poly(a, b, c), r1: r1, r2: r2, k: nn(k), mid: mid }, a: { s1: p(r1), s2: p(r2), q1: p(r1), qm: p(mid) - k }, tol: 0,
+      hint: 'A slot is just the value of p at one of the two points. For q, work out what (x − r₁)(x − r₂) is at the point in question before multiplying by k.',
+      sol: 'p(' + r1 + ') = <b>' + nn(p(r1)) + '</b> and p(' + r2 + ') = <b>' + nn(p(r2)) + '</b>. At x = ' + r1 + ' the product (x − ' + r1 + ')(x − ' + r2 + ') is 0, so q(' + r1 + ') = p(' + r1 + ') = <b>' + nn(p(r1)) + '</b>. At x = ' + mid + ' the product is (1)(−1) = −1, so q(' + mid + ') = p(' + mid + ') + (' + nn(k) + ')(−1) = ' + nn(p(mid)) + ' − (' + nn(k) + ') = <b>' + nn(p(mid) - k) + '</b>.',
+      after: 'So p and q are different polynomials (they disagree at ' + mid + ': ' + nn(p(mid)) + ' against ' + nn(p(mid) - k) + ') with the same two slots, ' + nn(p(r1)) + ' and ' + nn(p(r2)) + '. In the quotient they are the same element.' };
+  });
+  Practice.add('prM', function () {
+    var r1 = pick([1, 2]), r2 = r1 + pick([1, 2, 3]), d = pick([-2, -1, 1, 2, 3]), a = pick([2, 3, 4, 5]), b = pick([-2, -1, 2, 3]);
+    function mm(x) { return x * x + d; }
+    return { v: { r1: r1, r2: r2, m: 'x² ' + (d < 0 ? '− ' + (-d) : '+ ' + d), a: a, b: nn(b) }, a: { e1: mm(r1), e2: mm(r2), tr: mm(r1) + mm(r2), new2: mm(r2) * b }, tol: 0,
+      hint: 'The eigenvalue on a slot is the value of m at that point. The trace is the sum of the eigenvalues. The new slot is the old slot times the eigenvalue.',
+      sol: 'm(' + r1 + ') = ' + r1 * r1 + ' ' + (d < 0 ? '− ' + (-d) : '+ ' + d) + ' = <b>' + nn(mm(r1)) + '</b>, and m(' + r2 + ') = ' + r2 * r2 + ' ' + (d < 0 ? '− ' + (-d) : '+ ' + d) + ' = <b>' + nn(mm(r2)) + '</b>. The trace is ' + nn(mm(r1)) + ' + ' + nn(mm(r2)) + ' = <b>' + nn(mm(r1) + mm(r2)) + '</b>. The slot at ' + r2 + ' of m·p is m(' + r2 + ')·p(' + r2 + ') = ' + nn(mm(r2)) + ' · (' + nn(b) + ') = <b>' + nn(mm(r2) * b) + '</b>.',
+      after: 'Replace m by M(φ) and the points ' + r1 + ', ' + r2 + ' by the zeros of ζ (shifted by ½), and this is step 5: one eigenvalue M(φ)(ρ − ½) for each zero, and their sum is the trace.' };
+  });
+  Practice.add('prD', function () {
+    var b = pick([0.6, 0.7, 0.75, 0.8, 0.9]), t = pick([2, 5, 10, 100]), f1 = Math.pow(t, b - 0.5), fm = Math.pow(t, 0.5 - b);
+    return { v: { b: b, t: t }, a: { f1: f1, f2: fm, ratio: f1 / fm }, tol: 0.005,
+      hint: 'β − ½ = ' + m(b - 0.5, 2) + ', and for the mirror image (1 − β) − ½ = ' + m(0.5 - b, 2) + '. The ratio of two powers of t is t to the difference of the exponents.',
+      sol: t + '<sup>' + m(b - 0.5, 2) + '</sup> = <b>' + m(f1) + '</b>. For the mirror image, ' + t + '<sup>' + m(0.5 - b, 2) + '</sup> = <b>' + m(fm) + '</b>. The ratio is ' + t + '<sup>' + m(2 * b - 1, 2) + '</sup> = <b>' + m(f1 / fm) + '</b>.',
+      after: 'The two factors multiply to exactly 1: what the zero on the right gains, its mirror image loses. For a test function reaching out to larger t the imbalance is larger; at t = 1 there is none.' };
   });
 })();
 </script>

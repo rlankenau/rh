@@ -1,15 +1,119 @@
 <h1>Summing over whole numbers</h1>
-<p class="lede">Chapter @@ch:circle-slots@@ summed a function over the powers of \(\gamma\), and the factor \(1 - \gamma^{-s}\) appeared in front of its Mellin transform. Summing over the whole numbers instead puts \(\zeta(s)\) in front. The resulting functions are the θ-functions of the paper.</p>
-<p class="note">Based on §1.1.4 of the paper (page 12), read in full. The lab works over the ordinary integers with the trivial character, which is the Riemann zeta case; the paper works over any number field.</p>
+<p class="lede">Chapter @@ch:circle-slots@@ summed a function over the powers of \(\gamma\), and the factor \(1 - \gamma^{-s}\) appeared in front of its Mellin transform. Summing over the whole numbers instead puts \(\zeta(s)\) in front. The resulting functions are the θ-functions of the paper. This chapter builds them one step at a time.</p>
+<p class="note">Based on §1.1.4 of the paper (page 12), read in full. The labs work over the ordinary integers with the trivial character, which is the Riemann zeta case; the paper works over any number field. The worked numbers and the practice boxes are mine.</p>
 
-<h2>θ-functions</h2>
-<p>The paper uses the construction of chapter @@ch:circle-slots@@ with a different sum, the one at the center of Tate's thesis. Take a function \(f\) on \((0, \infty)\) and sum its values at all whole-number multiples of \(x\):</p>
-<p class="note">$$\Theta_f(x) \;=\; \sqrt{x}\,\sum_{n\ge 1} f(nx)$$ The paper calls functions of this form θ-functions. The Mellin transform is $$M(\Theta_f)(s) \;=\; \zeta\!\left(s+\tfrac12\right)\cdot M(f)\!\left(s+\tfrac12\right)$$</p>
-<p>Proof: by the rescaling property the transform of \(f(nx)\) is \(n^{-s} \cdot M(f)(s)\), and \(\sum n^{-s} = \zeta(s)\). Multiplying by \(\sqrt{x}\) replaces \(s\) by \(s + \tfrac12\). (The sum converges for \(\operatorname{Re} s \gt \tfrac12\); the identity extends to all \(s\) by analytic continuation when \(\Theta_f\) decays at both ends.) The factor \(\zeta\) here plays the role that \(1 - \gamma^{-s}\) played on the circle.</p>
-<p><b>So the transform of every θ-function is zero at the zeros of \(\zeta\), whatever \(f\) is.</b> Because of the shift by ½, a zero \(\rho\) of \(\zeta\) appears at \(s = \rho - \tfrac12\). If the Riemann Hypothesis holds these points are all on the imaginary axis, at \(s = \pm 14.13i,\ \pm 21.02i,\ \pm 25.01i,\ \dots\)</p>
+<h2>Where this chapter is going</h2>
+<p>Chapter @@ch:circle-slots@@ took a function and added up its values over the powers of \(\gamma\). This chapter does the same with a different list of numbers: the whole numbers \(1, 2, 3, \dots\) What changes is the factor that comes out on the transform side. Summing over the powers of \(\gamma\) put the factor \(1 - \gamma^{-s}\) in front of the Mellin transform. Summing over the whole numbers puts \(\zeta(s)\) there.</p>
+<p>The chapter gets to that in seven steps. Each step has one idea, and the first two have nothing to do with transforms at all.</p>
+
+<h2>Step 1. Add up a function at \(x, 2x, 3x, \dots\)</h2>
+<p>Take a function \(f\) on \((0, \infty)\) that dies away for large inputs. Pick a number \(x \gt 0\). Look up the value of \(f\) at \(x\), at \(2x\), at \(3x\), and so on, and add them all:</p>
+<p class="note">$$F(x) \;=\; f(x) + f(2x) + f(3x) + \cdots \;=\; \sum_{n\ge 1} f(nx)$$ Read it as a recipe: walk along the axis in steps of length \(x\), starting at \(x\), and add up what \(f\) is at every stop.</p>
+<p>The answer depends on the step length, so it is a new function of \(x\). Here is one worked out. Take \(f(t) = t\,e^{-t}\), which rises from 0 to a peak at \(t = 1\) and then falls away, and take \(x = 1\). The stops are \(1, 2, 3, \dots\):</p>
+<div class="tw"><table class="sym num">
+<thead><tr><th>stop \(n\)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>all the rest</th><th>total</th></tr></thead>
+<tbody>
+<tr><td>\(f(n) = n\,e^{-n}\)</td><td>0.3679</td><td>0.2707</td><td>0.1494</td><td>0.0733</td><td>0.0337</td><td>0.0149</td><td>0.0108</td><td>0.9207</td></tr>
+</tbody></table></div>
+<p>So \(F(1) = 0.9207\). The terms shrink quickly because \(f\) dies away, which is why the sum has a value. With a shorter step, say \(x = 0.5\), the stops are \(0.5, 1, 1.5, 2, \dots\): twice as many of them land where \(f\) is large, and the total is about twice as big, \(F(0.5) = 1.9588\).</p>
+
+<h2>Step 2. What happens when the step is very short</h2>
+<p>Make \(x\) small. The stops are now packed closely together: there are about \(1/x\) of them in every unit of length, and each contributes the height of \(f\) where it stands. So the sum is roughly \(1/x\) times the area under \(f\):</p>
+<p class="note">$$F(x) \;\approx\; \frac{1}{x}\int_{0}^{\infty} f(t)\,dt \qquad\text{for small } x$$ This is the rectangle picture of chapter @@ch:zeta@@ read the other way: \(x \cdot F(x)\) is a sum of rectangles of width \(x\) under the curve.</p>
+<p>Check it for \(f(t) = t\,e^{-t}\), whose area is exactly 1. At \(x = 0.1\) the sum is \(F(0.1) = 9.9917\), and \(1/x = 10\).</p>
+<p>So in general \(F(x)\) grows without bound as \(x \to 0\), like \(1/x\). There is one way to prevent that: choose \(f\) with total area 0, so that its positive and negative parts cancel. Then the sum is small at both ends: for large \(x\) because even the first stop is far out where \(f\) has died away, and for small \(x\) because the area is 0. The paper needs its sums to decay at both ends, and \(\int f\,dx = 0\) is its condition for that.</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.1 <small>the transform of Θ is zero at the zeros of ζ, for any f</small></div>
+  <div class="title">Lab @@n@@.1 <small>the stops x, 2x, 3x, … and the sum of f over them</small></div>
+  <div class="ctl">
+    <label>f(t) = <select id="fa"><option value="0" selected>t e^(−t): area 1</option><option value="1">(t − t²/2) e^(−t): area 0</option></select></label>
+    <label>Step length x <input type="range" id="xa" min="-1.3" max="0.9" step="0.01" value="0"><output id="xav"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>f(t)</span><span><b style="color:var(--s2)">●</b> the stops x, 2x, 3x, …: the values that are added</span></div>
+  <div class="tw"><div class="plot" id="pa1"><svg role="img" aria-label="The function f with a dot at each multiple of x"></svg><div class="tip" hidden></div></div></div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>F(x), the sum, for every step length x</span><span><i style="background:var(--muted)"></i>(area under f) / x</span><span>dashed line: the current x</span></div>
+  <div class="tw"><div class="plot" id="pa2"><svg role="img" aria-label="The sum over the stops as a function of the step length, with the area estimate"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="ra"></div>
+  <figcaption>Top: one dot for each stop. Shorten the step and the dots crowd together along the curve. Bottom: the total of the dots, for every step length, on a logarithmic axis. With the first \(f\) the orange curve follows \(1/x\) off the top of the frame on the left. With the second \(f\), whose area is 0, it comes back to 0 at both ends.</figcaption>
+</figure>
+
+<div class="practice" id="prA">
+  <h3>Practice 1 · add up the stops</h3>
+  <p>For this box take the simpler function \(f(t) = e^{-t}\), and the step length \(x =\) <b data-v="x"></b>. The terms \(e^{-x}, e^{-2x}, e^{-3x}, \dots\) form a geometric series: each is the one before times \(e^{-x}\).</p>
+  <ol>
+    <li>The sum of the first three terms, \(f(x) + f(2x) + f(3x)\): <span class="ans" data-k="three"></span></li>
+    <li>The whole sum \(F(x)\). (A geometric series with first term \(r\) and ratio \(r\) adds up to \(r/(1-r)\).) <span class="ans" data-k="all"></span></li>
+    <li>The estimate from step 2: the area under \(f\), which is 1 for \(e^{-t}\), divided by \(x\). <span class="ans" data-k="est"></span></li>
+  </ol>
+</div>
+
+<h2>Step 3. The θ-function</h2>
+<p>The paper puts one more factor in front of the sum:</p>
+<p class="note">$$\Theta_f(x) \;=\; \sqrt{x}\,\sum_{n\ge 1} f(nx) \;=\; \sqrt{x}\cdot F(x)$$ The paper calls functions of this form θ-functions. It is the sum at the center of Tate's thesis.</p>
+<p>The \(\sqrt{x}\) changes nothing essential. It is a bookkeeping choice whose effect, in step 6, is to move the line \(\operatorname{Re} s = \tfrac12\) onto the imaginary axis. Until then, think of \(\Theta_f\) as the sum \(F\) of step 1.</p>
+
+<h2>Step 4. The Mellin transform of one term</h2>
+<p>Now the transform side. Recall from chapter @@ch:mellin@@ that the Mellin transform of a function \(f\) is \(M(f)(s) = \int_{0}^{\infty} f(t)\,t^{s}\,\frac{dt}{t}\), and that rescaling the input multiplies the transform by a power:</p>
+<p class="note">$$\text{the transform of } f(nx) \text{ is } \; n^{-s}\cdot M(f)(s)$$ Squeezing the function toward 0 by the factor \(n\) multiplies its transform by \(n^{-s}\). (Exercise 1 checks this by a substitution.)</p>
+<p>With numbers: for \(f(t) = t\,e^{-t}\) the transform at \(s = 2\) is \(M(f)(2) = \int_0^\infty t\,e^{-t}\cdot t^{2}\,\frac{dt}{t} = \int_0^\infty t^{2}e^{-t}\,dt = 2\). Then the transform of \(f(2x)\) at \(s = 2\) is \(2^{-2}\cdot 2 = 0.5\), and that of \(f(3x)\) is \(3^{-2}\cdot 2 = 0.2222\).</p>
+
+<h2>Step 5. Add the terms: \(\zeta\) appears</h2>
+<p>\(F(x)\) is the sum of the functions \(f(x), f(2x), f(3x), \dots\) The transform of a sum is the sum of the transforms, and by step 4 each one is \(M(f)(s)\) times a number. Collect the numbers:</p>
+<p class="note">$$M(F)(s) \;=\; \left(\frac{1}{1^{s}} + \frac{1}{2^{s}} + \frac{1}{3^{s}} + \cdots\right)\cdot M(f)(s) \;=\; \zeta(s)\cdot M(f)(s)$$</p>
+<p>The bracket is the sum that defines the zeta function in chapter @@ch:zeta@@. It did not come from \(f\). It came from the list of stops: the whole numbers. With the example at \(s = 2\): \(M(F)(2) = \zeta(2)\cdot 2 = 1.6449 \cdot 2 = 3.2899\).</p>
+<p>Compare chapter @@ch:circle-slots@@. There the stops were the powers of \(\gamma\), and the factor in front was built from \(\gamma^{-s}\). Different stops, different factor, same mechanism. The factor \(\zeta\) here plays the role that \(1 - \gamma^{-s}\) played on the circle.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.2 <small>one term at a time: the transform of f(nx), and the running total</small></div>
+  <div class="ctl">
+    <label>s <input type="range" id="sb" min="1.3" max="4" step="0.01" value="2"><output id="sbv"></output></label>
+    <label>Terms added, N <input type="range" id="nb" min="1" max="40" step="1" value="5"><output id="nbv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>transform of f(nx) divided by transform of f, by numerical integration</span><span><i style="background:var(--s1)"></i>n<sup>−s</sup></span></div>
+  <div class="tw"><div class="plot" id="pb1"><svg role="img" aria-label="The transform of each term relative to the transform of f, against n"></svg><div class="tip" hidden></div></div></div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>running total of those ratios, up to n</span><span>dashed lines: ζ(s), and N</span></div>
+  <div class="tw"><div class="plot" id="pb2"><svg role="img" aria-label="Running total of the ratios approaching zeta of s"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rb"></div>
+  <figcaption>Here \(f(t) = t\,e^{-t}\) and \(s\) is real. Top: each orange value is an integral computed numerically from the definition of the transform; it lands on the blue curve \(n^{-s}\), as step 4 says. Bottom: adding them up gives the partial sums of \(\zeta(s)\). So the transform of the sum of the first \(N\) terms is \(M(f)(s)\) times the first \(N\) terms of zeta, and in the limit it is \(\zeta(s)\cdot M(f)(s)\).</figcaption>
+</figure>
+
+<div class="practice" id="prB">
+  <h3>Practice 2 · the factor in front</h3>
+  <p>A function \(f\) has \(M(f)(s) =\) <b data-v="c"></b> at \(s =\) <b data-v="s"></b>. For this \(s\), \(\zeta(s) =\) <b data-v="z"></b>.</p>
+  <ol>
+    <li>The transform of \(f(2x)\) at this \(s\): <span class="ans" data-k="t2"></span></li>
+    <li>The transform of \(f(3x)\) at this \(s\): <span class="ans" data-k="t3"></span></li>
+    <li>The transform of \(f(x) + f(2x) + f(3x)\) at this \(s\): <span class="ans" data-k="t123"></span></li>
+    <li>The transform of the whole sum \(F(x) = \sum_{n \ge 1} f(nx)\) at this \(s\): <span class="ans" data-k="all"></span></li>
+  </ol>
+</div>
+
+<h2>Step 6. The factor \(\sqrt{x}\) shifts \(s\) by ½</h2>
+<p>Multiplying a function by a power of \(x\) shifts its Mellin transform. For \(\sqrt{x} = x^{1/2}\):</p>
+<p class="note">$$\int_{0}^{\infty} \sqrt{x}\,F(x)\,x^{s}\,\frac{dx}{x} \;=\; \int_{0}^{\infty} F(x)\,x^{s+\frac12}\,\frac{dx}{x} \;=\; M(F)\!\left(s+\tfrac12\right)$$ The two powers of \(x\) combine, and what is left is the transform of \(F\) at \(s + \tfrac12\) in place of \(s\).</p>
+<p>Put steps 3, 5 and 6 together:</p>
+<p class="note">$$M(\Theta_f)(s) \;=\; \zeta\!\left(s+\tfrac12\right)\cdot M(f)\!\left(s+\tfrac12\right)$$</p>
+<p>One point of care. The sum for \(\zeta\) converges only when its input has real part greater than 1, so the argument above gives the identity for \(\operatorname{Re} s \gt \tfrac12\). When \(\Theta_f\) decays at both ends (step 2), the identity extends to all \(s\) by analytic continuation, as in chapter @@ch:continuation@@.</p>
+
+<h2>Step 7. Every θ-function has the same zeros in its transform</h2>
+<p>The formula is a product, and a product is 0 wherever one of its factors is 0. So:</p>
+<p class="note"><b>The transform of every θ-function is zero at the zeros of \(\zeta\), whatever \(f\) is.</b></p>
+<p>Because of the shift by ½, a zero \(\rho\) of \(\zeta\) appears at \(s = \rho - \tfrac12\): every zero is moved half a unit to the left. A zero on the critical line, \(\rho = \tfrac12 + i\gamma\), lands at \(s = i\gamma\), on the imaginary axis. If the Riemann Hypothesis holds these points are all on the imaginary axis, at \(s = \pm 14.13i,\ \pm 21.02i,\ \pm 25.01i,\ \dots\) A zero with real part \(\beta\) different from ½ would land at real part \(\beta - \tfrac12\), off the axis.</p>
+
+<div class="practice" id="prC">
+  <h3>Practice 3 · where a zero lands</h3>
+  <p>Suppose \(\zeta\) had a zero at \(\rho = \beta + i\gamma\) with \(\beta =\) <b data-v="b"></b> and \(\gamma =\) <b data-v="g"></b>. (For \(\beta\) other than ½ this is hypothetical.) The transform of every θ-function would then vanish at a point \(s\).</p>
+  <ol>
+    <li>The real part of that \(s\): <span class="ans" data-k="re"></span></li>
+    <li>Its imaginary part: <span class="ans" data-k="im"></span></li>
+    <li>The zeros of \(\zeta\) are symmetric about the critical line (chapter @@ch:zeta-zeros@@), so \(1 - \beta + i\gamma\) would be a zero too. The real part of the point where that one lands: <span class="ans" data-k="mir"></span></li>
+  </ol>
+</div>
+
+<p>The next lab tests step 7 without using the formula. It builds \(\Theta_f\) by actually adding up \(f(nx)\), computes the transform of the result by numerical integration, and shows where it vanishes.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.3 <small>the transform of Θ is zero at the zeros of ζ, for any f</small></div>
   <div class="ctl">
     <label>Where f sits <input type="range" id="c2" min="-0.6" max="0.8" step="0.01" value="0"><output id="c2v"></output></label>
     <label>How wide f is <input type="range" id="w2" min="0.12" max="0.45" step="0.01" value="0.25"><output id="w2v"></output></label>
@@ -27,7 +131,9 @@
 <div class="try">
   <h3>Things to try</h3>
   <ul>
-    <li>In Lab @@n@@.1, move \(f\) around and change its width. The blue transform changes shape completely; the orange one keeps its zeros at the same heights.</li>
+    <li>In Lab @@n@@.1, choose the first \(f\) and shorten the step. Compare the sum in the readout with the area divided by \(x\). Then choose the second \(f\) and do the same.</li>
+    <li>In Lab @@n@@.2, set \(s = 2\) and raise \(N\). The running total approaches 1.6449. Lower \(s\) toward 1.3: the terms shrink more slowly, and the total is still well short of the dashed line at \(N = 40\).</li>
+    <li>In Lab @@n@@.3, move \(f\) around and change its width. The blue transform changes shape completely; the orange one keeps its zeros at the same heights.</li>
     <li>Look for a setting where the blue curve itself dips close to zero between two dots. The orange curve dips there as well, but the ratio in the bottom panel does not: it depends only on \(\zeta\). (Very close to such a dip the ratio is a quotient of two tiny numbers and gets noisy.)</li>
   </ul>
 </div>
@@ -36,7 +142,7 @@
   <h3>Exercises</h3>
   <ol>
     <li>Show that the Mellin transform of \(f(nx)\) is \(n^{-s} \cdot M(f)(s)\).<details><summary>Solution</summary><p>Substitute \(u = nx\): $$\int_{0}^{\infty} f(nx)\,x^{s}\,\frac{dx}{x} \;=\; \int_{0}^{\infty} f(u)\left(\frac{u}{n}\right)^{s}\frac{du}{u} \;=\; n^{-s}\cdot M(f)(s)$$ The measure \(dx/x\) is unchanged by rescaling.</p></details></li>
-    <li>The first zero of \(\zeta\) is \(\rho \approx \tfrac12 + 14.13i\). Where is the transform of \(\Theta_f\) zero because of it?<details><summary>Solution</summary><p>At \(s = \rho - \tfrac12 \approx 14.13i\), since \(M(\Theta_f)(s)\) contains the factor \(\zeta(s + \tfrac12)\). That is the first dot in the lab.</p></details></li>
+    <li>The first zero of \(\zeta\) is \(\rho \approx \tfrac12 + 14.13i\). Where is the transform of \(\Theta_f\) zero because of it?<details><summary>Solution</summary><p>At \(s = \rho - \tfrac12 \approx 14.13i\), since \(M(\Theta_f)(s)\) contains the factor \(\zeta(s + \tfrac12)\). That is the first dot in Lab @@n@@.3.</p></details></li>
     <li>Why does \(\Theta_f(x)\) blow up as \(x \to 0\) unless \(\int f\,dx = 0\)?<details><summary>Solution</summary><p>For small \(x\) the points \(nx\) are closely spaced, and \(x \cdot \sum f(nx)\) is a Riemann sum for \(\int f\). So \(\sum f(nx) \approx \dfrac{1}{x} \int f\), and \(\Theta_f(x) \approx x^{-1/2} \int f\), which is unbounded unless the integral is 0.</p></details></li>
   </ol>
 </div>
@@ -102,3 +208,63 @@
 })();
 </script>
 
+<script>
+(function () {
+  var L = Lab;
+  function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  var FS = [{ f: function (t) { return t * Math.exp(-t); }, area: 1, y: [0, 12] }, { f: function (t) { return (t - t * t / 2) * Math.exp(-t); }, area: 0, y: [-0.14, 0.04] }];
+  function total(f, x) { var s = 0, n; for (n = 1; n * x < 60; n++) s += f(n * x); return s; }
+  // ---- steps 1 and 2: the stops, and the sum over them
+  L.bind({ fa: null, xa: function (v) { return Math.pow(10, v).toFixed(3); } }, function (v) {
+    var o = FS[v.fa], x = Math.pow(10, v.xa), marks = [], n, lo = o.y[0], hi = o.y[1], F = total(o.f, x);
+    for (n = 1; n * x <= 10; n++) marks.push({ x: n * x, y: o.f(n * x), c: 'var(--s2)' });
+    L.plot('pa1', { x: [0, 10], y: v.fa ? [-0.2, 0.25] : [0, 0.4], xt: [0, 2, 4, 6, 8, 10], yt: v.fa ? [-0.2, -0.1, 0, 0.1, 0.2] : [0, 0.1, 0.2, 0.3, 0.4], xl: 't', xn: 't', dp: 4, h: 210, refs: [{ y: 0, t: '' }], marks: marks,
+      series: [{ n: 'f(t)', c: 'var(--s1)', pts: L.sample(0, 10, 400, false, o.f) }] });
+    function c(y) { return y > lo && y < hi ? y : NaN; }
+    L.plot('pa2', { x: [0.05, 8], y: [lo, hi], log: true, xt: [0.1, 1], yt: L.ticks(lo, hi, 5), xl: 'step length x (log scale)', xn: 'x', dp: 4, h: 230, refs: [{ y: 0, t: '' }], vlines: [{ x: x }],
+      series: [{ n: 'area / x', c: 'var(--muted)', dash: 1, pts: L.sample(0.05, 8, 300, true, function (q) { return c(o.area / q); }) },
+        { n: 'F(x)', c: 'var(--s2)', pts: L.sample(0.05, 8, 300, true, function (q) { return c(total(o.f, q)); }) }] });
+    put('ra', ['stops inside the picture: <b>' + marks.length + '</b>', 'the sum F(x) = <b>' + m(F) + '</b>', 'area under f, divided by x: <b>' + m(o.area / x) + '</b>', 'x · F(x) = <b>' + m(x * F) + '</b> (the area is ' + o.area + ')']);
+  });
+  // ---- steps 4 and 5: the transform of each term, by numerical integration in u = ln x
+  function mellin(g, s) { var a = -14, b = 5, n = 1900, h = (b - a) / n, i, u, t = 0; for (i = 1; i < n; i++) { u = a + i * h; t += g(Math.exp(u)) * Math.exp(s * u); } return t * h; }
+  L.bind({ sb: function (v) { return v.toFixed(2); }, nb: null }, function (v) {
+    var s = v.sb, N = v.nb, f = FS[0].f, base = mellin(f, s), ratio = [], pw = [], run = [], acc = 0, n, r, z = L.zeta(s, 0)[0], accN = 0, worst = 0;
+    for (n = 1; n <= 40; n++) {
+      r = mellin((function (k) { return function (x) { return f(k * x); }; })(n), s) / base;
+      worst = Math.max(worst, Math.abs(r - Math.pow(n, -s)));
+      ratio.push([n, r]); pw.push([n, Math.pow(n, -s)]); acc += r; run.push([n, acc]); if (n === N) accN = acc;
+    }
+    L.plot('pb1', { x: [1, 40], y: [0, 1.05], xt: [1, 10, 20, 30, 40], yt: [0, 0.5, 1], xl: 'n', xn: 'n', xdp: 0, dp: 4, h: 200, vlines: [{ x: N, t: 'N' }],
+      series: [{ n: 'n^(−s)', c: 'var(--s1)', pts: pw }, { n: 'ratio of transforms', c: 'var(--s2)', dash: 1, pts: ratio }] });
+    var yt = L.ticks(1, z * 1.05, 4, true);
+    L.plot('pb2', { x: [1, 40], y: [1, yt[yt.length - 1]], xt: [1, 10, 20, 30, 40], yt: yt, xl: 'n', xn: 'n', xdp: 0, dp: 4, h: 200, refs: [{ y: z, t: 'ζ(s)' }], vlines: [{ x: N, t: 'N' }],
+      series: [{ n: 'running total', c: 'var(--s2)', pts: run }], marks: [{ x: N, y: accN, c: 'var(--s2)' }] });
+    put('rb', ['M(f)(s) by integration: <b>' + m(base) + '</b>', 'largest gap between a ratio and n<sup>−s</sup>: <b>' + worst.toExponential(1) + '</b>', 'total of the first ' + N + ': <b>' + m(accN) + '</b>', 'ζ(s) = <b>' + m(z) + '</b>', 'still missing: <b>' + m(z - accN) + '</b>']);
+  });
+  // ---- practice
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  Practice.add('prA', function () {
+    var x = pick([0.5, 1, 1.5, 2]), r = Math.exp(-x), three = r + r * r + r * r * r, all = r / (1 - r);
+    return { v: { x: x }, a: { three: three, all: all, est: 1 / x }, tol: 0.005,
+      hint: 'The three terms are e<sup>−x</sup>, e<sup>−2x</sup> and e<sup>−3x</sup>. For the whole sum, r = e<sup>−x</sup> = ' + m(r) + '.',
+      sol: 'e<sup>−' + x + '</sup> = ' + m(r) + ', e<sup>−' + 2 * x + '</sup> = ' + m(r * r) + ', e<sup>−' + 3 * x + '</sup> = ' + m(r * r * r) + ', which add up to <b>' + m(three) + '</b>. The whole sum is r/(1 − r) = ' + m(r) + ' / ' + m(1 - r) + ' = <b>' + m(all) + '</b>. The estimate is 1/' + x + ' = <b>' + m(1 / x) + '</b>.',
+      after: 'The estimate is off by ' + m(Math.abs(1 / x - all)) + '. It is only good for small x: try the same thing in Lab @@n@@.1 with a short step, where the sum and the estimate nearly agree.' };
+  });
+  Practice.add('prB', function () {
+    var s = pick([2, 3, 4]), c = pick([2, 3, 5, 6, 10]), z = L.zeta(s, 0)[0];
+    return { v: { c: c, s: s, z: z.toFixed(4) }, a: { t2: c * Math.pow(2, -s), t3: c * Math.pow(3, -s), t123: c * (1 + Math.pow(2, -s) + Math.pow(3, -s)), all: c * z }, tol: 0.005,
+      hint: 'The transform of f(nx) is n<sup>−s</sup> times the transform of f. Here 2<sup>−' + s + '</sup> = 1/' + Math.pow(2, s) + ' and 3<sup>−' + s + '</sup> = 1/' + Math.pow(3, s) + '. The transform of a sum is the sum of the transforms.',
+      sol: 'f(2x): ' + c + ' / ' + Math.pow(2, s) + ' = <b>' + m(c * Math.pow(2, -s)) + '</b>. f(3x): ' + c + ' / ' + Math.pow(3, s) + ' = <b>' + m(c * Math.pow(3, -s)) + '</b>. The three together: ' + c + ' + ' + m(c * Math.pow(2, -s)) + ' + ' + m(c * Math.pow(3, -s)) + ' = <b>' + m(c * (1 + Math.pow(2, -s) + Math.pow(3, -s))) + '</b>. The whole sum: ζ(' + s + ') · ' + c + ' = ' + z.toFixed(4) + ' · ' + c + ' = <b>' + m(c * z) + '</b>.',
+      after: 'Three terms already give ' + m(100 * (1 + Math.pow(2, -s) + Math.pow(3, -s)) / z, 1) + '% of the full factor ζ(' + s + '). The number ' + c + ' played no part in that percentage: the factor in front does not depend on f.' };
+  });
+  Practice.add('prC', function () {
+    var b = pick([0.5, 0.6, 0.7, 0.75, 0.8, 0.9]), g = pick([14.13, 21.02, 25.01, 30.42]);
+    return { v: { b: b, g: g }, a: { re: b - 0.5, im: g, mir: 0.5 - b }, tol: 0.001,
+      hint: 'The transform of a θ-function contains the factor ζ(s + ½). That factor is 0 when s + ½ = ρ, that is, when s = ρ − ½. Subtracting ½ changes only the real part.',
+      sol: 's = ρ − ½ = (' + b + ' − 0.5) + ' + g + 'i, so the real part is <b>' + m(b - 0.5, 2) + '</b> and the imaginary part is <b>' + g + '</b>. The mirror zero 1 − β + iγ = ' + m(1 - b, 2) + ' + ' + g + 'i lands at real part ' + m(1 - b, 2) + ' − 0.5 = <b>' + m(0.5 - b, 2) + '</b>.',
+      after: b === 0.5 ? 'A zero on the critical line lands exactly on the imaginary axis, and it is its own mirror image.' : 'An off-line zero and its mirror image land at equal distances on either side of the imaginary axis, at real parts ' + m(b - 0.5, 2) + ' and ' + m(0.5 - b, 2) + '. The Riemann Hypothesis says this never happens.' };
+  });
+})();
+</script>
