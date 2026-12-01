@@ -59,8 +59,33 @@
 <p>Since Weil and Connes the hope has been to find an operator whose eigenvalues are the zeros of an L-function and whose geometric side is a sum over primes. That would make the explicit formula a trace formula. Masullo's paper is in this tradition and builds on Tate's thesis, Connes's 1998 paper, and work of Ralf Meyer.</p>
 
 <h3>The toy example</h3>
-<p>The introduction gives a model of the whole argument on a circle. Take a number \(\gamma \gt 1\) and wrap the positive reals around so that \(t\) and \(\gamma t\) are the same point. Functions on this circle have a basis of pure tones \(t^{2\pi i m/\ln\gamma}\), one for each whole number \(m\).</p>
-<p>Let a test function \(\varphi\) act by convolution. Each tone is an eigenvector, so the trace is the sum of the eigenvalues, which are values of the Mellin transform \(M(\varphi)\). Poisson summation turns that sum into something else:</p>
+<p>The introduction gives a model of the whole argument on a circle. It goes by quickly in the paper, so here it is one step at a time. Chapter @@ch:m1-trace-two-ways@@ takes each step slowly, with a picture to play with for each.</p>
+<ol>
+  <li><b>Make a circle.</b> Take a number \(\gamma \gt 1\) and declare that \(t\) and \(\gamma t\) are the same point, for every positive \(t\). The positive numbers are wrapped around, and one turn means multiplying by \(\gamma\).</li>
+  <li><b>Its pure tones.</b> The simplest functions on this circle are waves that fit a whole number \(m\) of times into one turn. Written as a power of \(t\), wave number \(m\) is \(t^{2\pi i m/\ln\gamma}\). Every function on the circle is a sum of these.</li>
+  <li><b>An operator.</b> Pick a test function \(\varphi\): a smooth bump. It acts on functions on the circle by blurring them, replacing each value by an average of nearby values with weights given by \(\varphi\). This is called convolution.</li>
+  <li><b>Its eigenvalues.</b> Blurring a pure tone gives the same tone back, multiplied by a number. So each tone is an eigenvector, and that number is its eigenvalue. The number is a value of the Mellin transform \(M(\varphi)\).</li>
+  <li><b>The trace, one way.</b> Add up the eigenvalues, one for each \(m\).</li>
+  <li><b>The trace, the other way.</b> Add up, around the circle, how much each point is sent back to itself. A point returns to itself after a whole number \(k\) of turns, with weight \(\varphi(\gamma^{k})\).</li>
+</ol>
+<figure class="fig">
+  <div class="tw"><svg class="dg" viewBox="0 0 640 170" role="img" aria-label="The positive numbers on a logarithmic line are cut at the powers of gamma and wrapped into a circle">
+    <rect x="130" y="56" width="110" height="28" style="fill:var(--accent-soft)"/><rect x="350" y="56" width="50" height="28" style="fill:var(--accent-soft)"/>
+    <line class="ln" x1="20" y1="70" x2="400" y2="70"/>
+    <line class="ln" x1="130" y1="56" x2="130" y2="84"/><line class="ln" x1="240" y1="56" x2="240" y2="84"/><line class="ln" x1="350" y1="56" x2="350" y2="84"/><line class="ln" x1="20" y1="56" x2="20" y2="84"/>
+    <text x="20" y="102" text-anchor="middle">1/γ</text><text x="130" y="102" text-anchor="middle">1</text><text x="240" y="102" text-anchor="middle">γ</text><text x="350" y="102" text-anchor="middle">γ²</text>
+    <circle class="dot" cx="65" cy="70" r="4.5"/><circle class="dot" cx="175" cy="70" r="4.5"/><circle class="dot" cx="285" cy="70" r="4.5"/><circle class="dot" cx="395" cy="70" r="4.5"/>
+    <text class="mu" x="65" y="46" text-anchor="middle">t/γ</text><text class="mu" x="175" y="46" text-anchor="middle">t</text><text class="mu" x="285" y="46" text-anchor="middle">γt</text><text class="mu" x="395" y="46" text-anchor="middle">γ²t</text>
+    <text class="mu" x="20" y="140">the positive numbers, logarithmic scale: each stretch between ticks is one turn</text>
+    <path class="ac" d="M410 70 L440 70" marker-end="url(#arM)"/>
+    <circle class="b" cx="510" cy="80" r="58" style="fill:none"/>
+    <line class="ln" x1="510" y1="14" x2="510" y2="30"/><text x="510" y="10" text-anchor="middle">1 = γ = γ²</text>
+    <circle class="dot" cx="549" cy="37" r="5.5"/><text class="mu" x="560" y="34">all four dots</text>
+    <text class="mu" x="510" y="84" text-anchor="middle">the circle</text>
+  </svg></div>
+  <figcaption>The numbers \(t/\gamma\), \(t\), \(\gamma t\) and \(\gamma^{2}t\) sit at the same place in each stretch, so on the circle they are one point.</figcaption>
+</figure>
+<p>Both ways compute the trace of the same operator, so the two answers are equal:</p>
 <p class="note">$$\sum_{m} M(\varphi)\!\left(\frac{2\pi i m}{\ln\gamma}\right) \;=\; \ln\gamma \cdot \sum_{k} \varphi(\gamma^{k})$$ Both sums run over all integers. Chapter @@ch:m1-trace-two-ways@@ derives this and computes both sides in a lab.</p>
 <figure class="fig">
   <div class="tw"><svg class="dg" viewBox="0 0 640 150" role="img" aria-label="A test function supported strictly between 1 and gamma misses every power of gamma, so the trace is zero">
