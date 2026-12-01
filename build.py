@@ -17,6 +17,8 @@ FONTS = ("https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600"
 # Parts in reading order. A chapter is (slug, title); slug None means planned, and a slug
 # starting with "quiz" is the part's quiz. Chapter numbers run through the whole book and are
 # assigned here, so chapter files refer to each other as @@ch:slug@@ and to themselves as @@n@@.
+# A chapter may be split into section pages: (slug, title, [(slug, title), ...]). The sections are
+# numbered 20.1, 20.2, ... and appear in the contents rail only while the reader is in that chapter.
 PARTS = [
     ("Part I · Fundamentals", "What both proofs are about. Start here.", [
         ("primes", "Counting primes"),
@@ -43,13 +45,24 @@ PARTS = [
         ("reading-off-zeros", "Reading off the zeros"),
         ("quiz-2", "Quiz: Part II"),
     ]),
-    ("Part III · Alpöge with Claude", "A Lean 4 formalization: a one-sided bound on a smoothed prime sum.", [
+    ("Part III · Masullo's paper, section by section", "The paper in its own order and its own generality, one numbered section at a time. Part II is the warm-up.", [
+        ("c1", "Paper chapter 1 · Introduction", [
+            ("s1-1", "§1.1 The paradigm of families"),
+            (None, "§1.2 Into the method: orbital Schauder bases"),
+            (None, "§1.3 Orbital decomposition of the lifted convolution kernel"),
+            (None, "§1.4 Putting everything together: Trace Formula and consequences"),
+            (None, "§1.5 On the programs of Connes and Deninger"),
+            (None, "§1.7 Excerpts from a letter to Peter Sarnak"),
+            (None, "§1.8 A view from the sky: from a letter to Peter Sarnak"),
+        ]),
+    ]),
+    ("Part IV · Alpöge with Claude", "A Lean 4 formalization: a one-sided bound on a smoothed prime sum.", [
         ("alpoge", "Map of the whole proof"),
         ("a1-smoothed-error", "The smoothed error"),
         (None, "Why a one-sided bound is enough"),
         (None, "The chain of theta lifts"),
         (None, "The squeeze"),
-        ("quiz-3", "Quiz: Part III"),
+        ("quiz-3", "Quiz: Part IV"),
     ]),
 ]
 
@@ -58,12 +71,14 @@ def _number(parts):
     book, n = [], 0
     for label, blurb, chapters in parts:
         rows = []
-        for slug, name in chapters:
+        for ch in chapters:
+            slug, name = ch[0], ch[1]
             if slug and slug.startswith("quiz"):
-                rows.append(("", slug, name))
+                rows.append(("", slug, name, []))
             else:
                 n += 1
-                rows.append((str(n), slug, name))
+                subs = [(f"{n}.{i}", s, t) for i, (s, t) in enumerate(ch[2] if len(ch) > 2 else [], 1)]
+                rows.append((str(n), slug, name, subs))
         book.append((label, blurb, rows))
     return book
 
@@ -75,7 +90,10 @@ BOOK = _number(PARTS)
 REVIEWED = set(json.loads((ROOT / "site" / "reviewed.json").read_text()))
 FLAG = '<span class="rv" title="Needs review: not yet checked by the site\'s owner">needs review</span>'
 
-NUM = {s: n for _, _, ch in BOOK for n, s, _ in ch if s}
+# Every page in reading order: (number, slug or None, title, part label, slug of the chapter it is a section of or None).
+FLAT = [row for label, _, ch in BOOK for n, s, t, subs in ch
+        for row in [(n, s, t, label, None)] + [(sn, ss, st, label, s) for sn, ss, st in subs]]
+NUM = {s: n for n, s, _, _, _ in FLAT if s}
 
 
 MATH = []  # formulas found so far; each is replaced by a placeholder until the page is finished
@@ -149,18 +167,26 @@ ATLAS_WRAP = """<!doctype html>
 """
 
 
-def toc(up, current):
+def toc(up, current, inpage=()):
+    """The contents rail. A chapter's section pages are listed only when the reader is on that chapter
+    or one of its sections, and the page being read also lists its own headings (inpage: [(id, html)])."""
+    own = ('<ol class="in">' + "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h in inpage) + "</ol>") if inpage else ""
+
+    def entry(num, slug, name, opened=False):
+        label = f'<span class="num">{num}</span>{html.escape(name)}'
+        if slug is None:
+            return f"<span>{label}</span>"
+        cur = ' aria-current="page"' if slug == current else (' class="open"' if opened else "")
+        flag = "" if slug in REVIEWED else '<span class="rvdot" title="Needs review"></span>'
+        return f'<a href="{up}{slug}/"{cur}>{label}{flag}</a>' + (own if slug == current else "")
+
     parts = []
     for title, _, chapters in BOOK:
         items = []
-        for num, slug, name in chapters:
-            label = f'<span class="num">{num}</span>{html.escape(name)}'
-            if slug is None:
-                items.append(f"<li><span>{label}</span></li>")
-            else:
-                cur = ' aria-current="page"' if slug == current else ""
-                flag = "" if slug in REVIEWED else '<span class="rvdot" title="Needs review"></span>'
-                items.append(f'<li><a href="{up}{slug}/"{cur}>{label}{flag}</a></li>')
+        for num, slug, name, subs in chapters:
+            inside = current is not None and (slug == current or current in [s for _, s, _ in subs])
+            sub = ('<ol class="sub">' + "".join(f"<li>{entry('', s, n)}</li>" for _, s, n in subs) + "</ol>") if subs and inside else ""
+            items.append(f"<li>{entry(num, slug, name, inside)}{sub}</li>")
         parts.append(f"<div><h2>{html.escape(title)}</h2><ol>{''.join(items)}</ol></div>")
     cur_g = ' aria-current="page"' if current == "glossary" else ""
     cur_s = ' aria-current="page"' if current == "symbols" else ""
@@ -169,6 +195,23 @@ def toc(up, current):
             f'<p class="rvkey"><span class="rvdot"></span> needs review</p>'
             f'<div class="extra"><a href="{up}glossary/"{cur_g}>Glossary</a>'
             f'<a href="{up}symbols/"{cur_s}>Greek letters and symbols</a></div></details></nav>')
+
+
+def headings(body):
+    """Give every h2 an id, and return the body with the list [(id, heading html)] for the contents rail."""
+    found, used = [], set()
+
+    def f(m):
+        attrs, inner = m.group(1) or "", m.group(2)
+        text = re.sub(r"<[^>]+>", "", inner).strip()
+        got = re.search(r'id="([^"]+)"', attrs)
+        hid = got.group(1) if got else (slugify(re.sub(r"@@MATH\d+@@", "", html.unescape(text))) or "section")
+        while hid in used:
+            hid += "-2"
+        used.add(hid)
+        found.append((hid, text))
+        return m.group(0) if got else f'<h2 id="{hid}"{attrs}>{inner}</h2>'
+    return re.sub(r"<h2( [^>]*)?>(.*?)</h2>", f, body, flags=re.S), found
 
 
 def slugify(term):
@@ -246,7 +289,7 @@ def glossary_page(glossary):
 
 
 def pager(slug):
-    flat = [(n, s, t) for _, _, ch in BOOK for n, s, t in ch if s]
+    flat = [(n, s, t) for n, s, t, _, _ in FLAT if s]
     i = [s for _, s, _ in flat].index(slug)
     prev = f'<a href="../{flat[i-1][1]}/">← {(flat[i-1][0] + " " + html.escape(flat[i-1][2])).strip()}</a>' if i else "<span></span>"
     nxt = (f'<a href="../{flat[i+1][1]}/">{(flat[i+1][0] + " " + html.escape(flat[i+1][2])).strip()} →</a>'
@@ -258,11 +301,12 @@ def landing(glossary):
     books = []
     for title, blurb, chapters in BOOK:
         rows = []
-        for num, slug, name in chapters:
+        for num, slug, name, subs in chapters:
+            count = f' <small>{sum(1 for _, s, _ in subs if s)} of {len(subs)} sections written</small>' if subs else ""
             if slug is None:
                 rows.append(f'<li class="planned"><span class="num">{num}</span>{html.escape(name)} (planned)</li>')
             else:
-                rows.append(f'<li><span class="num">{num}</span><a href="{slug}/">{html.escape(name)}</a>{"" if slug in REVIEWED else FLAG}</li>')
+                rows.append(f'<li><span class="num">{num}</span><span><a href="{slug}/">{html.escape(name)}</a>{"" if slug in REVIEWED else FLAG}{count}</span></li>')
         books.append(f'<section class="book"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p>'
                      f'<ol>{"".join(rows)}</ol></section>')
     body = link_terms(hold_math((ROOT / "site" / "index.html").read_text()), glossary).replace("{books}", "\n".join(books))
@@ -290,20 +334,26 @@ def main():
         fragment = fragment.replace("</main>", nav + "</main>")
         (docs / name / "index.html").write_text(ATLAS_WRAP.format(fragment=fragment))
     pages = {}
-    for part, _, chapters in BOOK:
-        for num, slug, name in chapters:
-            if slug is None or slug in ATLASES:
-                continue
-            quiz = slug.startswith("quiz")
-            body = hold_math(tokens((ROOT / "site" / "chapters" / f"{slug}.html").read_text(), num))
-            held = []  # quizzes are set aside so no glossary button lands inside an answer button
-            body = re.sub(r'<ol class="quiz".*?</ol>', lambda m: held.append(m.group(0)) or f"@@QUIZ{len(held) - 1}@@", body, flags=re.S)
-            body = re.sub(r"@@QUIZ(\d+)@@", lambda m: held[int(m.group(1))], link_terms(body, glossary))
-            page = (HEAD.format(title=name if quiz else f"{num} {name}", fonts=FONTS, up="../", toc=toc("../", slug))
-                    + f'<div class="kicker">{html.escape(part.split(" · ")[0])} · {"Quiz" if quiz else "Chapter " + num}{"" if slug in REVIEWED else " " + FLAG}</div>\n'
-                    + '<script src="../assets/lab.js"></script>\n<script src="../assets/practice.js"></script>\n' + body + pager(slug) + TAIL.format(up="../"))
-            (docs / slug).mkdir(parents=True, exist_ok=True)
-            pages[docs / slug / "index.html"] = page
+    for num, slug, name, part, parent in FLAT:
+        if slug is None or slug in ATLASES:
+            continue
+        quiz = slug.startswith("quiz")
+        text = (ROOT / "site" / "chapters" / f"{slug}.html").read_text()
+        if "@@sections@@" in text:  # a split chapter's own page lists its sections
+            subs = [r for r in FLAT if r[4] == slug]
+            text = text.replace("@@sections@@", "<ul>" + "".join(
+                f'<li><a href="../{s}/">{html.escape(t)}</a>{"" if s in REVIEWED else " " + FLAG}</li>' if s
+                else f"<li>{html.escape(t)} (planned)</li>" for _, s, t, _, _ in subs) + "</ul>")
+        body, inpage = headings(hold_math(tokens(text, num)))
+        held = []  # quizzes are set aside so no glossary button lands inside an answer button
+        body = re.sub(r'<ol class="quiz".*?</ol>', lambda m: held.append(m.group(0)) or f"@@QUIZ{len(held) - 1}@@", body, flags=re.S)
+        body = re.sub(r"@@QUIZ(\d+)@@", lambda m: held[int(m.group(1))], link_terms(body, glossary))
+        what = "Quiz" if quiz else ("Section " if parent else "Chapter ") + num
+        page = (HEAD.format(title=name if quiz else f"{num} {name}", fonts=FONTS, up="../", toc=toc("../", slug, inpage))
+                + f'<div class="kicker">{html.escape(part.split(" · ")[0])} · {what}{"" if slug in REVIEWED else " " + FLAG}</div>\n'
+                + '<script src="../assets/lab.js"></script>\n<script src="../assets/practice.js"></script>\n' + body + pager(slug) + TAIL.format(up="../"))
+        (docs / slug).mkdir(parents=True, exist_ok=True)
+        pages[docs / slug / "index.html"] = page
     table = {e["key"]: {k: e[k] for k in ("term", "def", "wiki") if k in e} for e in glossary}
     (docs / "assets" / "glossary.js").write_text("window.GLOSSARY = " + json.dumps(table, ensure_ascii=False) + ";\n")
     (docs / "glossary").mkdir(exist_ok=True)

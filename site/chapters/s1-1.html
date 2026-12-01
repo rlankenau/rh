@@ -1,0 +1,210 @@
+<h1>§1.1 The paradigm of families</h1>
+<p class="lede">The first section of the paper is two pages of definitions. It names the spaces of functions that everything later happens in: rapidly decaying functions on a group, a new family of Hilbert spaces built from them, and the θ-functions. Nothing is proved here. This chapter goes through it one subsection at a time and says what each definition amounts to for the Riemann zeta function.</p>
+<p class="note">Covers §1.1 of the paper (pages 11–12), read in full. Each subsection below has the same three parts: what the paper says, what it means in plain terms, and the case of the rationals. The specializations to the rationals, the lab and the practice problems are mine. Where a property is only asserted here and proved in a later chapter of the paper, I have not read the proof.</p>
+
+<div class="box">
+  <h3>The section at a glance</h3>
+  <ul>
+    <li><a href="#s111">§1.1.1</a> Tate's thesis: a heading with no text in this release.</li>
+    <li><a href="#s112">§1.1.2</a> Schwartz–Bruhat functions \(S(G)\), and the versions \(S_I(G)\) and \(S_E(G)\) with exponential decay.</li>
+    <li><a href="#s113">§1.1.3</a> The Hardy–Sobolev spaces \(W^{s,2}_{I}(G)\). The paper says these are new. Part II met them in chapter @@ch:thin-strip@@.</li>
+    <li><a href="#s114">§1.1.4</a> The θ-function operators \(\Phi_F\) and \(\Phi_{F,S}\), and the spaces of θ-functions. Part II met them in chapter @@ch:theta-sums@@.</li>
+  </ul>
+</div>
+
+<h2 id="setting">Before the section: the groups involved</h2>
+<p>The section assumes the notation of page 7 of the paper. Four objects are needed to read it.</p>
+<ul>
+  <li><b>Places.</b> A number field \(F\) has one way of measuring size for each of its primes, plus finitely many ordinary ones (the infinite places). Each is called a place \(v\), and filling in \(F\) with respect to it gives the completion \(F_v\). For the rationals the completions are the real numbers \(\mathbb{R}\) and the \(p\)-adic numbers \(\mathbb{Q}_p\), one for each prime \(p\).</li>
+  <li><b>Adeles</b> \(\mathbb{A}_F\). Lists \((x_v)\) with one entry in each completion, where all but finitely many entries are integers of their \(F_v\). The field \(F\) sits inside: a number \(\xi\) gives the list that has \(\xi\) in every position.</li>
+  <li><b>Ideles</b> \(\mathrm{GL}_1(\mathbb{A}_F)\). The adeles that have an inverse. An idele \(g\) has a size \(\lvert g\rvert_F\), the product of the sizes of its entries. Every nonzero \(\xi\) in \(F\) has size 1 as an idele (the product formula).</li>
+  <li><b>The idele class group</b> \(C_F = \mathrm{GL}_1(\mathbb{A}_F)/F^{\times}\). Ideles, with two regarded as equal when they differ by a factor from \(F^{\times}\). The size \(\lvert g\rvert_F\) is still defined on it. The classes of size 1 form a subgroup \(C_F^{1}\), which is compact.</li>
+</ul>
+<p>The paper also uses versions that keep only a finite set \(S\) of places, always including the infinite ones: \(\mathbb{A}_{F,S}\) is the product of the \(F_v\) for \(v\) in \(S\), the \(S\)-units \(\mathcal{O}_{F,S}^{\times}\) are the elements of \(F\) that are units at every place outside \(S\), and \(J_{F,S} = \mathrm{GL}_1(\mathbb{A}_{F,S})/\mathcal{O}_{F,S}^{\times}\).</p>
+<p class="note"><b>For the rationals.</b> Every idele class has exactly one representative of the form \((x, u_2, u_3, u_5, \dots)\) with \(x \gt 0\) real and each \(u_p\) a \(p\)-adic unit. So \(C_{\mathbb{Q}}\) is the product of the positive reals with a compact group, the size of a class is \(x\), and a function on \(C_{\mathbb{Q}}\) that ignores the compact part is a function of \(x \gt 0\). That is why Part II could work on \((0, \infty)\) throughout.</p>
+
+<h2 id="s111">§1.1.1 A “wonderful exercise”: Tate's thesis</h2>
+<p>This is a heading with nothing under it. The acknowledgements say the introduction is unfinished and will be replaced. What the heading points at is standard: Tate's 1950 thesis obtains the continuation and the functional equation of every Hecke L-function by integrating functions on the adeles against characters of the ideles. The rest of §1.1 sets up spaces for doing that with control of the topology.</p>
+
+<h2 id="s112">§1.1.2 Spaces of Schwartz–Bruhat functions</h2>
+<h3>What the paper says</h3>
+<ul>
+  <li>\(S(G)\) is the space of Schwartz–Bruhat functions on a Hausdorff locally compact abelian group \(G\), usually assumed second-countable. The groups of interest are \(F_v\), \(F_v^{\times}\), \(\mathbb{A}_F\), \(\mathbb{A}_{F,S}\), \(C_F\) and \(J_{F,S}\).</li>
+  <li>Suppose \(G\) is \(\mathbb{R}_{\gt 0}\)-modulated: it comes with a size function \(\lvert\cdot\rvert_G\) onto the positive reals. For a non-empty interval \(I\) of real numbers, \(S_I(G)\) is the space of smooth \(\phi\) on \(G\) for which \(\lvert\cdot\rvert_G^{a}\,\phi\) is in \(S(G)\) for every \(a\) in \(I\). These are the Schwartz–Bruhat functions with \(I\)-exponential decay.</li>
+  <li>For \(I = \mathbb{R}\) the space is written \(S_E(G)\): the exponentially decaying Schwartz–Bruhat functions.</li>
+  <li>\(S_I(G)\) is given a topology in two stages. For each compact subgroup \(k\) of \(G\) (of a kind specified in the paper) there is a piece \(S_I(k, G)\), topologized through the map $$T : S_I(k, G) \to \prod_{a \in I} S(k, G), \qquad \phi \mapsto \bigl(\lvert\cdot\rvert_G^{a}\,\phi\bigr)_{a \in I}$$ and \(S_I(G)\) is the union of these pieces with the inductive limit topology. The paper adds that the piece is also \(S_I(\mathbb{R}_{\gt 0}) \otimes_{\pi} S(G^{1}/k)\).</li>
+  <li>With this topology \(S_I(G)\) is a strict LF-space, nuclear, complete, and Montel.</li>
+</ul>
+
+<h3>In plain terms</h3>
+<p>A Schwartz–Bruhat function is the right notion of “smooth and rapidly decaying” on a group that may have real directions and \(p\)-adic directions at once. On \(\mathbb{R}\) it is an ordinary Schwartz function: smooth, with every derivative decaying faster than any power of \(x\). On \(\mathbb{Q}_p\) it is a function that is zero outside a bounded set and constant on small enough balls. On the adeles it is a finite sum of products of one such function per place, where at all but finitely many primes the factor is the function that is 1 on the \(p\)-adic integers and 0 elsewhere.</p>
+<p>On a group with a size function the positive reals enter through the logarithm. On \((0, \infty)\), in the coordinate \(u = \ln t\), a Schwartz–Bruhat function is a Schwartz function of \(u\): it decays faster than any power of \(\ln t\), which is slow in terms of \(t\). The condition defining \(S_I\) asks for more: \(t^{a}\phi(t)\) must still decay for each \(a\) in \(I\). A positive \(a\) forces decay like \(t^{-a}\) as \(t \to \infty\), and a negative \(a\) forces decay like \(t^{\lvert a\rvert}\) as \(t \to 0\). So the interval \(I\) records how fast \(\phi\) must die off at each end, and \(S_E\) demands decay faster than every power of \(t\) at both ends.</p>
+<p>The reason this matters is the Mellin transform. If \(t^{a}\phi(t)\) decays for every \(a\) in \(I\), then \(M(\phi)(s) = \int_0^\infty \phi(t)\,t^{s}\,\frac{dt}{t}\) converges for every \(s\) whose real part is in \(I\). The interval \(I\) on the function side is a vertical strip on the transform side. For \(S_E\) the strip is the whole plane, and the transform is entire.</p>
+
+<h3>The four properties</h3>
+<p>The paper lists four properties of the topology and says in parentheses what each is for. They are stated here without proof; the proofs are in Appendices C and D.</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Property</th><th>Roughly</th><th>What the paper says it is used for</th></tr></thead>
+  <tbody>
+    <tr><td>Strict LF-space</td><td>An increasing union of complete spaces, each defined by countably many size conditions, fitted together compatibly.</td><td>Stated as the basic structure.</td></tr>
+    <tr><td>Nuclear</td><td>The size conditions are so strong that the space behaves in many ways like a finite-dimensional one.</td><td>Good behavior of tensor products and of duals of quotient maps: quotient maps often “lift bounded sets”.</td></tr>
+    <tr><td>Complete</td><td>Every sequence that ought to converge does.</td><td>Integrating functions whose values are vectors of the space.</td></tr>
+    <tr><td>Montel</td><td>Closed bounded sets are compact, as in finite dimensions.</td><td>Constants in estimates that are uniform over bounded sets of functions.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="practice" id="prA">
+  <h3>Practice 1 · which intervals does a function allow? <small>§1.1.2</small></h3>
+  <p>A smooth function \(\phi\) on \((0, \infty)\) behaves like \(t^{m}\) as \(t \to 0\) and like \(t^{-k}\) as \(t \to \infty\), with \(m =\) <b data-v="m"></b> and \(k =\) <b data-v="k"></b>. The product \(t^{a}\phi(t)\) tends to 0 at both ends exactly when \(a\) lies strictly between two numbers.</p>
+  <ol>
+    <li>The lower end of that range of \(a\): <span class="ans" data-k="lo"></span></li>
+    <li>The upper end: <span class="ans" data-k="hi"></span></li>
+    <li>The Mellin transform \(M(\phi)(s)\) converges in a vertical strip. Its width: <span class="ans" data-k="w"></span></li>
+  </ol>
+</div>
+
+<h2 id="s113">§1.1.3 Hardy–Sobolev spaces</h2>
+<h3>What the paper says</h3>
+<p>Let \(I = [a, b]\) be a compact interval with \(a \lt b\), and let \(G\) be a second-countable, \(\mathbb{R}_{\gt 0}\)-modulated group with a fixed Haar measure \(\mu\). The space \(W^{s,2}_{I}(G)\) is the completion of \(S_E(G)\) (equivalently, of \(S_I(G)\)) in the norm</p>
+<p class="note">$$\lvert\phi\rvert_{s,I} \;=\; \left(\int_{G} \lvert\phi(g)\rvert^{2}\,\max\!\left\{\lvert g\rvert_G^{2a},\,\lvert g\rvert_G^{2b}\right\}\,\bigl(1+\lvert\log\lvert g\rvert_G\rvert^{2}\bigr)^{s/2}\,d\mu(g)\right)^{1/2}$$</p>
+<p>The paper then makes four remarks.</p>
+<ul>
+  <li>“Even with \(s = 0\), these Hilbert spaces were never considered in the literature”, and in particular not by Connes or Meyer.</li>
+  <li>\(W^{s,2}_{I}(G)\) is called the Hardy–Sobolev space of \(G\) with base \(I\).</li>
+  <li>If \(I = \{0\}\) it is the Sobolev space \(W^{s,2}(G)\) that the paper introduces in its Chapter 9.</li>
+  <li>For \(s\) an even integer, the same topology is given by finitely many seminorms on the transform side: $$\lvert\phi\rvert_{\alpha,k} \;=\; \bigl\lVert \partial_z^{k} M(\phi)(z)\bigr\rVert_{L^{2}(\alpha + i\mathbb{R})}, \qquad \alpha = a, b, \quad 0 \le k \le s/2$$ These measure the Mellin transform and some of its derivatives along the two edges of the vertical strip \(\mathbb{C}_I\) of points with real part in \(I\).</li>
+</ul>
+
+<h3>In plain terms</h3>
+<p>Take \(G = (0, \infty)\) with measure \(dt/t\) and \(s = 0\). The norm is</p>
+<p class="note">$$\lvert\phi\rvert_{0,I}^{2} \;=\; \int_{0}^{1} \lvert\phi(t)\rvert^{2}\,t^{2a}\,\frac{dt}{t} \;+\; \int_{1}^{\infty} \lvert\phi(t)\rvert^{2}\,t^{2b}\,\frac{dt}{t}$$ The larger of the two weights is \(t^{2a}\) below \(t = 1\) and \(t^{2b}\) above it.</p>
+<p>So the norm is an ordinary mean-square size, with a penalty that grows like a power of \(t\) toward each end. A function has finite norm when it decays fast enough at both ends, and the interval \(I\) sets how fast. This is the mean-square version of the pointwise condition that defined \(S_I\). With \(I = [-a, a]\) it is the norm of chapter @@ch:thin-strip@@.</p>
+<p>The fourth remark is the Mellin form of a standard identity (Plancherel's): for each real \(\alpha\),</p>
+<p class="note">$$\int_{0}^{\infty} \lvert\phi(t)\rvert^{2}\,t^{2\alpha}\,\frac{dt}{t} \;=\; \frac{1}{2\pi}\int_{-\infty}^{\infty} \bigl\lvert M(\phi)(\alpha + ix)\bigr\rvert^{2}\,dx$$</p>
+<p>The norm with \(s = 0\) is therefore, up to a bounded factor, the mean-square size of \(M(\phi)\) on the line \(\operatorname{Re} z = a\) plus that on the line \(\operatorname{Re} z = b\). A function in the completed space has a Mellin transform that is analytic between those two lines and square-integrable on them. Spaces of analytic functions measured on the boundary of a region are called Hardy spaces, which accounts for the first half of the name. The factor \((1 + \lvert\log\lvert g\rvert\rvert^{2})^{s/2}\) accounts for the second half: it corresponds to derivatives of the transform, as in a Sobolev space.</p>
+<p class="note warn">This section only defines the spaces. What the proof needs from them is in §1.2.1: after completion, the value of \(M(\phi)\) at a point strictly inside the strip is still a continuous function of \(\phi\), and the value at a point outside is not. Chapter @@ch:thin-strip@@ argues this for \((0, \infty)\). The paper's own treatment is its Chapter 9.</p>
+
+<div class="practice" id="prB">
+  <h3>Practice 2 · compute a Hardy–Sobolev norm <small>§1.1.3, with s = 0</small></h3>
+  <p>Work on \((0, \infty)\) with the measure \(dt/t\). Take \(I = [a, b]\) with \(a =\) <b data-v="a"></b> and \(b =\) <b data-v="b"></b>, and let \(\phi\) be the function that is 1 for \(1/T \le t \le T\) and 0 elsewhere, with \(T =\) <b data-v="T"></b>. (It is not smooth, but it is in the completed space.)</p>
+  <ol>
+    <li>The part of \(\lvert\phi\rvert_{0,I}^{2}\) that comes from \(t \lt 1\): <span class="ans" data-k="left"></span></li>
+    <li>The part that comes from \(t \gt 1\): <span class="ans" data-k="right"></span></li>
+    <li>The norm \(\lvert\phi\rvert_{0,I}\): <span class="ans" data-k="norm"></span></li>
+  </ol>
+</div>
+
+<h2 id="s114">§1.1.4 Adelic θ-functions: Sarnak's paradigm of families</h2>
+<h3>What the paper says</h3>
+<ul>
+  <li><b>The \(S\)-local θ-function operator.</b> For \(f\) in \(S(\mathbb{A}_{F,S})\) and \(g\) in \(\mathrm{GL}_1(\mathbb{A}_{F,S})\), $$\Phi_{F,S}(f)(g) \;=\; \sum_{\xi \in \mathcal{O}_{F,S}^{\times}} f(\xi g)$$ The space of \(S\)-local θ-functions is the quotient of \(S(\mathbb{A}_{F,S})\) by the kernel of \(\Phi_{F,S}\), with the quotient topology. The paper writes it \(H^{0,\mathrm{cont}}(\mathcal{O}_{F,S}^{\times}, S(\mathbb{A}_{F,S}))\) and says that, as a consequence of the Structure Theorems, it is a strict LF-space.</li>
+  <li><b>Characters.</b> \(\chi\) is an arbitrary continuous character of \(C_F\). For a finite set \(S\) containing the infinite places and every place where \(\chi\) is ramified, \(\chi_S\) is the character of \(J_{F,S}\) that \(\chi\) determines. When \(\chi\) is trivial on \(C_F^{1}\), the paper takes \(\chi = 1\) as the base point of its family of characters.</li>
+  <li><b>The global θ-function operator.</b> For \(f\) in \(S(\mathbb{A}_F)\) and \(g\) in \(\mathrm{GL}_1(\mathbb{A}_F)\), $$\Phi_F(f)(g) \;=\; \sum_{\xi \in F^{\times}} f(\xi g)$$ The space of global θ-functions is \(S(\mathbb{A}_F)\) modulo the kernel of \(\Phi_F\), written \(H^{0,\mathrm{cont}}(F^{\times}, S(\mathbb{A}_F))\). Again by the Structure Theorems it is a strict LF-space.</li>
+  <li><b>Decay.</b> If \(f(0) = \hat f(0) = 0\), where \(\hat f\) is the Fourier transform, then \(\Phi_F(f)\) is an exponentially decaying Schwartz–Bruhat function on \(C_F\): for every \(N \ge 1\), \(\lvert\Phi_F(f)(g)\rvert \ll e^{-N\lvert\log\lvert g\rvert_F\rvert}\).</li>
+  <li><b>Isotypes.</b> \(H^{0,\mathrm{cont}}(\chi_S|_{J^{1}_{F,S}}, S(\mathbb{A}_{F,S}))\) and \(H^{0,\mathrm{cont}}(\chi|_{C^{1}_F}, S(\mathbb{A}_F))\) are the parts of the two spaces on which the size-1 subgroup acts through the character. These are nuclear Fréchet spaces. The groups \(J_{F,S}\) and \(C_F\) act on them by translation, and so the test functions \(D(J_{F,S})\) and \(D(C_F)\) act on them by convolution.</li>
+</ul>
+<p>The title of the subsection is not explained in its text. “Recall that we denote by” refers to the list of symbols at the front of the paper.</p>
+
+<h3>In plain terms</h3>
+<p>The operator \(\Phi_F\) takes a function on the adeles and adds up its values over a whole orbit of \(F^{\times}\). The sum does not change when \(g\) is multiplied by an element of \(F^{\times}\), so the result is a function on the idele class group \(C_F\). The term \(\xi = 0\) is left out. These sums are the θ-functions.</p>
+<p>The quotient by the kernel is bookkeeping: two functions \(f\) that give the same θ-function are regarded as the same. As a set, the quotient is the space of θ-functions. The point of defining it as a quotient is the topology it inherits from \(S(\mathbb{A}_F)\), and the Structure Theorems of the paper's Chapters 5 and 6 are about that topology.</p>
+<p>An isotype is the part of a space that transforms in a fixed way under the compact group \(C_F^{1}\). Splitting into isotypes is what later lets the paper treat one character \(\chi\), and so one L-function, at a time.</p>
+
+<h3>For the rationals</h3>
+<p>Take \(f\) to be a product: an even Schwartz function \(f_\infty\) on \(\mathbb{R}\), times the function that is 1 on the \(p\)-adic integers at every prime \(p\). Evaluate at the idele \(g = (x, 1, 1, \dots)\) with \(x \gt 0\). A rational \(\xi\) contributes only if it is a \(p\)-adic integer for every \(p\), that is, only if it is a whole number. So</p>
+<p class="note">$$\Phi_{\mathbb{Q}}(f)(g) \;=\; \sum_{n \ne 0} f_\infty(nx) \;=\; 2\sum_{n \ge 1} f_\infty(nx)$$ This is the sum of chapter @@ch:theta-sums@@, without the factor \(\sqrt{x}\) that §1.2.1 puts in front.</p>
+<p>The \(S\)-local operator is the same sum over fewer numbers. With \(S\) containing only the real place, the \(S\)-units are \(\pm 1\) and \(\Phi_{\mathbb{Q},S}(f)(x) = f(x) + f(-x)\). With \(S\) containing the real place and one prime \(p\), the \(S\)-units are \(\pm p^{k}\), and the sum runs over the powers of \(p\): the sum over the powers of \(\gamma\) in chapter @@ch:circle-slots@@, with \(\gamma = p\).</p>
+
+<h3>Why the two conditions give decay at both ends</h3>
+<p>As \(x \to \infty\) every term \(f_\infty(nx)\) is small, so the sum decays whatever \(f_\infty\) is. The other end is the interesting one. Poisson summation says \(\sum_{n} f_\infty(nx) = \dfrac{1}{x}\sum_{n} \hat f_\infty(n/x)\), with both sums over all whole numbers. Moving the two \(n = 0\) terms to one side:</p>
+<p class="note">$$\sum_{n \ne 0} f_\infty(nx) \;=\; \frac{\hat f_\infty(0)}{x} \;-\; f_\infty(0) \;+\; \frac{1}{x}\sum_{n \ne 0} \hat f_\infty\!\left(\frac{n}{x}\right)$$</p>
+<p>As \(x \to 0\) the last sum is tiny, and what remains is \(\hat f_\infty(0)/x - f_\infty(0)\). In general the θ-function blows up like \(1/x\). If \(\hat f_\infty(0) = 0\) it tends to the constant \(-f_\infty(0)\). If both are 0 it decays at this end too. This is the standard argument; I have not checked that the paper's proof (in its Chapter 2) runs the same way.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>the θ-function of three choices of f, over the rationals</small></div>
+  <div class="ctl">
+    <label>f(x) = <select id="fk"><option value="0" selected>e^(−πx²): neither condition holds</option><option value="1">x² e^(−πx²): only f(0) = 0</option><option value="2">(x² − (2π/3) x⁴) e^(−πx²): both hold</option></select></label>
+    <label>Read the value at x = <input type="range" id="fx" min="-1.3" max="0.7" step="0.01" value="-0.6"><output id="fxv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>Φ(f)(x), the sum of f(nx) over all n ≠ 0</span><span><i style="background:var(--muted)"></i>f̂(0)/x − f(0)</span></div>
+  <div class="tw"><div class="plot" id="p1"><svg role="img" aria-label="The theta function of the chosen f against x on a logarithmic axis, with its predicted behavior for small x"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="r1"></div>
+  <figcaption>The horizontal axis is \(x\) on a logarithmic scale, so the two ends of the picture are \(x \to 0\) and \(x \to \infty\). For the first choice the blue curve follows \(1/x - 1\) and leaves the frame on the left. For the second it still grows, like \(1/(2\pi x)\). For the third it is a single dip that returns to 0 at both ends: an exponentially decaying function on \((0, \infty)\).</figcaption>
+</figure>
+
+<h2>Where this goes next</h2>
+<ul>
+  <li>§1.2.1 puts the θ-functions (with \(f(0) = \hat f(0) = 0\)) inside \(S_E(C_F)\), forms the quotient, and completes all three spaces in the Hardy–Sobolev norm. That is the exact sequence of chapters @@ch:m2-one-slot-per-zero@@ and @@ch:thin-strip@@.</li>
+  <li>The properties asserted here are proved later in the paper: Schwartz–Bruhat spaces in Appendix D, θ-functions in Chapter 2, the topology of the quotient spaces in Chapters 5 and 6 (the Structure Theorems), and the Hardy–Sobolev spaces in Chapter 9.</li>
+</ul>
+
+<div class="try">
+  <h3>Things to try</h3>
+  <ul>
+    <li>In Lab @@n@@.1 with the first choice of \(f\), slide \(x\) to the left. The readout shows the sum and \(1/x - 1\) agreeing to many decimal places well before the curve leaves the frame.</li>
+    <li>Switch to the third choice and slide across the whole range. The curve is furthest from 0 a little below \(x = 1\), and at both ends the readout shows 0 to six decimal places.</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Using \(\int_{-\infty}^{\infty} x^{2}e^{-\pi x^{2}}\,dx = \dfrac{1}{2\pi}\) and \(\int_{-\infty}^{\infty} x^{4}e^{-\pi x^{2}}\,dx = \dfrac{3}{4\pi^{2}}\), find the number \(c\) for which \(f(x) = (x^{2} - c\,x^{4})\,e^{-\pi x^{2}}\) satisfies \(\hat f(0) = 0\).<details><summary>Solution</summary><p>\(\hat f(0)\) is the integral of \(f\), which is \(\dfrac{1}{2\pi} - c\cdot\dfrac{3}{4\pi^{2}}\). It is 0 when \(c = \dfrac{2\pi}{3}\). Since \(f(0) = 0\) as well, this is the third function of the lab.</p></details></li>
+    <li>Show that the two integrals in the plain form of the norm are both finite exactly when \(\int \lvert\phi\rvert^{2}t^{2a}\,dt/t\) and \(\int \lvert\phi\rvert^{2}t^{2b}\,dt/t\), each taken over all of \((0, \infty)\), are both finite.<details><summary>Solution</summary><p>The weight \(\max(t^{2a}, t^{2b})\) is at least as large as each of \(t^{2a}\) and \(t^{2b}\), and no larger than their sum. So the norm squared lies between the larger of the two full integrals and their sum.</p></details></li>
+    <li>For the rationals and \(S\) consisting of the real place and the prime 2, write out \(\Phi_{\mathbb{Q},S}(f)(g)\) at \(g = (x, 1)\) for a product function \(f = f_\infty \cdot f_2\), with \(f_\infty\) even and \(f_2\) equal to 1 on the 2-adic integers and 0 elsewhere.<details><summary>Solution</summary><p>The \(S\)-units are \(\pm 2^{k}\) for whole numbers \(k\). The factor \(f_2(\pm 2^{k})\) is 1 when \(2^{k}\) is a 2-adic integer, that is for \(k \ge 0\), and 0 for \(k \lt 0\). So \(\Phi_{\mathbb{Q},S}(f)(g) = 2\sum_{k \ge 0} f_\infty(2^{k}x)\): a sum over the powers of 2.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-s1-1">
+  <li data-a="2"><p>What does the interval \(I\) in \(S_I(G)\) and \(W^{s,2}_{I}(G)\) correspond to on the Mellin transform side?</p>
+    <ul><li>The set of zeros that are allowed</li><li>The vertical strip of points with real part in \(I\), where the transform is controlled</li><li>The range of the variable \(t\)</li></ul>
+    <p class="why">Decay of \(t^{a}\phi(t)\) for each \(a\) in \(I\) makes \(\int \phi(t)\,t^{s}\,dt/t\) converge when the real part of \(s\) is in \(I\). The Hardy–Sobolev norm measures the transform on the two edges of that strip.</p></li>
+  <li data-a="1"><p>A function \(f_\infty\) has \(f_\infty(0) = 0\) but \(\hat f_\infty(0) \ne 0\). How does \(\sum_{n \ne 0} f_\infty(nx)\) behave as \(x \to 0\)?</p>
+    <ul><li>It grows like \(\hat f_\infty(0)/x\)</li><li>It tends to 0</li><li>It tends to the constant \(-f_\infty(0)\)</li></ul>
+    <p class="why">Poisson summation gives \(\hat f_\infty(0)/x - f_\infty(0)\) plus a tiny remainder. With \(f_\infty(0) = 0\) the first term is all that is left, and it grows. Both conditions are needed for decay.</p></li>
+  <li data-a="3"><p>Why does the paper define the space of θ-functions as a quotient of \(S(\mathbb{A}_F)\) rather than simply as the set of functions \(\Phi_F(f)\)?</p>
+    <ul><li>Because the quotient is a larger set</li><li>Because the sums \(\Phi_F(f)\) do not converge</li><li>As sets they are the same; the quotient description is what gives the space its topology</li></ul>
+    <p class="why">Dividing by the kernel identifies exactly the \(f\) with the same θ-function. What the definition adds is the quotient topology, and the paper's Structure Theorems are statements about it.</p></li>
+</ol>
+
+<script>
+(function () {
+  var L = Lab, P = Math.PI;
+  function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  var F = [
+    { f: function (x) { return Math.exp(-P * x * x); }, f0: 1, h0: 1, y: [-1, 8] },
+    { f: function (x) { return x * x * Math.exp(-P * x * x); }, f0: 0, h0: 1 / (2 * P), y: [-0.2, 1.6] },
+    { f: function (x) { return (x * x - 2 * P / 3 * x * x * x * x) * Math.exp(-P * x * x); }, f0: 0, h0: 0, y: [-0.12, 0.04] }];
+  function theta(k, x) { var s = 0, n, N = Math.ceil(7 / x); for (n = 1; n <= N; n++) s += F[k].f(n * x); return 2 * s; }
+  L.bind({ fk: null, fx: function (v) { return Math.pow(10, v).toFixed(3); } }, function (v) {
+    var k = v.fk, x0 = Math.pow(10, v.fx), o = F[k], lo = o.y[0], hi = o.y[1];
+    function c(y) { return y > lo && y < hi ? y : NaN; }
+    function pred(x) { return o.h0 / x - o.f0; }
+    L.plot('p1', { x: [0.05, 5], y: [lo, hi], log: true, xt: [0.1, 1], yt: L.ticks(lo, hi, 5), xl: 'x (log scale)', xn: 'x', dp: 4, h: 280, refs: [{ y: 0, t: '' }], vlines: [{ x: x0 }],
+      series: [{ n: 'f̂(0)/x − f(0)', c: 'var(--muted)', dash: 1, pts: L.sample(0.05, 5, 300, true, function (x) { return c(pred(x)); }) },
+        { n: 'Φ(f)(x)', c: 'var(--s1)', pts: L.sample(0.05, 5, 300, true, function (x) { return c(theta(k, x)); }) }] });
+    var th = theta(k, x0);
+    document.getElementById('r1').innerHTML = '<span>Φ(f)(x) = <b>' + m(th, 6) + '</b></span><span>f̂(0)/x − f(0) = <b>' + m(pred(x0), 6) + '</b></span><span>difference: <b>' +
+      (Math.abs(th - pred(x0)) < 5e-7 ? 'less than 0.000001' : m(th - pred(x0), 6)) + '</b></span>';
+  });
+  // ---- practice
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var HALVES = [{ v: 0.5, t: '1/2' }, { v: 1, t: '1' }, { v: 1.5, t: '3/2' }, { v: 2, t: '2' }, { v: 3, t: '3' }];
+  Practice.add('prA', function () {
+    var M = pick(HALVES), K = pick(HALVES);
+    return { v: { m: M.t, k: K.t }, a: { lo: -M.v, hi: K.v, w: M.v + K.v }, tol: 0.001,
+      hint: 'Near 0 the product behaves like t<sup>a + m</sup>, which tends to 0 when the exponent is positive. Near infinity it behaves like t<sup>a − k</sup>, which tends to 0 when the exponent is negative.',
+      sol: 'Near 0: t<sup>a</sup> · t<sup>' + M.t + '</sup> tends to 0 when a + ' + M.t + ' &gt; 0, that is a &gt; <b>−' + M.t + '</b>. Near infinity: t<sup>a</sup> · t<sup>−' + K.t + '</sup> tends to 0 when a &lt; <b>' + K.t + '</b>. The transform converges for real part of s between those two numbers, a strip of width ' + M.t + ' + ' + K.t + ' = <b>' + m(M.v + K.v, 1) + '</b>.',
+      after: 'So this function belongs to S<sub>I</sub> for every interval I inside (−' + M.t + ', ' + K.t + '), and to no larger one. Faster decay at 0 extends the strip to the left, faster decay at infinity extends it to the right.' };
+  });
+  Practice.add('prB', function () {
+    var Q = [{ v: 0.25, t: '1/4' }, { v: 0.5, t: '1/2' }, { v: 1, t: '1' }], A = pick(Q), B = pick(Q), T = pick([2, 3, 4]);
+    var left = (Math.pow(T, 2 * A.v) - 1) / (2 * A.v), right = (Math.pow(T, 2 * B.v) - 1) / (2 * B.v);
+    return { v: { a: '−' + A.t, b: B.t, T: T }, a: { left: left, right: right, norm: Math.sqrt(left + right) }, tol: 0.005,
+      hint: 'For t &lt; 1 the weight is t<sup>2a</sup>, for t &gt; 1 it is t<sup>2b</sup>, and ϕ = 1 where it is not 0. So the two parts are the integrals of t<sup>2a</sup> dt/t from 1/T to 1 and of t<sup>2b</sup> dt/t from 1 to T. The integral of t<sup>c</sup> dt/t is t<sup>c</sup>/c. The norm is the square root of their sum.',
+      sol: 'With a = −' + A.t + ': the integral of t<sup>2a</sup> dt/t from 1/' + T + ' to 1 is (' + T + '<sup>' + m(2 * A.v, 1) + '</sup> − 1)/' + m(2 * A.v, 1) + ' = <b>' + m(left) + '</b>. With b = ' + B.t + ': the integral of t<sup>2b</sup> dt/t from 1 to ' + T + ' is (' + T + '<sup>' + m(2 * B.v, 1) + '</sup> − 1)/' + m(2 * B.v, 1) + ' = <b>' + m(right) + '</b>. The norm is √(' + m(left) + ' + ' + m(right) + ') = <b>' + m(Math.sqrt(left + right)) + '</b>.',
+      after: 'In the plain mean-square norm (I = {0}) the same function has norm √(2 ln ' + T + ') = ' + m(Math.sqrt(2 * Math.log(T))) + '. The weight makes the same function larger, and the more so the wider I is and the further ϕ reaches from t = 1.' };
+  });
+})();
+</script>

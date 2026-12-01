@@ -242,3 +242,11 @@ main [id]{scroll-margin-top:1rem}
 .practice .prow button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .practice .pstat{color:var(--muted);font-size:.85rem;margin-left:auto}
 .practice .pfb,.practice .psol{margin:0;padding:.5rem .8rem;background:var(--accent-soft);border-radius:4px;font-size:.95rem;max-width:none}
+
+/* contents rail: a split chapter's section pages, and the headings of the page being read */
+.toc li a.open{font-weight:600}
+.toc ol.sub,.toc ol.in{margin:.1rem 0 .3rem .7rem;font-size:.86rem}
+.toc ol.in{font-size:.82rem}
+.toc ol.in li>a{padding:.18rem .6rem;color:var(--muted)}
+.toc ol.in li>a:hover{color:var(--fg)}
+.book li small{color:var(--muted);margin-left:.4rem;white-space:nowrap}

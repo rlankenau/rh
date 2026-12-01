@@ -25,6 +25,7 @@ Reader's notes on the two claimed proofs of the generalized Riemann Hypothesis r
 | `notes/masullo-gaps.md` | Unfinished parts of Masullo's paper found by text scan. |
 | `tools/pdftext.swift` | Extracts text from a PDF with macOS PDFKit. |
 | `tools/gapscan.py` | Produces the gap notes from the extracted text. |
+| `tools/outline.py` | Produces `notes/masullo-outline.md`: every numbered section of the paper with its page, ticked when the site has a page for it. |
 | `lean/` | Small Lean 4 statements and proofs of pieces of the arguments (Lean 4.29.0, Mathlib v4.29.0). |
 
 The papers themselves are not stored here.
@@ -41,7 +42,7 @@ cd lean && lake exe cache get && lake build                          # Lean
 https://rlankenau.github.io/rh/ is laid out like a textbook companion: shared background chapters,
 then one chapter per step of each proof, each with interactive labs computed in the browser.
 
-- `site/chapters/<slug>.html` — chapter bodies; add a chapter by writing one and listing it in `PARTS` in `build.py` (Part I fundamentals, Part II Masullo, Part III Alpöge). Chapter numbers are assigned by the build: write `@@n@@` for the chapter's own number and `@@ch:slug@@` for another chapter's. Each chapter ends with a `<div class="ex">` of exercises with solutions in `<details>`; each chapter also has a three-question `<ol class="quiz">` ("Check your understanding": why/what-if questions, not recall), and each part ends with a `quiz-N.html` (`<ol class="quiz">`, see `site/assets/quiz.js`)
+- `site/chapters/<slug>.html` — chapter bodies; add a chapter by writing one and listing it in `PARTS` in `build.py` (Part I fundamentals, Part II Masullo's argument for ζ, Part III Masullo's paper section by section, Part IV Alpöge). A chapter can be split into section pages by giving it a third element in `PARTS`, a list of `(slug, title)`; the contents rail shows a chapter's sections only while the reader is inside it, and always lists the headings (`<h2>`) of the page being read. In Part III a chapter is a chapter of the paper (`c1.html`, which lists its sections where it says `@@sections@@`) and each section page covers one numbered section and is named `s<chapter>-<section>.html` (`s1-1.html` is §1.1). Chapter numbers are assigned by the build: write `@@n@@` for the chapter's own number and `@@ch:slug@@` for another chapter's. Each chapter ends with a `<div class="ex">` of exercises with solutions in `<details>`; each chapter also has a three-question `<ol class="quiz">` ("Check your understanding": why/what-if questions, not recall), and each part ends with a `quiz-N.html` (`<ol class="quiz">`, see `site/assets/quiz.js`)
 - `site/assets/practice.js` — practice problems with typed answers: a `<div class="practice">` with `data-v` slots and `<span class="ans" data-k="…">` blanks in the chapter, and one `Practice.add(id, generator)` per problem in its script; the generator picks fresh numbers and returns the answers, a hint and the worked solution (see the top of the file, and `continuing-zeta.html` for five examples)
 - `site/assets/lab.js` — shared numerics (primes, ψ, li, ζ, zeros) and the plot/slider helpers
 - `site/assets/site.css` — shared styles

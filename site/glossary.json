@@ -678,5 +678,60 @@
   ],
   "def": "One of the pure oscillations that fit a whole number of times around a circle. Every reasonable function on the circle is a sum of them (its Fourier series).",
   "wiki": "Fourier_series"
+ },
+ {
+  "term": "adeles",
+  "match": [
+   "adeles",
+   "Adeles",
+   "adele ring"
+  ],
+  "def": "Lists with one entry for each way of completing a number field (the real numbers, and one system for each prime), where all but finitely many entries are whole in their system. They let every prime be treated at once and on the same footing.",
+  "wiki": "Adele_ring"
+ },
+ {
+  "term": "ideles",
+  "match": [
+   "ideles",
+   "Ideles",
+   "idele"
+  ],
+  "def": "The adeles that can be inverted. Each has a size, the product of the sizes of its entries, and every nonzero number of the field has size 1.",
+  "wiki": "Idele_group"
+ },
+ {
+  "term": "idele class group",
+  "match": [
+   "idele class group"
+  ],
+  "def": "The ideles, with two regarded as the same when one is the other times a nonzero number of the field. For the ordinary fractions it is the positive real numbers times a compact group.",
+  "wiki": "Idele_class_group"
+ },
+ {
+  "term": "Schwartz–Bruhat function",
+  "match": [
+   "Schwartz–Bruhat functions",
+   "Schwartz–Bruhat function",
+   "Schwartz–Bruhat"
+  ],
+  "def": "A smooth, rapidly decaying function on a group that can have both real and p-adic directions. On the real line it is a smooth function all of whose derivatives decay faster than any power; on the p-adic numbers it is zero outside a bounded set and constant on small balls.",
+  "wiki": "Schwartz–Bruhat_function"
+ },
+ {
+  "term": "Haar measure",
+  "match": [
+   "Haar measure"
+  ],
+  "def": "The natural way of measuring the size of subsets of a group: the one that does not change when a set is moved by the group operation. On the real line it is ordinary length; on the positive reals under multiplication it is dt/t.",
+  "wiki": "Haar_measure"
+ },
+ {
+  "term": "place",
+  "match": [
+   "places",
+   "Places"
+  ],
+  "def": "One of the ways of measuring the size of numbers in a number field: one for each prime (the finite places) and finitely many ordinary ones (the infinite places).",
+  "wiki": "Valuation_(algebra)"
  }
 ]
