@@ -2,22 +2,151 @@
 <p class="lede">The Mellin transform is the Fourier transform for functions on \((0, \infty)\), with rescaling \(t \mapsto \gamma t\) in the role of translation. This chapter states the definition and the two properties that the rest of Part II uses.</p>
 <p class="note">Standard material. The paper uses the Mellin transform throughout and defines it on page 17.</p>
 
-<h2>Definition</h2>
-<p>For a function \(f\) on \((0, \infty)\) and a complex number \(s\),</p>
+<p>Chapter @@ch:m1-trace-two-ways@@ met this transform once: the eigenvalue of a pure tone was a value of \(M(\varphi)\). This chapter takes it apart in five steps. Each step has a picture, and three of them have a practice box.</p>
+
+<h2>Step 1. Measuring length with \(dt/t\)</h2>
+<p>The transform is an integral over the positive numbers, and it does not use ordinary length \(dt\). It uses \(dt/t\). The difference is what counts as “the same size”.</p>
+<ul>
+  <li>With ordinary length, the stretch from 1 to 2 has length 1 and the stretch from 5 to 10 has length 5.</li>
+  <li>With \(dt/t\), the length of a stretch from \(a\) to \(b\) is \(\displaystyle\int_{a}^{b}\frac{dt}{t} = \ln b - \ln a = \ln\frac{b}{a}\). It depends only on the ratio \(b/a\). From 1 to 2 it is \(\ln 2 = 0.693\). From 5 to 10 it is \(\ln 10 - \ln 5 = 2.303 - 1.609 = 0.693\) again.</li>
+</ul>
+<p>So with \(dt/t\), every stretch from \(a\) to \(\gamma a\) has the same length, \(\ln\gamma\), wherever it starts. That is the logarithmic scale of Lab @@ch:m1-trace-two-ways@@.1, where each turn of the circle had the same length \(\ln\gamma\). In the coordinate \(u = \ln t\), the measure \(dt/t\) is ordinary length \(du\).</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>the stretch from a to γa, measured two ways</small></div>
+  <div class="ctl">
+    <label>Start a <input type="range" id="a1" min="0.3" max="5" step="0.01" value="1"><output id="a1v"></output></label>
+    <label>Ratio γ <input type="range" id="g1" min="1.2" max="3" step="0.01" value="2"><output id="g1v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>the curve y = 1/t</span><span>dashed lines: a and γa</span></div>
+  <div class="tw"><div class="plot" id="pA"><svg role="img" aria-label="The curve one over t with a stretch from a to gamma times a marked"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rA"></div>
+  <figcaption>The \(dt/t\)-length of the stretch is the area under the curve \(y = 1/t\) between the dashed lines. Slide \(a\) to the right: the stretch gets wider but the curve above it gets lower by the same factor, and the area does not change. Only \(\gamma\) changes it.</figcaption>
+</figure>
+
+<h2>Step 2. The recipe, for a real number \(s\)</h2>
+<p>For a function \(f\) on \((0, \infty)\) and a number \(s\), the Mellin transform of \(f\) at \(s\) is</p>
 <p class="note">$$M(f)(s) \;=\; \int_{0}^{\infty} f(t)\, t^{s}\, \frac{dt}{t}$$</p>
-<p>The substitution \(t = e^{u}\) turns this into \(\int f(e^{u})\, e^{su}\, du\) over the whole real line. For \(s = iy\) that is the Fourier transform of \(f\) in the variable \(u = \ln t\). If \(f\) is zero outside a bounded interval \([A, B]\) with \(A \gt 0\), the integral converges for every complex \(s\), and \(M(f)\) is an entire function.</p>
+<p>Read it as a recipe with three instructions. Multiply \(f(t)\) by the power \(t^{s}\). Add the result up over all \(t \gt 0\). Use \(dt/t\) for the adding up. The answer is one number for each \(s\). So \(M(f)\) is a new function, of \(s\) this time.</p>
+<p><b>A worked example.</b> Let \(f(t) = 1\) for \(1 \le t \le 2\) and \(f(t) = 0\) everywhere else. Then only \(t\) between 1 and 2 contributes, and \(t^{s}\cdot\dfrac{1}{t} = t^{s-1}\):</p>
+<p class="note">$$M(f)(s) \;=\; \int_{1}^{2} t^{\,s-1}\,dt \;=\; \left[\frac{t^{s}}{s}\right]_{1}^{2} \;=\; \frac{2^{s}-1}{s}$$</p>
+<ul>
+  <li>At \(s = 1\): \(\dfrac{2 - 1}{1} = 1\).</li>
+  <li>At \(s = 2\): \(\dfrac{4 - 1}{2} = 1.5\).</li>
+  <li>At \(s = -1\): \(\dfrac{\tfrac12 - 1}{-1} = 0.5\).</li>
+  <li>At \(s = 0\) the formula reads \(0/0\). Go back to the integral: \(t^{0} = 1\), so \(M(f)(0) = \displaystyle\int_{1}^{2}\frac{dt}{t} = \ln 2 = 0.693\). At \(s = 0\) the transform is simply the \(dt/t\)-size of \(f\).</li>
+</ul>
+<p>The values grow as \(s\) grows. This \(f\) lives where \(t \ge 1\), and there \(t^{s}\) is larger for larger \(s\). Step 5 returns to this.</p>
 
-<h2>Property 1: rescaling becomes multiplication</h2>
+<figure class="lab">
+  <div class="title">Lab @@n@@.2 <small>the transform at a real s is an area</small></div>
+  <div class="ctl">
+    <label>s <input type="range" id="s2" min="-2" max="2" step="0.01" value="1"><output id="s2v"></output></label>
+    <label>Bump center <input type="range" id="c2" min="-1" max="1.5" step="0.01" value="0.7"><output id="c2v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>the function f(t), a bump</span><span><i style="background:var(--muted)"></i>the power t<sup>s</sup></span><span><i style="background:var(--s2)"></i>their product f(t) · t<sup>s</sup></span><span>dashed line: t = 1</span></div>
+  <div class="tw"><div class="plot" id="pB"><svg role="img" aria-label="A bump, a power of t, and their product on a logarithmic axis"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rB"></div>
+  <figcaption>The horizontal axis is logarithmic, so area on this picture is area measured with \(dt/t\). The transform \(M(f)(s)\) is the area under the orange curve. At \(s = 0\) the gray line is flat at 1 and the orange curve lies on the blue one. Raise \(s\): the gray curve tilts up to the right, and it lifts the bump if the bump is to the right of \(t = 1\) and lowers it if the bump is to the left.</figcaption>
+</figure>
+
+<div class="practice" id="prM1">
+  <h3>Practice 1 · a transform by hand <small>step 2</small></h3>
+  <p>Let \(f(t) = 1\) for \(1 \le t \le T\) and 0 elsewhere, with \(T =\) <b data-v="T"></b>. Take \(s =\) <b data-v="s"></b>.</p>
+  <ol>
+    <li>The power \(T^{s}\): <span class="ans" data-k="pw"></span></li>
+    <li>\(M(f)(s)\): <span class="ans" data-k="M"></span></li>
+    <li>\(M(f)(0)\), the \(dt/t\)-size of \(f\): <span class="ans" data-k="M0"></span></li>
+  </ol>
+</div>
+
+<h2>Step 3. A complex \(s\): the power becomes a wave</h2>
+<p>The recipe also makes sense for a complex number \(s = \sigma + iy\). The only new thing is the meaning of \(t^{s}\). Split it: \(t^{\sigma + iy} = t^{\sigma}\cdot t^{iy}\). The first factor is an ordinary power. The second is, by the rule of chapter @@ch:complex-zeta@@,</p>
+<p class="note">$$t^{iy} \;=\; \cos(y\ln t) \;+\; i\,\sin(y\ln t)$$ a point on the unit circle. Its size is 1, and it goes round as \(t\) grows. So \(\lvert t^{s}\rvert = t^{\sigma}\): the real part of \(s\) sets the size and the imaginary part sets how fast the point turns.</p>
+<p>On a logarithmic scale \(\cos(y\ln t)\) is an ordinary wave: in the coordinate \(u = \ln t\) it is \(\cos(yu)\). The number \(y\) is its frequency. The pure tones of chapter @@ch:m1-trace-two-ways@@ were these waves with \(y = 2\pi m/\ln\gamma\), the frequencies that fit a whole number of times into one turn.</p>
+<p>So for \(s = iy\), the recipe multiplies \(f\) by a wave of frequency \(y\) and adds up. The answer says how much of that wave is present in \(f\). In the coordinate \(u = \ln t\) the whole formula becomes</p>
+<p class="note">$$M(f)(s) \;=\; \int_{-\infty}^{\infty} f(e^{u})\, e^{su}\, du$$ because \(t = e^{u}\) gives \(t^{s} = e^{su}\) and \(dt/t = du\). For \(s = iy\) this is the Fourier transform of \(f\), taken in the variable \(u = \ln t\).</p>
+<p>When does the integral exist? If \(f\) is zero outside a bounded interval \([A, B]\) with \(A \gt 0\), the adding up is over a bounded stretch on which nothing is infinite. So the integral converges for every complex \(s\), and \(M(f)\) is an entire function: analytic at every point of the plane, in the sense of chapter @@ch:analytic@@.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.3 <small>the transform at s = iy: how much of a wave is in f</small></div>
+  <div class="ctl">
+    <label>Frequency y <input type="range" id="y3" min="0" max="30" step="0.05" value="4"><output id="y3v"></output></label>
+    <label>Bump width <input type="range" id="w3" min="0.1" max="1" step="0.01" value="0.5"><output id="w3v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>the bump f(t)</span><span><i style="background:var(--muted)"></i>the wave cos(y ln t), the real part of t<sup>iy</sup></span><span><i style="background:var(--s2)"></i>their product</span></div>
+  <div class="tw"><div class="plot" id="pC"><svg role="img" aria-label="A bump, a wave in the logarithm of t, and their product"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rC"></div>
+  <figcaption>The real part of \(M(f)(iy)\) is the area under the orange curve, counting the parts below the axis as negative. At \(y = 0\) the wave is flat and the area is all of the bump. Raise \(y\): once several waves fit inside the bump, the positive and negative parts nearly cancel and the transform is small. Narrow the bump and it takes a higher frequency before that happens.</figcaption>
+</figure>
+
+<h2>Step 4. Property 1: rescaling becomes multiplication</h2>
+<p>Rescaling a function means replacing \(f(t)\) by \(f(\gamma t)\) for a fixed \(\gamma \gt 0\). The new function has the same shape, moved: whatever \(f\) did at \(t = 6\), the new function does at \(t = 6/\gamma\). On a logarithmic scale it is \(f\) slid to the left by \(\ln\gamma\).</p>
+<p><b>A worked example.</b> Take the \(f\) of step 2, equal to 1 on \([1, 2]\), and \(\gamma = 2\). Then \(f(2t) = 1\) exactly when \(1 \le 2t \le 2\), that is, when \(\tfrac12 \le t \le 1\). Its transform is</p>
+<p class="note">$$\int_{1/2}^{1} t^{\,s-1}\,dt \;=\; \frac{1 - 2^{-s}}{s} \;=\; 2^{-s}\cdot\frac{2^{s} - 1}{s}$$ The last step takes a factor \(2^{-s}\) out of the top: \(2^{-s}\cdot(2^{s} - 1) = 1 - 2^{-s}\). What is left is the transform of \(f\) from step 2. So the transform of \(f(2t)\) is \(2^{-s}\) times the transform of \(f\).</p>
+<p>This is true in general:</p>
 <p class="note">The transform of \(f(\gamma t)\) is $$\gamma^{-s}\cdot M(f)(s)$$</p>
-<p>Proof: substitute \(u = \gamma t\). The measure \(dt/t\) does not change, and \(t^{s} = \gamma^{-s}u^{s}\). Consequently convolution on \((0, \infty)\), which is a weighted sum of rescalings, becomes multiplication of transforms: \(M(A(\varphi)f)(s) = M(\varphi)(s) \cdot M(f)(s)\) for the operator \(A(\varphi)\) of chapter @@ch:m1-trace-two-ways@@.</p>
+<p>Proof, one move at a time. The transform of \(f(\gamma t)\) is \(\displaystyle\int_{0}^{\infty} f(\gamma t)\,t^{s}\,\frac{dt}{t}\). Rename \(u = \gamma t\), so \(t = u/\gamma\).</p>
+<ul>
+  <li>\(f(\gamma t)\) becomes \(f(u)\).</li>
+  <li>\(t^{s}\) becomes \((u/\gamma)^{s} = \gamma^{-s}u^{s}\).</li>
+  <li>\(dt/t\) becomes \(du/u\). This is step 1: the measure \(dt/t\) does not notice rescaling.</li>
+</ul>
+<p>So the integral is \(\gamma^{-s}\displaystyle\int_{0}^{\infty} f(u)\,u^{s}\,\frac{du}{u} = \gamma^{-s}\cdot M(f)(s)\).</p>
+<p>In words: sliding a function along the logarithmic scale does little to its transform. It only multiplies it by the number \(\gamma^{-s}\). For \(s = iy\) that number has size 1, so the size of the transform does not change at all and only its angle turns.</p>
 
-<h2>Property 2: the real part of \(s\) weighs large \(t\) against small \(t\)</h2>
-<p>Write \(s = \sigma + iy\). Then \(|t^{s}| = t^{\sigma}\). For \(\sigma \gt 0\) this factor is large where \(t \gt 1\) and small where \(t \lt 1\). So if \(f \ge 0\) is zero outside \([A, B]\),</p>
+<figure class="lab">
+  <div class="title">Lab @@n@@.4 <small>a function, its rescaling, and the two transforms</small></div>
+  <div class="ctl">
+    <label>γ <input type="range" id="g4" min="1.2" max="4" step="0.01" value="2"><output id="g4v"></output></label>
+    <label>Real s = σ <input type="range" id="s4" min="-1.5" max="1.5" step="0.01" value="1"><output id="s4v"></output></label>
+    <label>Frequency y, for s = iy <input type="range" id="y4" min="0" max="12" step="0.01" value="3"><output id="y4v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>f(t)</span><span><i style="background:var(--s2)"></i>f(γt): the same bump, moved to the left by the factor γ</span></div>
+  <div class="tw"><div class="plot" id="pD"><svg role="img" aria-label="A bump and its rescaling on a logarithmic axis"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rD"></div>
+  <figcaption>Both transforms in the readout are computed separately by numerical integration, and their ratio is compared with \(\gamma^{-s}\). First line: a real \(s = \sigma\). Second line: \(s = iy\), where the two transforms have the same size and differ by a turn through the angle \(y\ln\gamma\).</figcaption>
+</figure>
+
+<div class="practice" id="prM2">
+  <h3>Practice 2 · the transform of a rescaled function <small>step 4</small></h3>
+  <p>A function \(f\) is a bump centered at \(t =\) <b data-v="c"></b>, and at \(s =\) <b data-v="s"></b> its transform is \(M(f)(s) =\) <b data-v="M"></b>. Let \(g(t) = f(\gamma t)\) with \(\gamma =\) <b data-v="g"></b>.</p>
+  <ol>
+    <li>Where is the bump of \(g\) centered? <span class="ans" data-k="c2"></span></li>
+    <li>The factor \(\gamma^{-s}\): <span class="ans" data-k="fac"></span></li>
+    <li>\(M(g)(s)\): <span class="ans" data-k="Mg"></span></li>
+  </ol>
+</div>
+
+<h3>What this does to the blurring operator</h3>
+<p>The operator of chapter @@ch:m1-trace-two-ways@@, step 3, was \(\bigl(A(\varphi)f\bigr)(x) = \displaystyle\int_{0}^{\infty}\varphi(t)\,f\!\left(\frac{x}{t}\right)\frac{dt}{t}\): a weighted sum of rescaled copies of \(f\). Take the transform of each copy.</p>
+<ul>
+  <li>The copy \(f(x/t)\) is \(f\) rescaled by \(\gamma = 1/t\). By property 1 its transform is \(\gamma^{-s}\cdot M(f)(s) = t^{s}\cdot M(f)(s)\).</li>
+  <li>The copies are added with weights \(\varphi(t)\,dt/t\). So the transform of the sum is \(\displaystyle\int_{0}^{\infty}\varphi(t)\,t^{s}\,\frac{dt}{t}\cdot M(f)(s)\), and the integral in front is \(M(\varphi)(s)\).</li>
+</ul>
+<p class="note">$$M\bigl(A(\varphi)f\bigr)(s) \;=\; M(\varphi)(s)\cdot M(f)(s)$$ Blurring \(f\) with \(\varphi\), which is called convolution, multiplies the two transforms.</p>
+<p>This is the fact from chapter @@ch:m1-trace-two-ways@@ again. There a tone \(x^{-s}\) went in and came out multiplied by \(M(\varphi)(s)\). Here every function is treated as built from such waves, and each wave is multiplied by its own number.</p>
+
+<h2>Step 5. Property 2: the real part of \(s\) weighs large \(t\) against small \(t\)</h2>
+<p>Write \(s = \sigma + iy\). By step 3, \(\lvert t^{s}\rvert = t^{\sigma}\). For \(\sigma \gt 0\) this factor is larger than 1 where \(t \gt 1\) and smaller than 1 where \(t \lt 1\). Lab @@n@@.2 showed it as a tilted line.</p>
+<p><b>With numbers.</b> Suppose \(f \ge 0\) is zero outside \([2, 4]\), and take \(\sigma = 1\). Wherever \(f\) is not zero, the factor \(t^{1}\) is between 2 and 4. So multiplying by it before adding up makes the total at least 2 times as large and at most 4 times as large: \(2\cdot M(f)(0) \le M(f)(1) \le 4\cdot M(f)(0)\). With \(\sigma = 2\) the factor \(t^{2}\) is between 4 and 16.</p>
+<p>In general, if \(f \ge 0\) is zero outside \([A, B]\), then on that interval \(A^{\sigma} \le t^{\sigma} \le B^{\sigma}\) for \(\sigma \ge 0\), and so</p>
 <p class="note">$$A^{\sigma}\cdot M(f)(0) \;\le\; M(f)(\sigma) \;\le\; B^{\sigma}\cdot M(f)(0) \qquad \text{for } \sigma\ge 0$$</p>
 <p>A function concentrated at \(t \gt 1\) has a transform that grows as \(\sigma\) increases, and one concentrated at \(t \lt 1\) has a transform that shrinks.</p>
 
+<div class="practice" id="prM3">
+  <h3>Practice 3 · bounds from where the function lives <small>step 5</small></h3>
+  <p>A function \(f \ge 0\) is zero outside the interval from <b data-v="A"></b> to <b data-v="B"></b>, and \(M(f)(0) =\) <b data-v="M0"></b>. Take \(\sigma =\) <b data-v="sg"></b>.</p>
+  <ol>
+    <li>The smallest that \(M(f)(\sigma)\) can be: <span class="ans" data-k="lo"></span></li>
+    <li>The largest it can be: <span class="ans" data-k="hi"></span></li>
+  </ol>
+</div>
+
+<p>The last lab shows both roles of \(s\) at once: the transform along the vertical line \(\operatorname{Re} s = 0\), where only the wave of step 3 is at work, and along a second vertical line \(\operatorname{Re} s = \sigma\), where the power \(t^{\sigma}\) is at work too.</p>
+
 <figure class="lab">
-  <div class="title">Lab @@n@@.1 <small>the transform of a bump along the vertical line Re s = σ</small></div>
+  <div class="title">Lab @@n@@.5 <small>the transform of a bump along the vertical line Re s = σ</small></div>
   <div class="ctl">
     <label>Bump center <input type="range" id="cc" min="-1.5" max="1.5" step="0.01" value="0.7"><output id="ccv"></output></label>
     <label>Bump width <input type="range" id="ww" min="0.1" max="1" step="0.01" value="0.4"><output id="wwv"></output></label>
@@ -34,9 +163,13 @@
 <div class="try">
   <h3>Things to try</h3>
   <ul>
-    <li>Center the bump at \(t = 1\). The two curves nearly coincide for every \(\sigma\): the factor \(t^{\sigma}\) is close to 1 across the bump.</li>
-    <li>Narrow the bump. Both curves spread out to larger \(y\): a narrow function has a wide transform.</li>
-    <li>Put the bump at \(t \approx 3\) and compare the readout with \(3^{\sigma}\).</li>
+    <li>In Lab @@n@@.1, set \(\gamma = 2\) and slide \(a\) from 0.5 to 5. The ordinary length goes from 0.5 to 5, and the \(dt/t\)-length stays at 0.693.</li>
+    <li>In Lab @@n@@.2, put the bump center at \(t = 1\) and move \(s\). The area hardly changes. Then move the bump to \(t = 3\) and do the same.</li>
+    <li>In Lab @@n@@.3, find the first frequency \(y\) at which the real part of the transform is 0. Narrow the bump and find it again.</li>
+    <li>In Lab @@n@@.4, set \(\gamma = 2\) and \(y = 9.06\). The turn in the readout is within a degree of 0° or 360°, a full turn, and the two transforms agree: this is a tone of the circle with \(\gamma = 2\).</li>
+    <li>In Lab @@n@@.5, center the bump at \(t = 1\). The two curves nearly coincide for every \(\sigma\): the factor \(t^{\sigma}\) is close to 1 across the bump.</li>
+    <li>In the same lab, narrow the bump. Both curves spread out to larger \(y\): a narrow function has a wide transform.</li>
+    <li>Still in Lab @@n@@.5, put the bump at \(t \approx 3\) and compare the readout with \(3^{\sigma}\).</li>
   </ul>
 </div>
 
@@ -88,6 +221,84 @@
       series: [{ n: 'σ = 0', c: 'var(--s1)', pts: a0 }, { n: 'σ = ' + sg.toFixed(2), c: 'var(--s2)', pts: a1 }] });
     document.getElementById('r1').innerHTML = '<span>M(f)(σ) / M(f)(0) = <b>' + (a1[0][1] / a0[0][1]).toFixed(3) + '</b></span><span>(bump center)<sup>σ</sup> = <b>' +
       Math.exp(sg * c).toFixed(3) + '</b></span>';
+  });
+
+  // ---- the step-by-step labs
+  function f2(v) { return v.toFixed(2); }
+  function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  // integral of bump((u - c)/w) * e^{(sg + iy) u} du, as [re, im], by the trapezoid rule
+  function mellin(c, w, sg, y) {
+    var n = 600, re = 0, im = 0, i, q, u, a;
+    for (i = 1; i < n; i++) { q = -1 + 2 * i / n; u = c + w * q; a = bump(q) * Math.exp(sg * u); re += a * Math.cos(y * u); im += a * Math.sin(y * u); }
+    return [re * w * 2 / n, im * w * 2 / n];
+  }
+  // step 1
+  L.bind({ a1: f2, g1: f2 }, function (v) {
+    var a = v.a1, b = v.a1 * v.g1;
+    L.plot('pA', { x: [0, 16], y: [0, 3.5], xt: [0, 2, 4, 6, 8, 10, 12, 14, 16], yt: [0, 1, 2, 3], xl: 't', xn: 't', dp: 3, xdp: 2, h: 240, vlines: [{ x: a, t: 'a' }, { x: b, t: 'γa' }],
+      series: [{ n: '1/t', c: 'var(--s2)', pts: L.sample(0.2, 16, 500, false, function (t) { return 1 / t > 3.5 ? NaN : 1 / t; }) }] });
+    put('rA', ['the stretch runs from <b>' + m(a, 2) + '</b> to <b>' + m(b, 2) + '</b>', 'ordinary length γa − a = <b>' + m(b - a, 3) + '</b>', 'height of the curve at a: <b>' + m(1 / a, 3) + '</b>', 'dt/t-length = ln γ = <b>' + m(Math.log(v.g1), 3) + '</b>']);
+  });
+  // step 2
+  L.bind({ s2: f2, c2: function (v) { return 't = ' + Math.exp(v).toFixed(2); } }, function (v) {
+    var s = v.s2, c = v.c2, w = 0.5;
+    function f(t) { return bump((Math.log(t) - c) / w); }
+    function cl(y) { return y > 3.2 ? NaN : y; }
+    L.plot('pB', { x: [0.1, 10], y: [0, 3.2], log: true, xt: [0.1, 1, 10], yt: [0, 1, 2, 3], xl: 't (log scale)', xn: 't', dp: 3, h: 240, vlines: [{ x: 1, t: '1' }],
+      series: [{ n: 't^s', c: 'var(--muted)', pts: L.sample(0.1, 10, 500, true, function (t) { return cl(Math.pow(t, s)); }) },
+        { n: 'f(t)', c: 'var(--s1)', pts: L.sample(0.1, 10, 700, true, f) },
+        { n: 'f(t) · t^s', c: 'var(--s2)', pts: L.sample(0.1, 10, 700, true, function (t) { return cl(f(t) * Math.pow(t, s)); }) }] });
+    var M = mellin(c, w, s, 0)[0], M0 = mellin(c, w, 0, 0)[0];
+    put('rB', ['M(f)(s) = area under the orange curve = <b>' + m(M) + '</b>', 'M(f)(0) = area under the blue curve = <b>' + m(M0) + '</b>', 'ratio: <b>' + m(M / M0, 3) + '</b>', '(bump center)<sup>s</sup> = <b>' + m(Math.exp(s * c), 3) + '</b>']);
+  });
+  // step 3
+  L.bind({ y3: f2, w3: f2 }, function (v) {
+    var y = v.y3, w = v.w3, c = 0.4;
+    function f(t) { return bump((Math.log(t) - c) / w); }
+    L.plot('pC', { x: [0.3, 6], y: [-1.15, 1.15], log: true, xt: [0.5, 1, 2, 4], yt: [-1, 0, 1], xl: 't (log scale)', xn: 't', dp: 3, h: 240, refs: [{ y: 0, t: '' }],
+      series: [{ n: 'cos(y ln t)', c: 'var(--muted)', pts: L.sample(0.3, 6, 900, true, function (t) { return Math.cos(y * Math.log(t)); }) },
+        { n: 'f(t)', c: 'var(--s1)', pts: L.sample(0.3, 6, 700, true, f) },
+        { n: 'product', c: 'var(--s2)', pts: L.sample(0.3, 6, 900, true, function (t) { return f(t) * Math.cos(y * Math.log(t)); }) }] });
+    var z = mellin(c, w, 0, y), z0 = mellin(c, w, 0, 0)[0];
+    put('rC', ['real part of M(f)(iy), the area under the orange curve: <b>' + m(z[0]) + '</b>', 'imaginary part (the same with sin in place of cos): <b>' + m(z[1]) + '</b>', 'size of M(f)(iy): <b>' + m(Math.hypot(z[0], z[1])) + '</b>', 'M(f)(0) = <b>' + m(z0) + '</b>', 'waves inside the bump: about <b>' + m(y * 2 * w / (2 * Math.PI), 1) + '</b>']);
+  });
+  // step 4
+  L.bind({ g4: f2, s4: f2, y4: f2 }, function (v) {
+    var lg = Math.log(v.g4), c = 0.9, w = 0.4, sg = v.s4, y = v.y4;
+    L.plot('pD', { x: [0.1, 10], y: [0, 1.1], log: true, xt: [0.1, 1, 10], yt: [0, 0.5, 1], xl: 't (log scale)', xn: 't', dp: 3, h: 200, vlines: [{ x: 1, t: '1' }],
+      series: [{ n: 'f(t)', c: 'var(--s1)', pts: L.sample(0.1, 10, 700, true, function (t) { return bump((Math.log(t) - c) / w); }) },
+        { n: 'f(γt)', c: 'var(--s2)', pts: L.sample(0.1, 10, 700, true, function (t) { return bump((Math.log(t) + lg - c) / w); }) }] });
+    // the rescaled bump is centred at c - ln γ; each transform is integrated on its own
+    var A = mellin(c, w, sg, 0)[0], B = mellin(c - lg, w, sg, 0)[0], P = mellin(c, w, 0, y), Q = mellin(c - lg, w, 0, y);
+    var turn = (Math.atan2(Q[1], Q[0]) - Math.atan2(P[1], P[0])) * 180 / Math.PI, want = -y * lg * 180 / Math.PI;
+    turn = ((turn % 360) + 360) % 360; want = ((want % 360) + 360) % 360;
+    put('rD', ['at s = ' + m(sg, 2) + ': M(f) = <b>' + m(A) + '</b>, M(f(γt)) = <b>' + m(B) + '</b>, ratio <b>' + m(B / A) + '</b>, γ<sup>−s</sup> = <b>' + m(Math.exp(-sg * lg)) + '</b>',
+      'at s = ' + m(y, 2) + 'i: sizes <b>' + m(Math.hypot(P[0], P[1])) + '</b> and <b>' + m(Math.hypot(Q[0], Q[1])) + '</b>, turned by <b>' + (Math.hypot(P[0], P[1]) < 1e-6 ? '—' : m(turn, 1) + '°') + '</b>; the angle of γ<sup>−iy</sup> is <b>' + m(want, 1) + '°</b>']);
+  });
+  // ---- practice
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function n(v) { return String(v).replace('-', '−'); }
+  Practice.add('prM1', function () {
+    var T = pick([2, 3, 4]), s = pick([1, 2, 3, -1, -2]), pw = Math.pow(T, s), M = (pw - 1) / s;
+    return { v: { T: T, s: n(s) }, a: { pw: pw, M: M, M0: Math.log(T) }, tol: 0.005,
+      hint: 'On the interval the integrand is t<sup>s</sup> · (1/t) = t<sup>s − 1</sup>, whose antiderivative is t<sup>s</sup>/s. Evaluate it at T and at 1 and subtract. For s = 0 the integrand is 1/t, whose antiderivative is ln t.',
+      sol: T + '<sup>' + n(s) + '</sup> = <b>' + m(pw) + '</b>. So M(f)(' + n(s) + ') = (' + m(pw) + ' − 1)/' + (s < 0 ? '(' + n(s) + ')' : s) + ' = <b>' + m(M) + '</b>. And M(f)(0) = ln ' + T + ' = <b>' + m(Math.log(T)) + '</b>.',
+      after: 'This f lives at t ≥ 1, so ' + (s > 0 ? 'the positive s made the transform larger than its value at 0: ' + m(M) + ' against ' + m(Math.log(T)) + '.' : 'the negative s made the transform smaller than its value at 0: ' + m(M) + ' against ' + m(Math.log(T)) + '.') };
+  });
+  Practice.add('prM2', function () {
+    var g = pick([2, 3, 4]), s = pick([1, 2, -1]), M = pick([6, 12, 1.5, 9]), c = pick([6, 12, 3, 24]), fac = Math.pow(g, -s);
+    return { v: { c: c, s: n(s), M: M, g: g }, a: { c2: c / g, fac: fac, Mg: fac * M }, tol: 0.005,
+      hint: 'g(t) = f(γt) does at t what f does at γt. So g is at its peak when γt = ' + c + '. For the transform, use property 1: multiply by γ<sup>−s</sup>.',
+      sol: 'g peaks where ' + g + 't = ' + c + ', that is at t = ' + c + '/' + g + ' = <b>' + m(c / g, 3) + '</b>. The factor is ' + g + '<sup>' + n(-s) + '</sup> = <b>' + m(fac) + '</b>. So M(g)(' + n(s) + ') = ' + m(fac) + ' · ' + M + ' = <b>' + m(fac * M) + '</b>.',
+      after: 'The bump moved toward smaller t, and with s = ' + n(s) + ' the transform got ' + (fac < 1 ? 'smaller' : 'larger') + '. That fits step 5: a positive s favors large t, a negative s favors small t.' };
+  });
+  Practice.add('prM3', function () {
+    var I = pick([[2, 4], [3, 5], [2, 10], [0.25, 0.5], [0.1, 0.5]]), sg = pick([1, 2]), M0 = pick([1, 2, 0.5]), lo = Math.pow(I[0], sg) * M0, hi = Math.pow(I[1], sg) * M0;
+    return { v: { A: I[0], B: I[1], M0: M0, sg: sg }, a: { lo: lo, hi: hi }, tol: 0.0005,
+      hint: 'Where f is not zero, t is between ' + I[0] + ' and ' + I[1] + ', so the factor t<sup>σ</sup> is between ' + I[0] + '<sup>' + sg + '</sup> and ' + I[1] + '<sup>' + sg + '</sup>.',
+      sol: 'The factor t<sup>' + sg + '</sup> is at least ' + I[0] + '<sup>' + sg + '</sup> = ' + m(Math.pow(I[0], sg)) + ' and at most ' + I[1] + '<sup>' + sg + '</sup> = ' + m(Math.pow(I[1], sg)) + '. Multiply each by M(f)(0) = ' + M0 + ': between <b>' + m(lo) + '</b> and <b>' + m(hi) + '</b>.',
+      after: I[1] <= 1 ? 'Both bounds are below M(f)(0) = ' + M0 + ': this function lives at t &lt; 1, and its transform shrinks as σ grows.' : 'Both bounds are above M(f)(0) = ' + M0 + ': this function lives at t &gt; 1, and its transform grows as σ grows.' };
   });
 })();
 </script>

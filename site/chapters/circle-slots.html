@@ -2,13 +2,120 @@
 <p class="lede">A function on the circle of chapter @@ch:m1-trace-two-ways@@ is the same thing as a Mellin transform taken modulo multiples of \(1 - \gamma^{-s}\). Such a class is determined by one number for each Fourier mode. This chapter proves the easy half of that statement and checks it numerically.</p>
 <p class="note">Based on §1.2.8 of the paper (pages 16–17), read in full. The Lean file <code>RH/Slots.lean</code> proves the statement tested in the lab.</p>
 
-<h2>From the half-line to the circle</h2>
-<p>On the circle of chapter @@ch:m1-trace-two-ways@@, \(t\) and \(\gamma t\) are the same point. A function \(\phi\) on \((0, \infty)\) gives a function on the circle by summing over all the points that are identified: \(\Phi_{\gamma}(\phi)(t) = \sum_{k} \phi(\gamma^{k}t)\), over all integers \(k\).</p>
-<p>\(\Phi_{\gamma}\) sends some nonzero functions to 0. The simplest is a difference \(\phi(t) - \phi(\gamma t)\): the sum over \(k\) telescopes. By the rescaling property its Mellin transform is \((1 - \gamma^{-s}) \cdot M(\phi)(s)\), and the factor \(1 - \gamma^{-s}\) is zero exactly at \(s = 2\pi i m/\ln\gamma\), the Fourier modes of the circle. The paper states that every function sent to 0 is of this kind:</p>
-<p class="note">\(\Phi_{\gamma}(\phi) = 0\) exactly when \(M(\phi)(s)\) is \(1 - \gamma^{-s}\) times an entire function. So a function on the circle corresponds to a transform <em>modulo</em> multiples of \(1 - \gamma^{-s}\). Two transforms agree modulo those multiples exactly when they have the same values at the zeros of \(1 - \gamma^{-s}\). A function on the circle is therefore determined by one number for each mode \(m\): one slot per zero of \(1 - \gamma^{-s}\).</p>
+<p>The lede packs four ideas into two sentences. This chapter takes them one at a time: how a function on the half-line \((0, \infty)\) becomes a function on the circle, which functions are lost on the way, what that loss looks like after a Mellin transform, and what “modulo” and “slot” mean. It uses the circle of chapter @@ch:m1-trace-two-ways@@ and the two properties of chapter @@ch:mellin@@.</p>
+
+<h2>Step 1. Wrapping a function onto the circle</h2>
+<p>On the circle of chapter @@ch:m1-trace-two-ways@@, the numbers \(t\), \(\gamma t\), \(\gamma^{2}t\), \(t/\gamma\) and so on are one point (Lab @@ch:m1-trace-two-ways@@.1). A function \(\phi\) on \((0, \infty)\) has a different value at each of them, so it is not a function on the circle. There is a simple way to make one from it: at each point of the circle, add up the values of \(\phi\) at all the numbers that are that point.</p>
+<p class="note">$$\Phi_{\gamma}(\phi)(t) \;=\; \sum_{k} \phi(\gamma^{k}t)$$ The sum is over all whole numbers \(k\), positive, negative and zero.</p>
+<p>The result takes the same value at \(t\) and at \(\gamma t\), because replacing \(t\) by \(\gamma t\) only shifts \(k\) by one, and the sum runs over every \(k\) anyway. So \(\Phi_{\gamma}(\phi)\) is a function on the circle. Call it \(\phi\) wrapped onto the circle.</p>
+<p><b>A worked example.</b> Take \(\gamma = 2\), and let \(\phi(t) = 1\) for \(1 \le t \lt 5\) and \(\phi(t) = 0\) elsewhere.</p>
+<ul>
+  <li>At \(t = 1.2\): the numbers \(\gamma^{k}t\) are \(\dots, 0.3, 0.6, 1.2, 2.4, 4.8, 9.6, \dots\) Three of them, 1.2, 2.4 and 4.8, lie in \([1, 5)\). So \(\Phi_{2}(\phi)(1.2) = 3\).</li>
+  <li>At \(t = 1.5\): the numbers are \(\dots, 0.75, 1.5, 3, 6, \dots\) Two of them, 1.5 and 3, lie in \([1, 5)\). So \(\Phi_{2}(\phi)(1.5) = 2\).</li>
+</ul>
+<p>The wrapped function counts how many times the wrapping lays \(\phi\) over each point. The interval from 1 to 5 is a little more than two turns long, so some points are covered twice and some three times.</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.1 <small>the transform of ϕ(t) − ϕ(γt) is zero at every s = 2πim / ln γ</small></div>
+  <div class="title">Lab @@n@@.1 <small>a bump on the half-line, and the same bump wrapped onto the circle</small></div>
+  <div class="ctl">
+    <label>Circle size γ <input type="range" id="g1" min="1.3" max="4" step="0.01" value="2"><output id="g1v"></output></label>
+    <label>Bump center <input type="range" id="c1" min="-1" max="2" step="0.01" value="0.5"><output id="c1v"></output></label>
+    <label>Bump width <input type="range" id="w1" min="0.1" max="1.5" step="0.01" value="0.3"><output id="w1v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>ϕ(t), one bump</span><span><i style="background:var(--s2)"></i>Φ<sub>γ</sub>(ϕ)(t), the sum of ϕ over t times every power of γ</span><span>dashed lines: the powers of γ</span></div>
+  <div class="tw"><div class="plot" id="pA"><svg role="img" aria-label="A single bump and its sum over all rescalings by powers of gamma, on a logarithmic axis"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rA"></div>
+  <figcaption>The orange curve is the same between every pair of dashed lines: it is a function on the circle, drawn once per turn. With a narrow bump it is a copy of the bump in each turn. Widen the bump past one turn and the copies overlap and add, as in the worked example.</figcaption>
+</figure>
+
+<div class="practice" id="prS1">
+  <h3>Practice 1 · wrap a function by hand <small>step 1</small></h3>
+  <p>Take \(\gamma =\) <b data-v="g"></b>, and let \(\phi(t) = 1\) for \(1 \le t \lt B\) and 0 elsewhere, with \(B =\) <b data-v="B"></b>. Work at the point \(t =\) <b data-v="t"></b>.</p>
+  <ol>
+    <li>The largest of the numbers \(\gamma^{k}t\) that is still below \(B\): <span class="ans" data-k="top"></span></li>
+    <li>\(\Phi_{\gamma}(\phi)(t)\), the number of the \(\gamma^{k}t\) that lie in \([1, B)\): <span class="ans" data-k="cnt"></span></li>
+  </ol>
+</div>
+
+<h2>Step 2. Different functions can wrap to the same thing</h2>
+<p>Wrapping loses information. Move a bump one whole turn along the line, from \(\phi(t)\) to \(\phi(\gamma t)\), and the wrapped function is exactly the same: the copies were being laid on top of one another anyway. So \(\phi(t)\) and \(\phi(\gamma t)\) are two different functions on the half-line that give one function on the circle.</p>
+<p>Said another way, their difference wraps to zero. Write \(d(t) = \phi(t) - \phi(\gamma t)\) and add up a few terms of its wrapping, from \(k = -1\) to \(k = 2\):</p>
+<p class="note">$$\begin{aligned} &\bigl[\phi(\gamma^{-1}t) - \phi(t)\bigr] + \bigl[\phi(t) - \phi(\gamma t)\bigr] + \bigl[\phi(\gamma t) - \phi(\gamma^{2}t)\bigr] + \bigl[\phi(\gamma^{2}t) - \phi(\gamma^{3}t)\bigr] \\ &\qquad=\; \phi(\gamma^{-1}t) - \phi(\gamma^{3}t) \end{aligned}$$</p>
+<p>Each bracket's second term cancels the next bracket's first term. Only the two ends survive. Take more terms and the two survivors move further out, to where \(\phi\) is zero. So the full sum is 0: \(\Phi_{\gamma}(d) = 0\), although \(d\) itself is not zero. A sum that collapses like this is called telescoping.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.2 <small>wrapping ϕ(t) − ϕ(γt): the pieces cancel</small></div>
+  <div class="ctl">
+    <label>Terms in the sum, k from −K to K <input type="range" id="K2" min="0" max="5" step="1" value="0"><output id="K2v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--muted)"></i>d(t) = ϕ(t) − ϕ(γt): a bump up and, one turn to its left, the same bump down</span><span><i style="background:var(--s2)"></i>the sum of d(γ<sup>k</sup>t) for k from −K to K</span><span>dashed lines: the powers of γ = 2</span></div>
+  <div class="tw"><div class="plot" id="pB"><svg role="img" aria-label="The difference of a bump and its rescaling, and partial sums of its wrapping"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rB"></div>
+  <figcaption>At \(K = 0\) the orange curve is \(d\) itself. Raise \(K\): the middle fills in with zeros, and one bump up and one bump down are left at the two ends of the range summed so far. Each step of \(K\) pushes them one turn further apart. In the full sum they are gone.</figcaption>
+</figure>
+
+<h2>Step 3. The same thing after a Mellin transform</h2>
+<p>Now look at \(d(t) = \phi(t) - \phi(\gamma t)\) through the Mellin transform. Property 1 of chapter @@ch:mellin@@ says the transform of \(\phi(\gamma t)\) is \(\gamma^{-s}\cdot M(\phi)(s)\). So</p>
+<p class="note">$$M(d)(s) \;=\; M(\phi)(s) - \gamma^{-s}\cdot M(\phi)(s) \;=\; \bigl(1 - \gamma^{-s}\bigr)\cdot M(\phi)(s)$$</p>
+<p>The transform of \(d\) is the transform of \(\phi\) times the fixed factor \(1 - \gamma^{-s}\). The factor has nothing to do with \(\phi\). It comes from the operation “subtract the copy one turn along”.</p>
+<p>Where is this factor zero? It is zero when \(\gamma^{-s} = 1\). Chapter @@ch:m1-trace-two-ways@@, step 2, met the same condition: \(\gamma^{s} = 1\) exactly when \(s\ln\gamma\) is a whole multiple of \(2\pi i\), that is,</p>
+<p class="note">$$s \;=\; \frac{2\pi i m}{\ln\gamma} \qquad \text{for a whole number } m$$ These are the values of \(s\) that belong to the pure tones, the Fourier modes of the circle. They lie on the imaginary axis, evenly spaced, \(\dfrac{2\pi}{\ln\gamma}\) apart.</p>
+<p><b>With numbers.</b> For \(\gamma = 2\) the spacing is \(\dfrac{2\pi}{\ln 2} = \dfrac{6.283}{0.693} = 9.06\). The factor is zero at \(s = 0\), \(\pm 9.06i\), \(\pm 18.13i\), and so on. Halfway between two of these, at \(s = 4.53i\), \(2^{-s}\) is a half turn from 1, which is \(-1\), and the factor is \(1 - (-1) = 2\).</p>
+<p>So the transform of a function of the form \(\phi(t) - \phi(\gamma t)\) vanishes at every one of these points, whatever \(\phi\) is.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.3 <small>the size of the factor 1 − γ<sup>−s</sup> along the imaginary axis</small></div>
+  <div class="ctl">
+    <label>Circle size γ <input type="range" id="g3" min="1.3" max="4" step="0.01" value="2"><output id="g3v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>|1 − γ<sup>−iy</sup>|</span><span>● the heights y = 2πm / ln γ</span></div>
+  <div class="tw"><div class="plot" id="pC"><svg role="img" aria-label="The absolute value of one minus gamma to the minus i y, against y"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rC"></div>
+  <figcaption>The horizontal axis is the height \(y\), for \(s = iy\). The factor touches 0 at each dot and rises to 2 halfway between. A larger circle (larger \(\gamma\)) has its dots closer together.</figcaption>
+</figure>
+
+<div class="practice" id="prS2">
+  <h3>Practice 2 · where the factor vanishes <small>step 3</small></h3>
+  <p>Take \(\gamma =\) <b data-v="g"></b>.</p>
+  <ol>
+    <li>The spacing \(\dfrac{2\pi}{\ln\gamma}\) between neighboring zeros of \(1 - \gamma^{-s}\): <span class="ans" data-k="sp"></span></li>
+    <li>The height \(y\) of the zero with \(m =\) <b data-v="m"></b>: <span class="ans" data-k="ym"></span></li>
+    <li>The size of \(1 - \gamma^{-iy}\) at a height halfway between two neighboring zeros: <span class="ans" data-k="mid"></span></li>
+  </ol>
+</div>
+
+<h2>Step 4. Modulo, and one slot per mode</h2>
+<p>Step 2 found some functions that wrap to zero: the differences \(\phi(t) - \phi(\gamma t)\). Step 3 found what their transforms look like: \(1 - \gamma^{-s}\) times the transform of something. The paper states that these are all there are:</p>
+<p class="note">\(\Phi_{\gamma}(\phi) = 0\) exactly when \(M(\phi)(s)\) is \(1 - \gamma^{-s}\) times an entire function. So a function on the circle corresponds to a transform <em>modulo</em> multiples of \(1 - \gamma^{-s}\). Two transforms agree modulo those multiples exactly when they have the same values at the zeros of \(1 - \gamma^{-s}\). A function on the circle is therefore determined by one number for each mode \(m\): one slot per zero of \(1 - \gamma^{-s}\).</p>
+<p>This chapter has shown one direction of the first sentence: a difference \(\phi(t) - \phi(\gamma t)\) wraps to zero, and its transform is such a multiple. The other direction is the paper's statement and is not proved here. The rest of this step unpacks the words.</p>
+<h3>What “modulo” means</h3>
+<p>“Modulo multiples of something” means: treat two things as the same when their difference is a multiple of it. Here is the idea with polynomials in place of transforms, and \(x - 3\) in place of \(1 - \gamma^{-s}\).</p>
+<ul>
+  <li>Take \(p(x) = x^{2} + 1\). Its value at 3 is \(9 + 1 = 10\).</li>
+  <li>Add a multiple of \(x - 3\), say \((x - 3)(x + 2)\): \(q(x) = x^{2} + 1 + (x - 3)(x + 2)\). At \(x = 3\) the added piece is \(0 \cdot 5 = 0\), so \(q(3) = 10\) as well. At any other point the two differ: \(p(0) = 1\) and \(q(0) = 1 + (-3)(2) = -5\).</li>
+</ul>
+<p>Adding a multiple of \(x - 3\) can change a polynomial everywhere except at 3. So if polynomials are regarded as the same when they differ by a multiple of \(x - 3\), exactly one number is left to tell them apart: the value at 3.</p>
+<h3>The slots</h3>
+<p>The same happens here. Two functions on the half-line that wrap to the same function on the circle have transforms that differ by a multiple of \(1 - \gamma^{-s}\). Adding such a multiple can change a transform everywhere except where \(1 - \gamma^{-s}\) is zero. What survives is the list of values at those zeros:</p>
+<p class="note">$$M(\phi)\!\left(\frac{2\pi i m}{\ln\gamma}\right) \qquad \text{for } m = 0, \pm 1, \pm 2, \dots$$ one number for each mode. Each is called a slot.</p>
+<p>The number in slot \(m\) has a direct meaning on the circle. Cut the half-line into turns, from \(\gamma^{k}\) to \(\gamma^{k+1}\), and move each turn back onto the first one. The power \(t^{s}\) with \(s = 2\pi i m/\ln\gamma\) is a pure tone, so it has the same value on every turn, and the pieces of \(\phi\) add up to the wrapped function. So</p>
+<p class="note">$$M(\phi)\!\left(\frac{2\pi i m}{\ln\gamma}\right) \;=\; \int_{\text{one turn}} \Phi_{\gamma}(\phi)(t)\; t^{\,2\pi i m/\ln\gamma}\;\frac{dt}{t}$$ The slot value is the amount of tone \(m\) in the wrapped function: its \(m\)-th Fourier coefficient, up to the constant factor \(\ln\gamma\).</p>
+<p>For \(m = 0\) the tone is the constant 1, and the statement is that \(\displaystyle\int_{0}^{\infty}\phi\,\frac{dt}{t}\) equals the integral of the wrapped function once around the circle. In the worked example of step 1, the left side is the \(dt/t\)-length of \([1, 5)\), which is \(\ln 5 = 1.609\). The circle has length \(\ln 2 = 0.693\), so the wrapped function has average value \(1.609/0.693 = 2.32\): between the 2 and the 3 found there.</p>
+
+<div class="practice" id="prS3">
+  <h3>Practice 3 · the slot at m = 0 <small>step 4</small></h3>
+  <p>Take \(\gamma =\) <b data-v="g"></b>, and let \(\phi(t) = 1\) for \(1 \le t \lt T\) and 0 elsewhere, with \(T =\) <b data-v="T"></b>.</p>
+  <ol>
+    <li>The value in slot 0, \(M(\phi)(0) = \displaystyle\int_{0}^{\infty}\phi\,\frac{dt}{t}\): <span class="ans" data-k="m0"></span></li>
+    <li>The length of the circle, \(\ln\gamma\): <span class="ans" data-k="len"></span></li>
+    <li>The average value of the wrapped function \(\Phi_{\gamma}(\phi)\) around the circle: <span class="ans" data-k="avg"></span></li>
+  </ol>
+</div>
+
+<p>The last lab tests step 3 numerically, for a smooth bump in place of the block functions used above.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.4 <small>the transform of ϕ(t) − ϕ(γt) is zero at every s = 2πim / ln γ</small></div>
   <div class="ctl">
     <label>Circle size γ <input type="range" id="gm" min="1.3" max="4" step="0.01" value="2"><output id="gmv"></output></label>
     <label>Bump width <input type="range" id="ww" min="0.1" max="1" step="0.01" value="0.35"><output id="wwv"></output></label>
@@ -21,7 +128,7 @@
 
 <div class="box">
   <h3>In Lean</h3>
-  <p>The statement of Lab @@n@@.1 is proved in full (no <code>sorry</code>) against Mathlib:</p>
+  <p>The statement of Lab @@n@@.4 is proved in full (no <code>sorry</code>) against Mathlib:</p>
 <pre>theorem mellin_sub_scaled_eq_zero {γ : ℝ} (hγ : 1 &lt; γ) {φ : ℝ → ℂ} (m : ℤ)
     (hφ : MellinConvergent φ (2 * π * Complex.I * m / Real.log γ)) :
     mellin (fun t =&gt; φ t - φ (γ * t)) (2 * π * Complex.I * m / Real.log γ) = 0</pre>
@@ -30,8 +137,11 @@
 <div class="try">
   <h3>Things to try</h3>
   <ul>
-    <li>In Lab @@n@@.1, sweep \(\gamma\). The dots move and the zeros of the orange curve move with them: they come from the factor \(1 - \gamma^{-s}\), not from the bump.</li>
-    <li>Narrow the bump. Its transform (blue) spreads out to larger heights, and the orange curve spreads with it, but its zeros stay on the dots.</li>
+    <li>In Lab @@n@@.1, set the bump width to its largest value. The orange curve hardly dips between the copies: a function much wider than one turn wraps to nearly a constant.</li>
+    <li>In Lab @@n@@.2, step \(K\) from 0 to 5 and watch where the two leftover bumps are each time.</li>
+    <li>In Lab @@n@@.3, set \(\gamma = 2\) and read off the first dot after 0. Compare with the spacing 9.06 computed in step 3.</li>
+    <li>In Lab @@n@@.4, sweep \(\gamma\). The dots move and the zeros of the orange curve move with them: they come from the factor \(1 - \gamma^{-s}\), not from the bump.</li>
+    <li>In the same lab, narrow the bump. Its transform (blue) spreads out to larger heights, and the orange curve spreads with it, but its zeros stay on the dots.</li>
   </ul>
 </div>
 
@@ -52,9 +162,9 @@
   <li data-a="1"><p>Polynomials "modulo multiples of \(x - 3\)" are determined by one number, the value at 3. What is the corresponding statement in this chapter?</p>
     <ul><li>Transforms modulo multiples of \(1 - \gamma^{-s}\) are determined by their values at its zeros</li><li>Transforms are determined by their value at \(s = 3\)</li><li>Transforms modulo \(1 - \gamma^{-s}\) are all equal</li></ul>
     <p class="why">Adding a multiple of a function cannot change the value where that function is zero, and can change it anywhere else. One slot per zero of \(1 - \gamma^{-s}\).</p></li>
-  <li data-a="3"><p>Why is the orange curve in the lab zero at every dot, whatever bump you choose?</p>
+  <li data-a="3"><p>Why is the orange curve in Lab @@n@@.4 zero at every dot, whatever bump you choose?</p>
     <ul><li>Because the bump is symmetric</li><li>It is a numerical coincidence</li><li>Because it is the transform of \(\phi(t) - \phi(\gamma t)\), which is \((1 - \gamma^{-s}) \cdot M(\phi)(s)\), and the first factor vanishes there</li></ul>
-    <p class="why">The zeros belong to the operation "subtract the rescaling", not to the function it is applied to. The same thing happens with \(\zeta\) in the next chapter.</p></li>
+    <p class="why">The zeros belong to the operation "subtract the rescaling", not to the function it is applied to: Lab @@n@@.3 draws that factor by itself. The same thing happens with \(\zeta\) in the next chapter.</p></li>
 </ol>
 
 <script>
@@ -84,6 +194,72 @@
     L.plot('p1', { x: [0, 40], y: [0, yt[yt.length - 1]], xt: [0, 10, 20, 30, 40], yt: yt, xl: 'height y', xn: 'y', dp: 4, h: 240, marks: marks,
       series: [{ n: 'bump', c: 'var(--s1)', pts: a }, { n: 'difference', c: 'var(--s2)', pts: d }] });
     document.getElementById('r1').innerHTML = '<span>slot spacing 2π / ln γ = <b>' + (2 * Math.PI / lg).toFixed(2) + '</b></span><span>largest value of the orange curve at a dot: <b>' + worst.toExponential(1) + '</b></span>';
+  });
+
+  // ---- the step-by-step labs
+  var TAU = 2 * Math.PI;
+  function f2(v) { return v.toFixed(2); }
+  function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  function powers(lg, lo, hi) { var o = [], k; for (k = Math.ceil(Math.log(lo) / lg); k * lg <= Math.log(hi); k++) o.push({ x: Math.exp(k * lg), t: k === 0 ? '1' : k === 1 ? 'γ' : k === 2 ? 'γ²' : '' }); return o; }
+  // step 1: wrapping
+  L.bind({ g1: f2, c1: function (v) { return 't = ' + Math.exp(v).toFixed(2); }, w1: f2 }, function (v) {
+    var lg = Math.log(v.g1), c = v.c1, w = v.w1;
+    function phi(u) { return bump((u - c) / w); }
+    function wrap(u) { var s = 0, k, k0 = Math.floor((c - w - u) / lg), k1 = Math.ceil((c + w - u) / lg); for (k = k0; k <= k1; k++) s += phi(u + k * lg); return s; }
+    var W = L.sample(0.1, 30, 900, true, function (t) { return wrap(Math.log(t)); }), top = 1, lo = Infinity;
+    W.forEach(function (q) { top = Math.max(top, q[1]); lo = Math.min(lo, q[1]); });
+    var yt = L.ticks(0, top * 1.1, 4, true);
+    L.plot('pA', { x: [0.1, 30], y: [0, yt[yt.length - 1]], log: true, xt: [0.1, 1, 10], yt: yt, xl: 't (log scale)', xn: 't', dp: 3, h: 260, vlines: powers(lg, 0.1, 30),
+      series: [{ n: 'Φ(ϕ)(t)', c: 'var(--s2)', pts: W }, { n: 'ϕ(t)', c: 'var(--s1)', pts: L.sample(0.1, 30, 900, true, function (t) { return phi(Math.log(t)); }) }] });
+    put('rA', ['the bump is <b>' + m(2 * w / lg, 2) + '</b> turns wide', 'Φ(ϕ) at t = 1: <b>' + m(wrap(0), 3) + '</b>', 'at t = γ: <b>' + m(wrap(lg), 3) + '</b>', 'at t = γ²: <b>' + m(wrap(2 * lg), 3) + '</b>', 'smallest and largest value of Φ(ϕ): <b>' + m(lo, 3) + '</b> and <b>' + m(top, 3) + '</b>']);
+  });
+  // step 2: telescoping
+  L.bind({ K2: null }, function (v) {
+    var lg = Math.LN2, K = v.K2, c = 0.3, w = 0.28, k, lo = Math.pow(2, -7.5), hi = Math.pow(2, 7.5);
+    function d(u) { return bump((u - c) / w) - bump((u + lg - c) / w); }
+    function part(u) { var s = 0; for (k = -K; k <= K; k++) s += d(u + k * lg); return s; }
+    var vl = []; for (k = -7; k <= 7; k++) vl.push({ x: Math.pow(2, k), t: k === 0 ? '1' : k === 1 ? 'γ' : '' });
+    var P = L.sample(lo, hi, 1400, true, function (t) { return part(Math.log(t)); }), mid = 0;
+    P.forEach(function (q) { var u = Math.log(q[0]); if (u > c - (K - 0.5) * lg && u < c + (K - 0.5) * lg) mid = Math.max(mid, Math.abs(q[1])); });
+    L.plot('pB', { x: [lo, hi], y: [-1.2, 1.2], log: true, xt: [0.01, 0.1, 1, 10, 100], yt: [-1, 0, 1], xl: 't (log scale)', xn: 't', dp: 3, h: 240, vlines: vl, refs: [{ y: 0, t: '' }],
+      series: [{ n: 'd(t)', c: 'var(--muted)', pts: L.sample(lo, hi, 1400, true, function (t) { return d(Math.log(t)); }) }, { n: 'sum, k from −' + K + ' to ' + K, c: 'var(--s2)', pts: P }] });
+    put('rB', ['terms added: <b>' + (2 * K + 1) + '</b>', 'bump up left at t ≈ <b>' + m(Math.exp(c + K * lg), 2) + '</b>', 'bump down left at t ≈ <b>' + m(Math.exp(c - (K + 1) * lg), 3) + '</b>',
+      K ? 'largest size of the sum between them: <b>' + mid.toExponential(1).replace('-', '−') + '</b>' : 'nothing has cancelled yet']);
+  });
+  // step 3: the factor alone
+  L.bind({ g3: f2 }, function (v) {
+    var lg = Math.log(v.g3), marks = [], k;
+    for (k = 0; TAU * k / lg <= 40; k++) marks.push({ x: TAU * k / lg, y: 0 });
+    L.plot('pC', { x: [0, 40], y: [0, 2.2], xt: [0, 10, 20, 30, 40], yt: [0, 1, 2], xl: 'height y', xn: 'y', dp: 4, xdp: 2, h: 220, marks: marks,
+      series: [{ n: '|1 − γ^(−iy)|', c: 'var(--s2)', pts: L.sample(0, 40, 800, false, function (y) { return Math.hypot(1 - Math.cos(y * lg), Math.sin(y * lg)); }) }] });
+    put('rC', ['ln γ = <b>' + m(lg, 3) + '</b>', 'spacing of the dots 2π / ln γ = <b>' + m(TAU / lg, 2) + '</b>', 'dots between 0 and 40: <b>' + marks.length + '</b>']);
+  });
+  // ---- practice
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  Practice.add('prS1', function () {
+    var g = pick([2, 3]), B = pick([5, 10, 20, 30]), t = pick(g === 2 ? [1.2, 1.5, 1.7] : [1.2, 1.5, 2, 2.5]), list = [], x;
+    for (x = t; x < B; x *= g) list.push(+x.toPrecision(6));
+    var below = +(t / g).toPrecision(4), above = +(list[list.length - 1] * g).toPrecision(6);
+    return { v: { g: g, B: B, t: t }, a: { top: list[list.length - 1], cnt: list.length }, tol: { top: 0.005, cnt: 0 },
+      hint: 'Start from t and keep multiplying by γ until the next one would be ' + B + ' or more. Dividing t by γ gives a number below 1, so nothing smaller than t counts.',
+      sol: 'The numbers are …, ' + below + ', ' + list.join(', ') + ', ' + above + ', … Of these, ' + list.join(', ') + (list.length === 1 ? ' lies' : ' lie') + ' in [1, ' + B + '); ' + below + ' is below 1 and ' + above + ' is not below ' + B + '. The largest is <b>' + list[list.length - 1] + '</b> and there ' + (list.length === 1 ? 'is' : 'are') + ' <b>' + list.length + '</b>.',
+      after: 'The interval from 1 to ' + B + ' is ln ' + B + ' / ln ' + g + ' = ' + m(Math.log(B) / Math.log(g), 2) + ' turns long, so every point of the circle is covered either ' + Math.floor(Math.log(B) / Math.log(g) + 1e-9) + ' or ' + (Math.floor(Math.log(B) / Math.log(g) + 1e-9) + 1) + ' times.' };
+  });
+  Practice.add('prS2', function () {
+    var g = pick([2, 3, 4, 5, 10]), mm = pick([1, 2, 3]), lg = Math.log(g), sp = TAU / lg;
+    return { v: { g: g, m: mm }, a: { sp: sp, ym: mm * sp, mid: 2 }, tol: { sp: 0.01, ym: 0.02, mid: 0.005 },
+      hint: 'ln ' + g + ' = ' + m(lg, 4) + ' and 2π = 6.2832. The zeros are at whole multiples of the spacing. Halfway between two zeros, γ<sup>−iy</sup> has gone half a turn from 1.',
+      sol: 'The spacing is 6.2832 / ' + m(lg, 4) + ' = <b>' + m(sp, 3) + '</b>. The zero with m = ' + mm + ' is at ' + mm + ' · ' + m(sp, 3) + ' = <b>' + m(mm * sp, 3) + '</b>. Halfway between two zeros γ<sup>−iy</sup> = −1, so the factor is 1 − (−1) = <b>2</b>.',
+      after: 'For this γ the slots of step 4 are the values of a transform at s = 0, ±' + m(sp, 2) + 'i, ±' + m(2 * sp, 2) + 'i, …' };
+  });
+  Practice.add('prS3', function () {
+    var g = pick([2, 3]), T = pick(g === 2 ? [4, 8, 6, 10] : [9, 27, 6, 15]), lg = Math.log(g), turns = Math.log(T) / lg, whole = Math.abs(turns - Math.round(turns)) < 1e-9;
+    return { v: { g: g, T: T }, a: { m0: Math.log(T), len: lg, avg: turns }, tol: 0.005,
+      hint: 'The dt/t-length of a stretch from a to b is ln(b/a) (chapter @@ch:mellin@@, step 1). The average of a function around the circle is its integral once around, divided by the length of the circle, and step 4 says that integral equals the value in slot 0.',
+      sol: 'Slot 0 holds the dt/t-length of [1, ' + T + '): ln ' + T + ' = <b>' + m(Math.log(T)) + '</b>. The circle has length ln ' + g + ' = <b>' + m(lg) + '</b>. The average is ' + m(Math.log(T)) + ' / ' + m(lg) + ' = <b>' + m(turns) + '</b>.',
+      after: whole ? 'Here ' + T + ' is a power of ' + g + ', so the interval is exactly ' + Math.round(turns) + ' turns long and the wrapped function equals ' + Math.round(turns) + ' at every point, not only on average.'
+        : 'The interval is ' + m(turns, 2) + ' turns long, so the wrapped function takes the values ' + Math.floor(turns) + ' and ' + (Math.floor(turns) + 1) + ', and ' + m(turns, 2) + ' is their average around the circle.' };
   });
 
 })();
