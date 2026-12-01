@@ -2,18 +2,125 @@
 <p class="lede">This chapter states the formula that the paper arrives at, in the case of the Riemann zeta function, and compares it with the classical explicit formula. The two differ in one place: which zeros are summed over.</p>
 <p class="note">Based on §1.4 of the paper (page 28), read in full, specialized by me to \(\zeta\) and to test functions that are zero for \(t \le 1\). The comparison with the classical formula, and the numerical check, are mine.</p>
 
-<h2>The classical explicit formula</h2>
-<p>Let \(\varphi\) be a smooth function that is zero outside an interval \([A, B]\) with \(A \gt 1\). The following identity is a theorem, proved by the methods of Riemann and Weil:</p>
-<p class="note">$$\sum_{n} \frac{\Lambda(n)\,\varphi(n)}{\sqrt{n}} \;+\; \int_{1}^{\infty} \varphi(t)\,\frac{t^{1/2}}{t^{2}-1}\,dt$$ $$=\; M(\varphi)\!\left(\tfrac12\right) \;+\; M(\varphi)\!\left(-\tfrac12\right) \;-\; \sum_{\rho} M(\varphi)\!\left(\rho-\tfrac12\right)$$</p>
+<p>The formula has two sides. The left side is made from primes, the right side from zeros. The chapter builds each piece separately, with numbers, before putting them together. Steps 1 to 6 are the classical formula, step 7 is the paper's, and step 8 compares them.</p>
+
+<h2>Step 1. The one thing you choose: a test function</h2>
+<p>Everything in the formula is computed from one function \(\varphi\) that you pick. As in chapter @@ch:m1-trace-two-ways@@ it is a test function: a smooth bump on the positive numbers, zero outside some interval \([A, B]\). In this chapter the interval lies to the right of 1, so \(A \gt 1\).</p>
+<p>The formula is an identity that holds for every such \(\varphi\). Think of \(\varphi\) as a window. Slide it and both sides change, but they stay equal.</p>
+<p>One tool from chapter @@ch:mellin@@ is used throughout, the Mellin transform:</p>
+<p class="note">$$M(\varphi)(s) \;=\; \int_{0}^{\infty} \varphi(t)\,t^{s}\,\frac{dt}{t}$$ In words: multiply \(\varphi(t)\) by the power \(t^{s}\), and add up over all \(t\), measuring length by \(dt/t\). Each choice of \(s\) gives one number.</p>
+
+<h2>Step 2. The prime side: weigh each prime power</h2>
+<p>The main term on the left is a sum over whole numbers \(n\):</p>
+<p class="note">$$\sum_{n} \frac{\Lambda(n)\,\varphi(n)}{\sqrt{n}}$$</p>
+<p>Read it as a recipe with three factors for each \(n\).</p>
+<ul>
+  <li>\(\Lambda(n)\) is the von Mangoldt weight of chapter @@ch:primes@@. It is \(\ln p\) when \(n\) is a power of a prime \(p\) (so \(\Lambda(8) = \ln 2\), because \(8 = 2^{3}\)), and 0 for every other \(n\) (so \(\Lambda(6) = 0\)). This factor makes the sum see only primes and their powers.</li>
+  <li>\(\varphi(n)\) is the window. Only the \(n\) inside \([A, B]\) count.</li>
+  <li>\(1/\sqrt{n}\) is a fixed damping. It is the same \(\tfrac12\) as in the \(\sqrt{x}\) of chapter @@ch:theta-sums@@.</li>
+</ul>
+<p>Here are the weights for the first few \(n\):</p>
+<div class="tw"><table class="sym num">
+<thead><tr><th>\(n\)</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+<tbody>
+<tr><td>\(\Lambda(n)\)</td><td>\(\ln 2\)</td><td>\(\ln 3\)</td><td>\(\ln 2\)</td><td>\(\ln 5\)</td><td>0</td><td>\(\ln 7\)</td><td>\(\ln 2\)</td><td>\(\ln 3\)</td><td>0</td></tr>
+<tr><td>value</td><td>0.6931</td><td>1.0986</td><td>0.6931</td><td>1.6094</td><td>0</td><td>1.9459</td><td>0.6931</td><td>1.0986</td><td>0</td></tr>
+</tbody></table></div>
+<h3>A worked example</h3>
+<p>To see the arithmetic, pretend for a moment that \(\varphi\) is 1 on the interval \([3, 8]\) and 0 elsewhere. (That is not smooth, so it is not an allowed test function, but it makes the sum easy.) The whole numbers in the window are 3, 4, 5, 6, 7 and 8. The number 6 has weight 0. The other five give</p>
+<div class="tw"><table class="sym num">
+<thead><tr><th>\(n\)</th><th>\(\Lambda(n)\)</th><th>\(\sqrt{n}\)</th><th>\(\Lambda(n)/\sqrt{n}\)</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>1.0986</td><td>1.7321</td><td>0.6343</td></tr>
+<tr><td>4</td><td>0.6931</td><td>2.0000</td><td>0.3466</td></tr>
+<tr><td>5</td><td>1.6094</td><td>2.2361</td><td>0.7198</td></tr>
+<tr><td>7</td><td>1.9459</td><td>2.6458</td><td>0.7355</td></tr>
+<tr><td>8</td><td>0.6931</td><td>2.8284</td><td>0.2451</td></tr>
+</tbody></table></div>
+<p>The prime side for this window is \(0.6343 + 0.3466 + 0.7198 + 0.7355 + 0.2451 = 2.6812\). The next lab does the same with a smooth bump, where each term also carries the height \(\varphi(n)\) of the bump at \(n\).</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>the prime side, one term for each prime power under the bump</small></div>
+  <div class="ctl">
+    <label>Center of φ <input type="range" id="c1" min="0.8" max="3.5" step="0.01" value="1.5"><output id="c1v"></output></label>
+    <label>Width of φ <input type="range" id="w1" min="0.3" max="1" step="0.01" value="0.5"><output id="w1v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>the bump φ(t)</span><span>● its height at each prime power</span></div>
+  <div class="tw"><div class="plot" id="pA"><svg role="img" aria-label="A bump on a logarithmic axis with a dot at each prime power under it"></svg><div class="tip" hidden></div></div></div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>the term Λ(n) φ(n) / √n for each prime power n</span></div>
+  <div class="tw"><div class="plot" id="pA2"><svg role="img" aria-label="One spike for each prime power, with height equal to its term in the prime sum"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rA"></div>
+  <figcaption>Top: the window. Bottom: one spike for each prime power inside it. There is no spike at 6, 10, 12 and the other numbers that are not prime powers. The prime side is the total height of the spikes. Slide the center to the right: more prime powers come in, each damped by \(1/\sqrt{n}\).</figcaption>
+</figure>
+
+<div class="practice" id="prL">
+  <h3>Practice 1 · the weights and a prime side</h3>
+  <p>Use the pretend window that is 1 on the whole numbers from <b data-v="lo"></b> to <b data-v="hi"></b> (both included) and 0 elsewhere.</p>
+  <ol>
+    <li>The weight \(\Lambda(n)\) of \(n =\) <b data-v="n"></b> (type 0 if it is not a prime power): <span class="ans" data-k="lam"></span></li>
+    <li>How many of the whole numbers in the window are prime powers? <span class="ans" data-k="cnt"></span></li>
+    <li>The prime side \(\sum \Lambda(n)/\sqrt{n}\) over the window: <span class="ans" data-k="sum"></span></li>
+  </ol>
+</div>
+
+<h2>Step 3. The other term on the left: the real numbers</h2>
+<p>The left side has a second, smaller term:</p>
+<p class="note">$$\int_{1}^{\infty} \varphi(t)\,\frac{t^{1/2}}{t^{2}-1}\,dt$$</p>
+<p>It has the same shape as the prime sum: \(\varphi\) is weighed against something fixed. In the prime sum the fixed thing was a spike at each prime power. Here it is the smooth curve \(t^{1/2}/(t^{2} - 1)\), which is large near \(t = 1\) and falls off like \(t^{-3/2}\). It is the contribution of the real numbers, which play the role of one more “prime” next to 2, 3, 5 and the rest. It comes from the trivial zeros of \(\zeta\).</p>
+<p>The curve blows up at \(t = 1\), which is why \(\varphi\) is required to be zero near 1 (exercise 3). For a window well to the right of 1 this term is small next to the prime sum. The readout of Lab @@n@@.3 shows both.</p>
+
+<h2>Step 4. The right side, first part: two numbers from the pole</h2>
+<p>Now the other side. Its first part is two values of the Mellin transform of \(\varphi\):</p>
+<p class="note">$$M(\varphi)\!\left(\tfrac12\right) \;+\; M(\varphi)\!\left(-\tfrac12\right) \;=\; \int \frac{\varphi(t)}{\sqrt{t}}\,dt \;+\; \int \frac{\varphi(t)}{t^{3/2}}\,dt$$ Putting \(s = \tfrac12\) into the recipe of step 1 gives \(t^{1/2}/t = 1/\sqrt{t}\), and \(s = -\tfrac12\) gives \(t^{-1/2}/t = 1/t^{3/2}\).</p>
+<p>These two terms come from the pole of \(\zeta\) at \(s = 1\). They contain no primes and no zeros: they are plain integrals of the window.</p>
+<p>Compare the first of them with the prime side. The prime side adds \(\Lambda(n)\,\varphi(n)/\sqrt{n}\) over whole numbers. If every \(\Lambda(n)\) were replaced by 1, that would be a sum of \(\varphi(n)/\sqrt{n}\), which is close to the integral \(\int \varphi(t)/\sqrt{t}\,dt\). And the average value of \(\Lambda(n)\) is 1: that is the prime number theorem of chapter @@ch:primes@@. So \(M(\varphi)(\tfrac12)\) is the prime side with the primes smoothed out.</p>
+<p>For the pretend window on \([3, 8]\): \(\int_{3}^{8} t^{-1/2}\,dt = 2\sqrt{8} - 2\sqrt{3} = 5.6569 - 3.4641 = 2.1928\), and \(\int_{3}^{8} t^{-3/2}\,dt = \dfrac{2}{\sqrt{3}} - \dfrac{2}{\sqrt{8}} = 1.1547 - 0.7071 = 0.4476\). Together 2.6404, against a prime side of 2.6812. They are close, and they are not equal. In the true formula, with a smooth window, the difference is what the zeros and the small term of step 3 account for.</p>
+
+<div class="practice" id="prP">
+  <h3>Practice 2 · the two pole terms</h3>
+  <p>Use the pretend window that is 1 for \(t\) from \(A =\) <b data-v="A"></b> to \(B =\) <b data-v="B"></b> and 0 elsewhere.</p>
+  <ol>
+    <li>\(M(\varphi)(\tfrac12) = \displaystyle\int_{A}^{B} \frac{dt}{\sqrt{t}}\): <span class="ans" data-k="m1"></span></li>
+    <li>\(M(\varphi)(-\tfrac12) = \displaystyle\int_{A}^{B} \frac{dt}{t^{3/2}}\): <span class="ans" data-k="m2"></span></li>
+    <li>Their sum: <span class="ans" data-k="sum"></span></li>
+  </ol>
+</div>
+
+<h2>Step 5. The right side, second part: one term for each zero</h2>
+<p>The last ingredient is a sum over the zeros \(\rho\) of \(\zeta\) in the critical strip:</p>
+<p class="note">$$\sum_{\rho} M(\varphi)\!\left(\rho-\tfrac12\right)$$ One term for each zero: the Mellin transform of the window, evaluated at the zero shifted by \(\tfrac12\).</p>
+<p>What does one term look like? Every known zero is on the critical line, \(\rho = \tfrac12 + i\gamma\), where \(\gamma\) is its height (14.13 for the first one). Then \(\rho - \tfrac12 = i\gamma\), and the power in the recipe is \(t^{i\gamma}\). As in chapter @@ch:waves@@, a power with an imaginary exponent is a wave: \(t^{i\gamma} = \cos(\gamma\ln t) + i\sin(\gamma\ln t)\). The zeros come in pairs \(\tfrac12 \pm i\gamma\), and the two terms of a pair add up to something real:</p>
+<p class="note">$$M(\varphi)(i\gamma) + M(\varphi)(-i\gamma) \;=\; 2\int \varphi(t)\,\cos(\gamma\ln t)\,\frac{dt}{t}$$ In words: lay the wave of the zero over the window, multiply, and add up.</p>
+<p>A high zero gives a fast wave. If the window is wide compared with the wave, the crests and troughs under it cancel and the term is tiny. So a wide window hears only the low zeros, and a narrow one hears many.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.2 <small>the term of one zero: its wave laid over the window</small></div>
+  <div class="ctl">
+    <label>Zero number <input type="range" id="k2" min="1" max="30" step="1" value="1"><output id="k2v"></output></label>
+    <label>Width of φ <input type="range" id="w2" min="0.1" max="1" step="0.01" value="0.5"><output id="w2v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--muted)"></i>the wave cos(γ ln t) of this zero</span><span><i style="background:var(--s1)"></i>the window φ(t)</span><span><i style="background:var(--s2)"></i>their product</span></div>
+  <div class="tw"><div class="plot" id="pB"><svg role="img" aria-label="The wave of one zero, the bump, and their product on a logarithmic axis"></svg><div class="tip" hidden></div></div></div>
+  <div class="lg"><span><i style="background:var(--s2)"></i>the term of each of the first 30 zeros (with its conjugate)</span><span>● the chosen zero</span></div>
+  <div class="tw"><div class="plot" id="pB2"><svg role="img" aria-label="The contribution of each of the first thirty zeros"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="rB"></div>
+  <figcaption>Top: the term of the chosen zero is twice the area under the orange curve, counting the parts below the axis as negative. Bottom: that number for each of the first 30 zeros. Raise the zero number and the wave gets faster; widen the window and the terms of the high zeros shrink toward 0.</figcaption>
+</figure>
+
+<h2>Step 6. The classical explicit formula</h2>
+<p>Now put the pieces together. Let \(\varphi\) be a smooth function that is zero outside an interval \([A, B]\) with \(A \gt 1\). The following identity is a theorem, proved by the methods of Riemann and Weil:</p>
+<p class="note">$$\underbrace{\sum_{n} \frac{\Lambda(n)\,\varphi(n)}{\sqrt{n}}}_{\text{step 2: prime powers}} \;+\; \underbrace{\int_{1}^{\infty} \varphi(t)\,\frac{t^{1/2}}{t^{2}-1}\,dt}_{\text{step 3: the real numbers}}$$ $$=\; \underbrace{M(\varphi)\!\left(\tfrac12\right) \;+\; M(\varphi)\!\left(-\tfrac12\right)}_{\text{step 4: the pole}} \;-\; \underbrace{\sum_{\rho} M(\varphi)\!\left(\rho-\tfrac12\right)}_{\text{step 5: the zeros}}$$</p>
 <ul>
   <li><b>Left side, first term.</b> The sum over prime powers of chapter @@ch:circle-per-prime@@.</li>
   <li><b>Left side, second term.</b> The contribution of the real numbers, which play the role of one more "prime". It comes from the trivial zeros of \(\zeta\).</li>
   <li><b>Right side, first two terms.</b> They come from the pole of \(\zeta\) at \(s = 1\).</li>
   <li><b>Right side, the sum.</b> One term for each zero \(\rho\) in the critical strip, <em>every</em> zero, wherever it is. It is the explicit formula of chapter @@ch:waves@@ with a general test function in place of a sharp cutoff.</li>
 </ul>
+<p>Rearranged, it says: primes = smooth main term − zeros. The pole terms are the prime side with the primes smoothed out (step 4), and the waves of the zeros (step 5) supply the correction that puts the spikes back.</p>
+<p>This has the form of the trace formula of chapter @@ch:m1-trace-two-ways@@. There the two sides were “add the eigenvalues” and “add the diagonal”, with one term for each tone on one side and one term for each power of \(\gamma\) on the other. Here the zeros are in the place of the tones, and each prime is in the place of a circle.</p>
 
 <figure class="lab">
-  <div class="title">Lab @@n@@.1 <small>both sides of the explicit formula, computed separately</small></div>
+  <div class="title">Lab @@n@@.3 <small>both sides of the explicit formula, computed separately</small></div>
   <div class="ctl">
     <label>Center of φ <input type="range" id="cc" min="0.5" max="4" step="0.01" value="1.5"><output id="ccv"></output></label>
     <label>Width of φ <input type="range" id="ww" min="0.3" max="1" step="0.01" value="0.5"><output id="wwv"></output></label>
@@ -25,31 +132,59 @@
   <figcaption>The left side is computed from the primes and one integral. The right side is computed from the first 30 zeros of \(\zeta\). Nothing is fitted. With a width of 0.3 or more the two agree to about three decimal places; a narrower \(\varphi\) would need more than 30 zeros.</figcaption>
 </figure>
 
-<h2>Masullo's formula</h2>
+<h2>Step 7. Masullo's formula</h2>
 <p>For the same test functions, the paper's trace formula has the same left side and the same first two terms on the right. The sum over zeros is different:</p>
 <p class="note">$$\dots \;=\; M(\varphi)\!\left(\tfrac12\right) + M(\varphi)\!\left(-\tfrac12\right) \;-\; \sum_{\lvert\operatorname{Re}\rho-\frac12\rvert\lt a} N(\rho)\cdot M(\varphi)\!\left(\rho-\tfrac12\right)$$ The sum is over the zeros with \(\lvert\operatorname{Re}\rho - \tfrac12\rvert \lt a\) only.</p>
+<p>Read the condition under the sum slowly. \(\operatorname{Re}\rho\) is the real part of the zero. The critical line is where the real part is \(\tfrac12\). So \(\lvert\operatorname{Re}\rho - \tfrac12\rvert\) is the distance of the zero from the critical line, and the sum keeps only the zeros closer to the line than \(a\). The factor \(N(\rho)\) is the multiplicity of the zero: a double zero counts twice.</p>
 <p>Here \(a \gt 0\) is the half-width of the strip of chapter @@ch:thin-strip@@, and it can be any positive number. The paper proves the formula for test functions that vanish near \(t = 1\). In the general case (a number field and a character) the left side has one term for each place of the field, and \(\zeta\) is replaced by the L-function.</p>
 <p>The paper also explains where the \(\tfrac12\) in the Riemann Hypothesis enters. The remainder term of chapter @@ch:circle-per-prime@@ is computed with a Fourier transform, which is defined with the additive measure \(dx\), while the norm is defined with the multiplicative measure \(dt/t\). Converting one into the other requires the weight \(t^{2a}\) with \(a = \tfrac12\). In the paper's words, "this forces the 1/2 in the very statement of GRH".</p>
 
-<h2>Comparing the two</h2>
-<p>Subtract Masullo's formula from the classical one. Everything cancels except the zeros outside the strip:</p>
+<figure class="lab">
+  <div class="title">Lab @@n@@.4 <small>which zeros each formula sums over</small></div>
+  <div class="ctl">
+    <label>Half-width a of the strip <input type="range" id="a4" min="0.02" max="0.5" step="0.01" value="0.15"><output id="a4v"></output></label>
+    <label>Real part of a made-up zero <input type="range" id="b4" min="0.5" max="0.98" step="0.01" value="0.8"><output id="b4v"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--accent-soft)"></i>the strip: closer to the critical line than a</span><span>● the first zeros of ζ, all on the line</span><span>○ a made-up zero off the line, and its mirror image</span></div>
+  <div class="tw"><div class="plot"><svg id="svS" viewBox="0 0 640 300" role="img" aria-label="The critical strip with a thin strip of half-width a around the critical line, the known zeros on the line and a hypothetical zero off it"></svg></div></div>
+  <div class="readout" id="rS"></div>
+  <figcaption>The plane of \(s\), with the real part across and the height up. The classical formula sums over every zero between the lines at 0 and 1. Masullo's sums only over the shaded strip. The dots on the critical line are real zeros, and they are inside the strip however thin it is. The open circles are <em>not</em> zeros of \(\zeta\): no zero off the line is known. They show what a zero off the line would do. When they are outside the strip they are in the classical sum and missing from Masullo's.</figcaption>
+</figure>
+
+<div class="practice" id="prS">
+  <h3>Practice 3 · which zeros are in the restricted sum?</h3>
+  <p>Imagine three zeros with real parts <b data-v="b1"></b>, <b data-v="b2"></b> and <b data-v="b3"></b>, and take the strip half-width \(a =\) <b data-v="a"></b>.</p>
+  <ol>
+    <li>The distance of the third one from the critical line: <span class="ans" data-k="d"></span></li>
+    <li>Zeros come in mirror pairs about the critical line. The real part of the mirror image of the third one: <span class="ans" data-k="mir"></span></li>
+    <li>How many of the three are in Masullo's sum? (The condition is “distance less than \(a\)”.) <span class="ans" data-k="cnt"></span></li>
+  </ol>
+</div>
+
+<h2>Step 8. Comparing the two</h2>
+<p>Write the two formulas one above the other. They have the same left side, so their right sides are equal:</p>
+<p class="note">$$M(\varphi)\!\left(\tfrac12\right) + M(\varphi)\!\left(-\tfrac12\right) - \sum_{\text{all } \rho} M(\varphi)\!\left(\rho-\tfrac12\right)$$ $$=\; M(\varphi)\!\left(\tfrac12\right) + M(\varphi)\!\left(-\tfrac12\right) - \sum_{\rho \text{ in the strip}} M(\varphi)\!\left(\rho-\tfrac12\right)$$</p>
+<p>The two pole terms are the same on both sides and cancel. Every zero inside the strip appears in both sums and cancels. What is left is the zeros that only the classical sum contains, the ones outside the strip. Subtract Masullo's formula from the classical one, and everything cancels except those:</p>
 <p class="note">$$\sum_{\lvert\operatorname{Re}\rho-\frac12\rvert\ge a} M(\varphi)\!\left(\rho-\tfrac12\right) \;=\; 0$$ for every allowed \(\varphi\) and every \(a \gt 0\).</p>
 <p>That can hold for every test function only if there are no such zeros (chapter @@ch:reading-off-zeros@@ gives the paper's argument). So Masullo's formula, for all \(a\), is equivalent to the Riemann Hypothesis.</p>
-<p class="note warn">This comparison is mine, not the paper's. Its consequence: the lab above cannot distinguish the two formulas, because every zero it uses is on the critical line and so inside every strip. Whether the paper's formula is true is exactly the question of whether the hypothesis is true. The proof stands or falls on the derivation of the left side inside the completed spaces (chapters @@ch:thin-strip@@ and @@ch:circle-per-prime@@), which must not use the classical formula and which I have not checked.</p>
+<p class="note warn">This comparison is mine, not the paper's. Its consequence: Lab @@n@@.3 cannot distinguish the two formulas, because every zero it uses is on the critical line and so inside every strip. Whether the paper's formula is true is exactly the question of whether the hypothesis is true. The proof stands or falls on the derivation of the left side inside the completed spaces (chapters @@ch:thin-strip@@ and @@ch:circle-per-prime@@), which must not use the classical formula and which I have not checked.</p>
 
 <div class="try">
   <h3>Things to try</h3>
   <ul>
-    <li>Set \(K = 0\) and raise it slowly. The right side starts at the two pole terms and moves to the left side as zeros are added.</li>
+    <li>In Lab @@n@@.1, find a window with exactly one prime power under it. The prime side is then a single term.</li>
+    <li>In Lab @@n@@.2, set the width to 1 and step through the zeros. Only the first few terms are visibly different from 0. Then set the width to 0.1.</li>
+    <li>In Lab @@n@@.3, set \(K = 0\) and raise it slowly. The right side starts at the two pole terms and moves to the left side as zeros are added.</li>
     <li>Set the width to 0.3 and compare the difference with the one at width 1. A narrow \(\varphi\) has a wide transform, so zeros beyond the 30th still matter.</li>
-    <li>Compare the prime sum with the pole terms. They are close: \(M(\varphi)(\tfrac12) = \displaystyle\int \frac{\varphi(t)}{\sqrt{t}}\,dt\) is what the prime sum would be if every \(\Lambda(n)\) were replaced by its average value 1. The zeros account for the difference.</li>
+    <li>In the readout of Lab @@n@@.3, compare the prime sum with the pole terms. They are close: \(M(\varphi)(\tfrac12) = \displaystyle\int \frac{\varphi(t)}{\sqrt{t}}\,dt\) is what the prime sum would be if every \(\Lambda(n)\) were replaced by its average value 1. The zeros account for the difference.</li>
+    <li>In Lab @@n@@.4, slide the made-up zero toward the line until it enters the strip. Then make the strip thinner until it leaves again. However thin the strip, the real zeros stay inside.</li>
   </ul>
 </div>
 
 <div class="ex">
   <h3>Exercises</h3>
   <ol>
-    <li>For a zero on the critical line, \(\rho = \tfrac12 + i\gamma\), and real-valued \(\varphi\), write the combined term of \(\rho\) and its conjugate as a single real integral.<details><summary>Solution</summary><p>\(\displaystyle M(\varphi)(i\gamma) + M(\varphi)(-i\gamma) = 2\int \varphi(t)\cos(\gamma \ln t)\,\frac{dt}{t}\). This is how the lab computes the sum over zeros.</p></details></li>
+    <li>For a zero on the critical line, \(\rho = \tfrac12 + i\gamma\), and real-valued \(\varphi\), write the combined term of \(\rho\) and its conjugate as a single real integral.<details><summary>Solution</summary><p>\(\displaystyle M(\varphi)(i\gamma) + M(\varphi)(-i\gamma) = 2\int \varphi(t)\cos(\gamma \ln t)\,\frac{dt}{t}\). This is how Labs @@n@@.2 and @@n@@.3 compute the sum over zeros.</p></details></li>
     <li>Suppose there were a zero at \(\rho = 0.8 + 100i\). For which \(a\) would it be missing from Masullo's sum?<details><summary>Solution</summary><p>Its distance from the critical line is 0.3, so it is missing whenever \(a \le 0.3\). Its mirror image \(0.2 + 100i\) is missing for the same \(a\).</p></details></li>
     <li>Why does the integral \(\displaystyle\int \varphi(t)\,\frac{t^{1/2}}{t^{2}-1}\,dt\) require \(\varphi\) to vanish near \(t = 1\)?<details><summary>Solution</summary><p>Near \(t = 1\) the denominator is \(t^{2} - 1 \approx 2(t - 1)\), so the integrand behaves like \(\dfrac{\varphi(1)}{2(t-1)}\), and \(\displaystyle\int \frac{dt}{t-1}\) diverges. If \(\varphi\) is zero near 1 the problem does not arise. The paper's formula for general \(\varphi\) uses a principal value.</p></details></li>
   </ol>
@@ -57,13 +192,13 @@
 
 <h2>Check your understanding</h2>
 <ol class="quiz" data-quiz="ch-trace-formula">
-  <li data-a="2"><p>Why can't the lab tell the classical formula and Masullo's formula apart?</p>
+  <li data-a="2"><p>Why can't Lab @@n@@.3 tell the classical formula and Masullo's formula apart?</p>
     <ul><li>It uses too few primes</li><li>Every zero it uses is on the critical line, which lies inside every strip, so both sums are the same</li><li>Its numerical error is too large</li></ul>
     <p class="why">The formulas differ only in zeros at distance \(\ge a\) from the line. No such zero is known, so no computation with known zeros can separate them.</p></li>
   <li data-a="3"><p>Suppose a zero existed at \(0.8 + 100i\). With \(a = 0.1\), what follows?</p>
     <ul><li>Both formulas hold</li><li>The classical formula fails</li><li>The classical formula still holds and includes that zero; Masullo's omits it, so Masullo's would be false</li></ul>
     <p class="why">The classical formula is a theorem regardless. Two true identities with the same left side cannot have different right sides, so the restricted formula for all \(a\) is equivalent to the hypothesis.</p></li>
-  <li data-a="1"><p>In the lab, the prime sum and the pole terms are close to each other. Why?</p>
+  <li data-a="1"><p>In Lab @@n@@.3, the prime sum and the pole terms are close to each other. Why?</p>
     <ul><li>\(M(\varphi)(\tfrac12) = \displaystyle\int \frac{\varphi(t)}{\sqrt{t}}\,dt\) is what the prime sum would be if \(\Lambda(n)\) were replaced by its average value 1</li><li>Coincidence</li><li>Because the zeros contribute nothing</li></ul>
     <p class="why">This is the prime number theorem inside the formula: the pole of \(\zeta\) gives the main term, and the zeros give the fluctuation around it.</p></li>
 </ol>
@@ -89,6 +224,105 @@
     var rhs = poles - zk;
     document.getElementById('r1').innerHTML = '<span>prime powers inside the interval: <b>' + np + '</b></span><span>prime sum <b>' + P.toFixed(4) + '</b> + integral <b>' + Ar.toFixed(4) + '</b> = left side <b>' + lhs.toFixed(4) + '</b></span>' +
       '<span>pole terms <b>' + poles.toFixed(4) + '</b> − sum over ' + K + ' zeros <b>' + zk.toFixed(4) + '</b> = right side <b>' + rhs.toFixed(4) + '</b></span><span>left − right = <b>' + (lhs - rhs).toFixed(4) + '</b></span>';
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var L = Lab;
+  function bump(u) { return Math.abs(u) < 1 ? Math.exp(1 - 1 / (1 - u * u)) : 0; }
+  function m(v, d) { var t = v.toFixed(d == null ? 4 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  function f2(v) { return v.toFixed(2); }
+  function tf(v) { return 't = ' + Math.exp(v).toFixed(2); }
+  // ---- step 2: the prime side, term by term
+  L.bind({ c1: tf, w1: f2 }, function (v) {
+    var c = v.c1, w = Math.min(v.w1, c - 0.02), hi = Math.exp(c + w), xr = [1, Math.max(12, hi * 1.2)], n, marks = [], stems = [], terms = [], P = 0, top = 0;
+    function phi(t) { return bump((Math.log(t) - c) / w); }
+    for (n = 2; n <= Math.min(L.NMAX, Math.floor(hi)); n++) {
+      var b = phi(n); if (!L.lam[n] || b <= 0) continue;
+      var term = L.lam[n] * b / Math.sqrt(n); P += term; top = Math.max(top, term);
+      marks.push({ x: n, y: b }); stems.push([n, 0], [n, term], [n, NaN]); terms.push([n, term]);
+    }
+    var xt = [1, 2, 5, 10, 20, 50, 100].filter(function (x) { return x <= xr[1]; });
+    L.plot('pA', { x: xr, y: [0, 1.1], log: true, xt: xt, yt: [0, 0.5, 1], xl: 't (log scale)', xn: 't', dp: 3, h: 180, marks: marks,
+      series: [{ n: 'φ(t)', c: 'var(--s1)', pts: L.sample(xr[0], xr[1], 700, true, phi) }] });
+    var yt = L.ticks(0, top || 1, 3, true);
+    L.plot('pA2', { x: xr, y: [0, yt[yt.length - 1]], log: true, xt: xt, yt: yt, xl: 'n (log scale)', notip: true, h: 180,
+      series: [{ n: 'term', c: 'var(--s2)', pts: stems.length ? stems : [[1, 0]] }] });
+    var parts = terms.slice(0, 7).map(function (q) { return 'n = ' + q[0] + ': <b>' + m(q[1]) + '</b>'; });
+    if (terms.length > 7) parts.push('… and ' + (terms.length - 7) + ' more');
+    parts.push('prime powers under the bump: <b>' + terms.length + '</b>'); parts.push('prime side, the total: <b>' + m(P) + '</b>');
+    put('rA', parts);
+  });
+  // ---- step 5: the term of one zero
+  L.bind({ k2: null, w2: f2 }, function (v) {
+    var c = 1.5, w = v.w2, n = 2000, h = 2 * w / n, i, j, con = [], stems = [], top = 0, run = 0;
+    function integ(g) { var s = 0, u; for (i = 1; i < n; i++) { u = c - w + i * h; s += bump((u - c) / w) * Math.cos(g * u); } return 2 * s * h; }
+    for (j = 0; j < 30; j++) { con.push(integ(L.ZEROS[j])); top = Math.max(top, Math.abs(con[j])); stems.push([j + 1, 0], [j + 1, con[j]], [j + 1, NaN]); if (j < v.k2) run += con[j]; }
+    var g = L.ZEROS[v.k2 - 1], xr = [Math.exp(c - 1), Math.exp(c + 1)];
+    function phi(t) { return bump((Math.log(t) - c) / w); }
+    L.plot('pB', { x: xr, y: [-1.15, 1.15], log: true, xt: [2, 5, 10], yt: [-1, 0, 1], xl: 't (log scale)', xn: 't', dp: 3, h: 220, refs: [{ y: 0, t: '' }],
+      series: [{ n: 'wave', c: 'var(--muted)', pts: L.sample(xr[0], xr[1], 1400, true, function (t) { return Math.cos(g * Math.log(t)); }) },
+        { n: 'φ(t)', c: 'var(--s1)', pts: L.sample(xr[0], xr[1], 700, true, phi) },
+        { n: 'product', c: 'var(--s2)', pts: L.sample(xr[0], xr[1], 1400, true, function (t) { return phi(t) * Math.cos(g * Math.log(t)); }) }] });
+    top = Math.max(top, 1e-6); var yt = L.ticks(-top, top, 4);
+    L.plot('pB2', { x: [0, 31], y: [-top * 1.15, top * 1.15], xt: [1, 5, 10, 15, 20, 25, 30], yt: yt, yf: function (y) { return +y.toPrecision(2); }, xl: 'zero number', notip: true, h: 200, refs: [{ y: 0, t: '' }],
+      series: [{ n: 'term', c: 'var(--s2)', pts: stems }], marks: [{ x: v.k2, y: con[v.k2 - 1] }] });
+    put('rB', ['zero number ' + v.k2 + ' has height γ = <b>' + g.toFixed(4) + '</b>', 'its term, with its conjugate: <b>' + m(con[v.k2 - 1], 5) + '</b>', 'the terms of zeros 1 to ' + v.k2 + ' added up: <b>' + m(run, 5) + '</b>']);
+  });
+  // ---- step 7: which zeros are summed
+  L.bind({ a4: f2, b4: f2 }, function (v) {
+    var a = v.a4, b = v.b4, h = '', hy = 36;
+    function X(re) { return 120 + re * 400; }
+    function Y(ht) { return 262 - ht * 4.6; }
+    var inside = Math.round(Math.abs(b - 0.5) * 100) < Math.round(a * 100), col = inside ? 'var(--ok)' : 'var(--open)';
+    h += '<rect x="' + X(0.5 - a) + '" y="14" width="' + (2 * a * 400) + '" height="248" style="fill:var(--accent-soft)"/>';
+    h += '<line class="rf" x1="40" x2="620" y1="262" y2="262"/>';
+    h += '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="14" y2="262" style="stroke:var(--muted);stroke-width:1"/><line x1="' + X(1) + '" x2="' + X(1) + '" y1="14" y2="262" style="stroke:var(--muted);stroke-width:1"/>';
+    h += '<line x1="' + X(0.5) + '" x2="' + X(0.5) + '" y1="14" y2="262" style="stroke:var(--accent);stroke-width:1.5"/>';
+    h += '<text class="tk" text-anchor="middle" x="' + X(0) + '" y="280">0</text><text class="tk" text-anchor="middle" x="' + X(0.5) + '" y="280">½</text><text class="tk" text-anchor="middle" x="' + X(1) + '" y="280">1</text>';
+    h += '<text class="tk" text-anchor="end" x="634" y="296">real part of s</text><text class="tk" x="44" y="24">height</text>';
+    L.ZEROS.forEach(function (g) { if (g < 52) h += '<circle cx="' + X(0.5) + '" cy="' + Y(g) + '" r="4" style="fill:var(--fg)"/>'; });
+    [b, 1 - b].forEach(function (re) { h += '<circle cx="' + X(re) + '" cy="' + Y(hy) + '" r="6" style="fill:var(--panel);stroke:' + col + ';stroke-width:2.5"/>'; });
+    h += '<text class="tk" x="' + (X(1) + 10) + '" y="' + (Y(hy) - 6) + '">made up,</text><text class="tk" x="' + (X(1) + 10) + '" y="' + (Y(hy) + 9) + '">not a zero</text>';
+    h += '<text class="tk" text-anchor="end" x="' + (X(0) - 10) + '" y="' + (Y(14.13) + 4) + '">first zero, 14.13</text>';
+    document.getElementById('svS').innerHTML = h;
+    put('rS', ['distance of the made-up zero from the line: <b>' + m(Math.abs(b - 0.5), 2) + '</b>', 'strip half-width a: <b>' + m(a, 2) + '</b>', 'in the classical sum: <b>yes</b>',
+      'in Masullo\'s sum: <b>' + (inside ? 'yes' : 'no') + '</b>', inside ? 'for this a the two formulas would agree about it; a thinner strip would separate them' : 'for this a the two formulas would differ by the terms of this zero and its mirror image']);
+  });
+  // ---- practice
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function lam(n) { var p; for (p = 2; p <= n; p++) if (n % p === 0) { while (n % p === 0) n /= p; return n === 1 ? Math.log(p) : 0; } return 0; }
+  function base(n) { var p; for (p = 2; p <= n; p++) if (n % p === 0) return p; }
+  Practice.add('prL', function () {
+    var I = pick([[2, 5], [3, 8], [4, 9], [2, 9], [5, 11], [6, 13], [7, 11]]), n = pick([4, 6, 8, 9, 10, 12, 15, 16, 25, 27, 32, 49]), k, s = 0, cnt = 0, rows = [];
+    for (k = I[0]; k <= I[1]; k++) if (lam(k)) { cnt++; s += lam(k) / Math.sqrt(k); rows.push('ln ' + base(k) + ' / √' + k + ' = ' + m(lam(k) / Math.sqrt(k))); }
+    return { v: { lo: I[0], hi: I[1], n: n }, a: { lam: lam(n), cnt: cnt, sum: s }, tol: { lam: 0.005, cnt: 0, sum: 0.005 },
+      hint: 'A prime power is a prime multiplied by itself some number of times: 2, 4, 8, 16, … or 3, 9, 27, … or a prime itself. Its weight is the logarithm of the prime, not of the number. Everything else has weight 0.',
+      sol: (lam(n) ? n + ' is a power of ' + base(n) + ', so Λ(' + n + ') = ln ' + base(n) + ' = <b>' + m(lam(n)) + '</b>.' : n + ' has more than one prime factor, so Λ(' + n + ') = <b>0</b>.') + ' From ' + I[0] + ' to ' + I[1] + ' there are <b>' + cnt + '</b> prime powers. Their terms: ' + rows.join('; ') + '. Total <b>' + m(s) + '</b>.',
+      after: 'For comparison, the first pole term for this window, the integral of 1/√t from ' + I[0] + ' to ' + I[1] + ', is ' + m(2 * (Math.sqrt(I[1]) - Math.sqrt(I[0]))) + '. Step 4 explains why the two are of the same size.' };
+  });
+  Practice.add('prP', function () {
+    var I = pick([[4, 9], [4, 16], [9, 16], [9, 25], [4, 25], [16, 25], [4, 36], [9, 36]]), A = I[0], B = I[1], ra = Math.sqrt(A), rb = Math.sqrt(B), k, s = 0;
+    for (k = A; k <= B; k++) s += lam(k) / Math.sqrt(k);
+    var m1 = 2 * (rb - ra), m2 = 2 * (1 / ra - 1 / rb);
+    return { v: { A: A, B: B }, a: { m1: m1, m2: m2, sum: m1 + m2 }, tol: 0.005,
+      hint: 'An antiderivative of 1/√t is 2√t, and an antiderivative of 1/t<sup>3/2</sup> is −2/√t. Both square roots here are whole numbers.',
+      sol: 'The first is 2√' + B + ' − 2√' + A + ' = ' + 2 * rb + ' − ' + 2 * ra + ' = <b>' + m(m1) + '</b>. The second is 2/√' + A + ' − 2/√' + B + ' = ' + m(2 / ra) + ' − ' + m(2 / rb) + ' = <b>' + m(m2) + '</b>. Their sum is <b>' + m(m1 + m2) + '</b>.',
+      after: 'The prime side for the same window, the sum of Λ(n)/√n for n from ' + A + ' to ' + B + ', is ' + m(s) + '. The pole terms are the prime side with the primes smoothed out, so the two are of the same size. They are not equal: this window is not smooth, and the zeros and the term of step 3 have been left out.' };
+  });
+  Practice.add('prS', function () {
+    var pool = [50, 55, 60, 70, 80, 90], b = [], x, A = pick([5, 10, 15, 20, 30]);
+    while (b.length < 3) { x = pick(pool); if (b.indexOf(x) < 0) b.push(x); }
+    if (b[2] === 50) { b[2] = b[0]; b[0] = 50; }
+    var cnt = b.filter(function (q) { return Math.abs(q - 50) < A; }).length, d = Math.abs(b[2] - 50);
+    function s(q) { return (q / 100).toFixed(2); }
+    return { v: { b1: s(b[0]), b2: s(b[1]), b3: s(b[2]), a: s(A) }, a: { d: d / 100, mir: (100 - b[2]) / 100, cnt: cnt }, tol: { d: 0.001, mir: 0.001, cnt: 0 },
+      hint: 'The critical line is at real part 0.50. The distance of a zero from it is its real part minus 0.50, without the sign. The mirror image is at the same distance on the other side. A zero is in the sum when its distance is strictly less than a.',
+      sol: 'The third has distance ' + s(b[2]) + ' − 0.50 = <b>' + s(d) + '</b>, and its mirror image has real part 1 − ' + s(b[2]) + ' = <b>' + s(100 - b[2]) + '</b>. The distances of the three are ' + b.map(function (q) { return s(Math.abs(q - 50)); }).join(', ') + '. Those less than ' + s(A) + ': <b>' + cnt + '</b>.',
+      after: cnt === 3 ? 'With this a all three would be in both sums, and the two formulas could not tell them apart. A smaller a would.' : 'The ' + (3 - cnt) + ' left out would be in the classical sum and missing from Masullo\'s. Two true formulas with the same left side cannot differ like that, which is the point of step 8.' };
   });
 })();
 </script>
