@@ -301,7 +301,7 @@ def main():
             body = re.sub(r"@@QUIZ(\d+)@@", lambda m: held[int(m.group(1))], link_terms(body, glossary))
             page = (HEAD.format(title=name if quiz else f"{num} {name}", fonts=FONTS, up="../", toc=toc("../", slug))
                     + f'<div class="kicker">{html.escape(part.split(" · ")[0])} · {"Quiz" if quiz else "Chapter " + num}{"" if slug in REVIEWED else " " + FLAG}</div>\n'
-                    + '<script src="../assets/lab.js"></script>\n' + body + pager(slug) + TAIL.format(up="../"))
+                    + '<script src="../assets/lab.js"></script>\n<script src="../assets/practice.js"></script>\n' + body + pager(slug) + TAIL.format(up="../"))
             (docs / slug).mkdir(parents=True, exist_ok=True)
             pages[docs / slug / "index.html"] = page
     table = {e["key"]: {k: e[k] for k in ("term", "def", "wiki") if k in e} for e in glossary}

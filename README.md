@@ -42,6 +42,7 @@ https://rlankenau.github.io/rh/ is laid out like a textbook companion: shared ba
 then one chapter per step of each proof, each with interactive labs computed in the browser.
 
 - `site/chapters/<slug>.html` — chapter bodies; add a chapter by writing one and listing it in `PARTS` in `build.py` (Part I fundamentals, Part II Masullo, Part III Alpöge). Chapter numbers are assigned by the build: write `@@n@@` for the chapter's own number and `@@ch:slug@@` for another chapter's. Each chapter ends with a `<div class="ex">` of exercises with solutions in `<details>`; each chapter also has a three-question `<ol class="quiz">` ("Check your understanding": why/what-if questions, not recall), and each part ends with a `quiz-N.html` (`<ol class="quiz">`, see `site/assets/quiz.js`)
+- `site/assets/practice.js` — practice problems with typed answers: a `<div class="practice">` with `data-v` slots and `<span class="ans" data-k="…">` blanks in the chapter, and one `Practice.add(id, generator)` per problem in its script; the generator picks fresh numbers and returns the answers, a hint and the worked solution (see the top of the file, and `continuing-zeta.html` for five examples)
 - `site/assets/lab.js` — shared numerics (primes, ψ, li, ζ, zeros) and the plot/slider helpers
 - `site/assets/site.css` — shared styles
 - `python3 build.py` writes everything to `docs/`, which GitHub Pages serves

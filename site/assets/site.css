@@ -219,3 +219,26 @@ main [id]{scroll-margin-top:1rem}
   .rung{grid-template-columns:1.8rem minmax(0,1fr)}
   .rung .meta{grid-column:2;text-align:left;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:.3rem .8rem}
 }
+
+/* practice problems with typed answers */
+.practice{border:1px solid var(--rule);border-top:3px solid var(--ok);border-radius:6px;background:var(--panel);padding:1rem;display:flex;flex-direction:column;gap:.6rem;max-width:68ch}
+.practice h3{margin:0}
+.practice h3 small{font-weight:400;color:var(--muted);margin-left:.5rem}
+.practice ol{padding-left:1.3rem;display:flex;flex-direction:column;gap:.6rem}
+.practice li{margin:0}
+.practice [data-v]{font-variant-numeric:tabular-nums}
+.practice .ans{white-space:nowrap}
+.practice input{font:inherit;width:7.5rem;max-width:100%;margin-left:.3rem;padding:.15rem .45rem;background:var(--bg);color:var(--fg);border:1px solid var(--rule);border-radius:4px;font-variant-numeric:tabular-nums}
+.practice input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.practice input.ok{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.practice input.no{border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn)}
+.practice .mk{margin-left:.5rem;font-size:.85rem;font-weight:600}
+.practice .mk.ok{color:var(--ok)}
+.practice .mk.no{color:var(--warn)}
+.practice .prow{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.2rem}
+.practice .prow button{font:inherit;font-size:.9rem;color:var(--accent);background:none;border:1px solid var(--rule);border-radius:6px;padding:.25rem .7rem;cursor:pointer}
+.practice .prow button.check{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.practice .prow button:disabled{opacity:.55;cursor:default}
+.practice .prow button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.practice .pstat{color:var(--muted);font-size:.85rem;margin-left:auto}
+.practice .pfb,.practice .psol{margin:0;padding:.5rem .8rem;background:var(--accent-soft);border-radius:4px;font-size:.95rem;max-width:none}
