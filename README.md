@@ -18,9 +18,10 @@ Reader's notes on the two claimed proofs of the generalized Riemann Hypothesis r
 
 | Path | What |
 |---|---|
-| `atlas/alpoge.html`, `atlas/masullo.html` | The two atlases, as HTML fragments (the form the Claude artifact publisher takes). |
+| `atlas/alpoge.html` | The Alpöge atlas, as an HTML fragment (the form the Claude artifact publisher takes). The site wraps it as that part's map page. |
+| `atlas/masullo.html` | Source of the Masullo atlas artifact only. On the site the Masullo map is an ordinary chapter, `site/chapters/masullo.html`; edit that one. |
 | `site/index.html` | Landing page. |
-| `build.py` | Wraps the fragments into standalone pages under `docs/`, which GitHub Pages serves. |
+| `build.py` | Builds the chapters and the Alpöge fragment into pages under `docs/`, which GitHub Pages serves. |
 | `notes/masullo-gaps.md` | Unfinished parts of Masullo's paper found by text scan. |
 | `tools/pdftext.swift` | Extracts text from a PDF with macOS PDFKit. |
 | `tools/gapscan.py` | Produces the gap notes from the extracted text. |

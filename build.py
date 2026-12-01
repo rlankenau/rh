@@ -107,7 +107,9 @@ def tokens(text, num=""):
     """Fill in @@n@@ (this chapter's number) and @@ch:slug@@ (another chapter's number)."""
     text = text.replace("@@n@@", num)
     return re.sub(r"@@ch:([a-z0-9-]+)@@", lambda m: NUM[m.group(1)], text)
-ATLASES = ("alpoge", "masullo")
+# Maps still published as stand-alone artifact fragments. The Masullo map is an ordinary chapter
+# (site/chapters/masullo.html); atlas/masullo.html is kept only as the source of its Claude artifact.
+ATLASES = ("alpoge",)
 
 HEAD = """<!doctype html>
 <html lang="en" data-up="{up}">

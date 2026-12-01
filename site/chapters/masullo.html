@@ -1,0 +1,271 @@
+<h1>Map of the whole proof</h1>
+<p class="lede">On the same day as the Alpöge–Claude Lean release, Ravi Vakil's blog posted a 940-page paper by Alessandro Masullo, “The Music of the Primes”, claiming the Riemann Hypothesis for the Hecke L-functions of every number field. It is a human-written paper, twelve years in the making, released before it was finished. This chapter lays out the whole argument in seven steps and says which of them the release contains.</p>
+<p class="note warn"><b>Nothing here says the proof is correct.</b> This map is based on the introduction (pages 11–33), the statement of the main theorem (pages 519–522), and a text scan of the whole document for unfinished parts. The other 900 pages have not been read.</p>
+
+<div class="box">
+  <h3>On this page</h3>
+  <ul>
+    <li><a href="#claim">What is claimed</a>, and <a href="#steps">the argument in seven steps</a>.</li>
+    <li><a href="#idea">The idea, without the machinery</a>: the strategy, starting from the author's own toy example.</li>
+    <li><a href="#chain">The argument by chapter</a>: the seven steps through the paper, with page numbers.</li>
+    <li><a href="#gaps">What is missing</a>: every unfinished part the scan found.</li>
+    <li><a href="#compare">Two proofs compared</a>, and <a href="#lean">Lean notes</a>.</li>
+  </ul>
+</div>
+
+<h2 id="claim">What is claimed</h2>
+<p>For any number field \(F\) and any unitary Hecke character \(\chi\), every zero of the completed L-function \(L(s, \chi)\) in the critical strip has real part \(\tfrac12\). Taking \(F\) to be the rationals gives the Riemann zeta function and all Dirichlet L-functions, which is the case the Lean proof of Part III covers. General number fields go further.</p>
+
+<h2 id="steps">The argument in seven steps</h2>
+<p>Each step names the chapters of the paper that contain it and the chapter of this site that works through it.</p>
+<div class="ladder">
+  <div class="rung"><div class="n">1</div><div><b>Tate's thesis as a stage</b><span class="d">L-functions come from averaging functions on the adeles. Set up the spaces of those averages, the θ-functions.</span></div><div class="meta"><span class="chip ok">written out</span><span>paper ch. 2, 3, 5, 6</span><span>here: <a href="../theta-sums/">chapter @@ch:theta-sums@@</a></span></div></div>
+  <div class="rung"><div class="n">2</div><div><b>A space whose points are the zeros</b><span class="d">Divide all test functions by the θ-functions. What is left is a space with one slot for each zero of \(L\).</span></div><div class="meta"><span class="chip ok">written out</span><span>paper ch. 5 to 7</span><span>here: <a href="../circle-slots/">chapters @@ch:circle-slots@@</a>, <a href="../m2-one-slot-per-zero/">@@ch:m2-one-slot-per-zero@@</a></span></div></div>
+  <div class="rung"><div class="n">3</div><div><b>Listen only to a thin strip</b><span class="d">Complete everything in a new norm, chosen so that only zeros within distance \(a\) of the critical line survive. This gives the spectral side.</span></div><div class="meta"><span class="chip ok">written out</span><span>paper ch. 9, 10</span><span>here: <a href="../thin-strip/">chapter @@ch:thin-strip@@</a></span></div></div>
+  <div class="rung"><div class="n">4</div><div><b>Cut the kernel into one piece per prime</b><span class="d">The difference between the convolution kernel and the spectral kernel is split along the primes, using explicit bases.</span></div><div class="meta"><span class="chip ok">written out</span><span>paper ch. 4, 7, 8, 11</span><span>here: <a href="../circle-per-prime/">chapter @@ch:circle-per-prime@@</a></span></div></div>
+  <div class="rung"><div class="n">5</div><div><b>Almost every piece has trace zero</b><span class="d">For each prime outside a finite set \(S\), Poisson summation shows the piece contributes nothing.</span></div><div class="meta"><span class="chip ok">written out</span><span>paper ch. 11</span><span>here: <a href="../m1-trace-two-ways/">chapters @@ch:m1-trace-two-ways@@</a>, <a href="../circle-per-prime/">@@ch:circle-per-prime@@</a></span></div></div>
+  <div class="rung"><div class="n">6</div><div><b>Compute what is left</b><span class="d">The remaining piece is computed with a trace formula of Connes from 1998. The result is the main theorem, a trace formula.</span></div><div class="meta"><span class="chip ok">written out</span><span>paper ch. 12, p. 519</span><span>here: <a href="../trace-formula/">chapter @@ch:trace-formula@@</a></span></div></div>
+  <div class="rung"><div class="n">7</div><div><b>Read off the zeros</b><span class="d">Feed a family of test functions into the trace formula to show the logarithmic derivative of \(L\) has no poles to the right of \(\tfrac12\).</span></div><div class="meta"><span class="chip open">not written</span><span>paper ch. 13 is a stub</span><span>here: <a href="../reading-off-zeros/">chapter @@ch:reading-off-zeros@@</a></span></div></div>
+</div>
+<p class="legend"><span><span class="chip ok">written out</span> a full chapter exists; I have not checked it</span><span><span class="chip warn">flagged</span> present, with an editing note from the author</span><span><span class="chip open">not written</span> placeholder in this release</span></p>
+
+<figure class="fig">
+  <div class="tw"><svg class="dg" viewBox="0 0 640 470" role="img" aria-label="The seven steps of the argument in order, with the last step marked as not written">
+    <defs><marker id="arM" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+    <rect class="b" x="20" y="10" width="290" height="34" rx="3"/><text x="165" y="32" text-anchor="middle">1 · theta functions and zeta integrals</text>
+    <rect class="b" x="20" y="80" width="290" height="34" rx="3"/><text x="165" y="102" text-anchor="middle">2 · quotient space: one slot per zero</text>
+    <rect class="hl" x="20" y="150" width="290" height="34" rx="3"/><text x="165" y="172" text-anchor="middle">3 · thin-strip completion: spectral side</text>
+    <rect class="b" x="330" y="80" width="290" height="34" rx="3"/><text x="475" y="102" text-anchor="middle">4 · split the kernel prime by prime</text>
+    <rect class="b" x="330" y="150" width="290" height="34" rx="3"/><text x="475" y="172" text-anchor="middle">5 · pieces outside S have trace 0</text>
+    <rect class="b" x="330" y="220" width="290" height="34" rx="3"/><text x="475" y="242" text-anchor="middle">6 · the S-piece, by Connes's formula</text>
+    <rect class="hl" x="175" y="300" width="290" height="34" rx="3"/><text x="320" y="322" text-anchor="middle">trace formula, Theorem 12.5.1.1</text>
+    <rect class="miss" x="175" y="370" width="290" height="34" rx="3"/><text x="320" y="392" text-anchor="middle">7 · log-derivative has no poles past ½</text>
+    <rect class="b" x="175" y="430" width="290" height="30" rx="3"/><text x="320" y="450" text-anchor="middle">GRH for Hecke L-functions</text>
+    <line class="ln" x1="165" y1="44" x2="165" y2="77" marker-end="url(#arM)"/><line class="ln" x1="165" y1="114" x2="165" y2="147" marker-end="url(#arM)"/>
+    <line class="ln" x1="310" y1="27" x2="475" y2="27"/><line class="ln" x1="475" y1="27" x2="475" y2="77" marker-end="url(#arM)"/>
+    <line class="ln" x1="475" y1="114" x2="475" y2="147" marker-end="url(#arM)"/><line class="ln" x1="475" y1="184" x2="475" y2="217" marker-end="url(#arM)"/>
+    <line class="ln" x1="165" y1="184" x2="270" y2="297" marker-end="url(#arM)"/><line class="ln" x1="475" y1="254" x2="372" y2="297" marker-end="url(#arM)"/>
+    <line class="ln" x1="320" y1="334" x2="320" y2="367" marker-end="url(#arM)"/><line class="ln" x1="320" y1="404" x2="320" y2="427" marker-end="url(#arM)"/>
+    <text class="mu" x="150" y="250" text-anchor="end">spectral side</text><text class="mu" x="440" y="282">geometric side</text>
+  </svg></div>
+  <figcaption>The left column builds the side that sums over zeros, the right column the side that sums over primes. They meet in the trace formula. The dashed box is the step this release does not contain.</figcaption>
+</figure>
+
+<h2 id="idea">The idea, without the machinery</h2>
+<p>The explicit formula says a sum over zeros equals a sum over primes. Masullo's plan is to realize both sides as the trace of one operator, then change the space the operator acts on until the zeros away from the critical line can no longer be heard.</p>
+
+<h3>A trace computed two ways</h3>
+<p>The trace of a matrix can be computed as the sum of its eigenvalues or as the sum of its diagonal entries. A trace formula is that equality for an operator on an infinite-dimensional space. One side, the spectral side, sums eigenvalues. The other, the geometric side, integrates the operator's kernel along the diagonal.</p>
+<p>Since Weil and Connes the hope has been to find an operator whose eigenvalues are the zeros of an L-function and whose geometric side is a sum over primes. That would make the explicit formula a trace formula. Masullo's paper is in this tradition and builds on Tate's thesis, Connes's 1998 paper, and work of Ralf Meyer.</p>
+
+<h3>The toy example</h3>
+<p>The introduction gives a model of the whole argument on a circle. Take a number \(\gamma \gt 1\) and wrap the positive reals around so that \(t\) and \(\gamma t\) are the same point. Functions on this circle have a basis of pure tones \(t^{2\pi i m/\ln\gamma}\), one for each whole number \(m\).</p>
+<p>Let a test function \(\varphi\) act by convolution. Each tone is an eigenvector, so the trace is the sum of the eigenvalues, which are values of the Mellin transform \(M(\varphi)\). Poisson summation turns that sum into something else:</p>
+<p class="note">$$\sum_{m} M(\varphi)\!\left(\frac{2\pi i m}{\ln\gamma}\right) \;=\; \ln\gamma \cdot \sum_{k} \varphi(\gamma^{k})$$ Both sums run over all integers. Chapter @@ch:m1-trace-two-ways@@ derives this and computes both sides in a lab.</p>
+<figure class="fig">
+  <div class="tw"><svg class="dg" viewBox="0 0 640 150" role="img" aria-label="A test function supported strictly between 1 and gamma misses every power of gamma, so the trace is zero">
+    <line class="ln" x1="30" y1="100" x2="610" y2="100"/>
+    <line class="ln" x1="110" y1="92" x2="110" y2="108"/><line class="ln" x1="250" y1="92" x2="250" y2="108"/><line class="ln" x1="390" y1="92" x2="390" y2="108"/><line class="ln" x1="530" y1="92" x2="530" y2="108"/>
+    <text x="110" y="126" text-anchor="middle">1/γ</text><text x="250" y="126" text-anchor="middle">1</text><text x="390" y="126" text-anchor="middle">γ</text><text x="530" y="126" text-anchor="middle">γ²</text>
+    <path class="ac" d="M270 100 C295 100 300 40 320 40 C340 40 345 100 370 100"/>
+    <text x="320" y="28" text-anchor="middle">test function φ</text>
+    <text class="mu" x="610" y="126" text-anchor="end">t, log scale</text>
+    <text class="mu" x="110" y="80" text-anchor="middle">φ = 0</text><text class="mu" x="250" y="80" text-anchor="middle">φ = 0</text><text class="mu" x="390" y="80" text-anchor="middle">φ = 0</text><text class="mu" x="530" y="80" text-anchor="middle">φ = 0</text>
+  </svg></div>
+  <figcaption>If \(\varphi\) lives strictly between 1 and \(\gamma\) it is zero at every power of \(\gamma\), so the right-hand side vanishes and the trace is 0. In the paper \(\gamma\) becomes the size of a prime, and this is why a prime larger than the reach of \(\varphi\) contributes nothing.</figcaption>
+</figure>
+
+<h3>The real version: one circle per prime</h3>
+<p>In the real setting the space is built from the adeles, and the operator's kernel has a contribution from every prime. The paper constructs a basis, which it calls an orbital Schauder basis, on the piece belonging to each prime. On that piece the calculation is the toy example, with \(\gamma\) replaced by the norm of the prime.</p>
+<p>A test function \(\varphi\) supported between 1 and some bound \(T\) then sees only the finitely many primes of norm below \(T\). Everything else has trace zero. The finite remainder is computed by Connes's method and gives the prime side of the explicit formula. Chapter @@ch:circle-per-prime@@ takes this step.</p>
+
+<h3>The thin strip</h3>
+<p>The new move is on the other side. Previous work used spaces in which every zero of \(L\) contributes an eigenvalue, wherever it lies. Masullo completes the spaces in a norm he calls Hardy–Sobolev, with a parameter \(a\). In that completion only the zeros within distance \(a\) of the critical line still give eigenvalues. Evaluation at a zero further out is no longer a continuous operation, so it drops out of the trace. Chapter @@ch:thin-strip@@ takes this step.</p>
+<figure class="fig">
+  <div class="tw"><svg class="dg" viewBox="0 0 640 210" role="img" aria-label="Only zeros inside a strip of half-width a around the critical line contribute to the spectral side">
+    <rect x="270" y="14" width="100" height="150" style="fill:var(--accent-soft)"/>
+    <line class="ln" x1="200" y1="14" x2="200" y2="164"/><line class="ln" x1="440" y1="14" x2="440" y2="164"/><line class="ac" x1="320" y1="14" x2="320" y2="164"/>
+    <line class="ln" x1="40" y1="164" x2="600" y2="164"/>
+    <text x="200" y="182" text-anchor="middle">0</text><text x="320" y="182" text-anchor="middle">½</text><text x="440" y="182" text-anchor="middle">1</text>
+    <text class="mu" x="270" y="182" text-anchor="middle">½ − a</text><text class="mu" x="370" y="182" text-anchor="middle">½ + a</text>
+    <circle class="dot" cx="320" cy="40" r="4"/><circle class="dot" cx="320" cy="75" r="4"/><circle class="dot" cx="320" cy="98" r="4"/><circle class="dot" cx="320" cy="140" r="4"/>
+    <circle class="b" cx="405" cy="60" r="5"/><circle class="b" cx="235" cy="60" r="5"/>
+    <text x="450" y="56">a zero out here would be</text><text x="450" y="72">silent in this space</text>
+    <text x="190" y="120" text-anchor="end">zeros inside the band</text><text x="190" y="136" text-anchor="end">are counted</text>
+    <text class="mu" x="320" y="202" text-anchor="middle">the prime side of the formula comes out the same for every a</text>
+  </svg></div>
+  <figcaption>The claim that carries the proof: the geometric side can be computed inside the thin-strip space and gives the same answer however small \(a\) is. The spectral side then only ever contains zeros within \(a\) of the line.</figcaption>
+</figure>
+
+<h3>Reading off the zeros</h3>
+<p>The last step uses the test functions \(t^{s}\) on \(t \gt 1\), approximated by allowed ones. With these the prime side becomes the logarithmic derivative of \(L\), and the trace formula expresses it through zeros inside the band alone. A logarithmic derivative has a pole at every zero. So \(L\) has no zeros with real part beyond \(\tfrac12 + a\), and since \(a\) can be as small as you like, none beyond \(\tfrac12\). The functional equation gives the other side. Chapter @@ch:reading-off-zeros@@ takes this step.</p>
+<p>The introduction notes two things about this route. It does not use Weil's positivity criterion, the usual target in this tradition. And it uses known facts about \(L\) as inputs: no zeros on the line \(\operatorname{Re} s = 1\), and growth bounds in vertical strips.</p>
+
+<p class="note"><b>Where a reader should look hardest.</b> Weil's explicit formula has every zero on its spectral side. Masullo's has only those in the band, with the same prime side. Subtract the two and the zeros outside the band must contribute nothing, which is the theorem. So the whole proof rests on the claim that the geometric side really can be computed inside the thin-strip space: steps 4 to 6. That is an observation about the structure of the argument, not a finding that anything is wrong.</p>
+
+<h2 id="chain">The argument by chapter</h2>
+<p>The seven steps, with where each lives in the 940 pages. Page numbers are those printed in the release of 20 November 2026.</p>
+
+<h3>Step 1 · Tate's thesis as a stage <span class="chip ok">written out</span></h3>
+<p>Take a rapidly decaying function \(f\) on the adeles of \(F\) and sum it over the multiplicative orbit of \(F\): \(\Phi(f)(g) = \sum_{\xi} f(\xi g)\). The result is a function on the idele class group \(C_F\), which the paper calls an adelic θ-function. Tate showed in 1950 that the Mellin transform of such a function is an L-function times something entire. The first chapters build these spaces carefully, both globally and “\(S\)-locally”, using only a finite set \(S\) of places.</p>
+<p class="path">Chapter 2, Adelic θ-functions (p. 57) · Chapter 3, Idelic Zeta Functions (p. 117) · Chapter 5, Spaces of adelic θ-functions (p. 221) · Chapter 6, Local-Global structures (p. 287) · Appendices A, C, D</p>
+
+<h3>Step 2 · A space whose points are the zeros <span class="chip ok">written out</span></h3>
+<p>The θ-functions sit inside the space of all rapidly decaying functions on \(C_F\). Under the Mellin transform they become exactly the multiples of \(L(s + \tfrac12, \chi)\). So the quotient, all functions modulo θ-functions, is a space of functions on the zero set of \(L\): one dimension for each zero, counted with multiplicity. The paper calls this the fundamental divisor exact sequence.</p>
+<p class="note">$$\begin{array}{ccccccccc} 0 & \to & \{\theta\text{-functions}\} & \to & \{\text{all test functions}\} & \to & H_F & \to & 0 \\ & & \downarrow & & \downarrow & & \downarrow & & \\ 0 & \to & L(s+\tfrac12,\chi)\cdot\{\text{entire}\} & \to & \{\text{entire}\} & \to & \displaystyle\bigoplus_{\text{zeros } z} \mathbb{C}^{N(z)} & \to & 0 \end{array}$$ The vertical arrows are the Mellin transform, and \(N(z)\) is the multiplicity of the zero \(z\).</p>
+<p>Showing this is exact with the right topologies is what the five “Structure Theorems” are for. It uses the convexity bound and polynomial growth of \(1/L\) along a sequence of horizontal lines.</p>
+<p class="path">§1.2.1 (p. 13) · Chapter 5 Structure Theorems I to III · Chapter 6 Structure Theorems IV, V · Chapter 7, Schauder Bases of Idelic Zeta functions (p. 311)</p>
+
+<h3>Step 3 · Listen only to a thin strip <span class="chip ok">written out</span></h3>
+<p>Fix an interval \(I = [-a, a]\). The Hardy–Sobolev space \(W^{s,2}_{I}\) is the completion of the test functions in a weighted \(L^{2}\) norm, with weight \(\max(\lvert g\rvert^{2a}, \lvert g\rvert^{-2a})\). Complete all three terms of the exact sequence. The quotient is now a Hilbert space spanned by the zeros in the strip \(\tfrac12 + I\), and convolution by a test function \(\varphi\) acts on it with trace</p>
+<p class="note">$$\sum_{\rho\,:\;\operatorname{Re}\rho-\frac12\,\in\, I} N(\rho)\cdot M(\varphi)\!\left(\chi\,\lvert\cdot\rvert^{\rho-\frac12}\right)$$ The sum is over the zeros \(\rho\) in the strip only. That is the spectral side.</p>
+<p>The paper says these spaces were not considered by Connes or Meyer, and that the case \(a = 0\) recovers Connes's 1998 spectral interpretation.</p>
+<p class="path">§1.1.3, §1.2.1, §1.4.8 (pp. 11 to 14, 31) · Chapter 9, Hardy-Sobolev topologies (p. 395) · Chapter 10, Trace formula: Spectral Side (p. 433)</p>
+
+<h3>Step 4 · Cut the kernel into one piece per prime <span class="chip ok">written out</span></h3>
+<p>Convolution by \(\varphi\) has kernel \(\varphi(xy^{-1})\). If \(\varphi\) is supported away from 1 this kernel is zero on the diagonal, so its trace is zero. Define the geometric kernel as \(\varphi(xy^{-1})\) minus the spectral kernel. Its diagonal integral is then minus the spectral side, by definition. The work is to compute that integral a second way.</p>
+<p>The kernel is lifted to the ideles and cut along a filtration indexed by the primes, giving \(k_{\text{geom}} = k_S + \sum_{p} k_p\). Each \(k_p\) acts on an “orbital subquotient” that carries an explicit basis, a copy of the pure tones in the toy example. The paper calls these orbital Schauder bases and says they are its main novelty.</p>
+<p class="path">§1.2.2, §1.2.9, §1.3 (pp. 15 to 27) · Chapter 4, Periodic Schauder Bases (p. 155) · Chapter 8, Periodic Orbits and Fixed Points (p. 381) · Chapter 11, The Shell Structure (p. 475)</p>
+
+<h3>Step 5 · Almost every piece has trace zero <span class="chip ok">written out</span></h3>
+<p>On each orbital piece the trace is a sum over the zeros of a local Euler factor, and Poisson summation rewrites it as a sum of values of \(\varphi\) at powers of the prime's norm, exactly as in the toy example. If the support of \(\varphi\) lies below the norm of the prime, every term is zero. So for a fixed \(\varphi\) only the primes in a finite set \(S\) contribute.</p>
+<p>Carrying the bases from the \(S\)-local spaces to the global ones is where the non-vanishing of \(L\) on the line \(\operatorname{Re} s = 1\) is used.</p>
+<p class="path">§1.2.8, §1.2.9, §1.4.7 (pp. 16 to 19, 30) · Theorem 11.3.2.1 · Chapter 11.3, Orbital Kernels and Orbital Traces (p. 491)</p>
+
+<h3>Step 6 · Compute what is left <span class="chip ok">written out</span></h3>
+<p>The remaining piece \(k_S\) involves only the places in \(S\). Its diagonal integral is computed with a version of the \(S\)-local trace formula from Connes's 1998 paper. The Fourier transform on the \(S\)-adeles turns a factor \(\lvert x\rvert^{a}\) into the change from multiplicative to additive measure only when \(a = \tfrac12\), which the paper presents as the reason \(\tfrac12\) appears in the hypothesis.</p>
+<p>The outcome is the theorem the paper calls its main result. For a test function \(\varphi\) vanishing on the norm-one classes:</p>
+<p class="note">$$\sum_{\text{places } v}\Bigl(\text{local integral at } v \text{ of }\; \varphi(g)\,\frac{\lvert g\rvert^{1/2}}{\lvert 1-g\rvert}\Bigr)$$ $$=\; M(\varphi)\!\left(\lvert\cdot\rvert^{1/2}\right) \;+\; M(\varphi)\!\left(\lvert\cdot\rvert^{-1/2}\right) \;-\; \sum_{c} N(c)\cdot M(\varphi)\!\left(c\,\lvert\cdot\rvert^{-1/2}\right)$$ The last sum is over the zeros \(c\) in the strip.</p>
+<p>The left side is the prime side of Weil's explicit formula. The right side has the two pole terms and the zeros in the strip \(\tfrac12 + I\). Chapter @@ch:trace-formula@@ writes this out for \(\zeta\).</p>
+<p class="path">§1.2.3 (p. 16) · Chapter 12, Trace formula: Geometric Side (p. 497) · Theorem 12.4.1.1 · Theorem 12.5.1.1 (p. 519)</p>
+
+<h3>Step 7 · Read off the zeros <span class="chip open">not written</span></h3>
+<p>The introduction sketches this in two pages. Approximate the functions \(\varphi_z(t) = t^{z}\) for \(t \gt 1\) by allowed test functions. Montel's theorem gives uniform convergence of both sides as holomorphic functions of \(z\). The prime side converges to the logarithmic derivative of the finite L-function. The conclusion is that \(L'/L(s + \tfrac12, \chi)\) is holomorphic for \(\operatorname{Re} s \gt a\), apart from the pole of zeta, for every \(a \gt 0\).</p>
+<p>Chapter 13, which should contain this, consists of two empty section headings, a restatement of the trace formula marked “Correct statement”, and a theorem with no statement at all. See <a href="#gaps">What is missing</a>.</p>
+<p>The restated theorem also contains a multiplicity cap: each zero is counted \(\min(N, [F : \mathbb{Q}])\) times, where \(N\) is its multiplicity. For the rationals that would count every zero once.</p>
+<p class="path">§1.4.2 to §1.4.5 (pp. 28 to 30) · Chapter 13, Zeros of Hecke L-functions (pp. 521 to 522)</p>
+
+<h2 id="gaps">What is missing</h2>
+<p>The author says the mathematics is complete and the writing is not. This section lists what a text scan of all 940 pages found unfinished. It does not assess the parts that are written.</p>
+
+<h3>The step that matters</h3>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Where</th><th>What is there</th></tr></thead>
+  <tbody>
+    <tr><td>§13.1 Recollections on the Explicit Formulas (p. 522)</td><td><span class="chip open">empty</span> Heading only.</td></tr>
+    <tr><td>§13.2 Holomorphic families of test functions (p. 522)</td><td><span class="chip open">empty</span> Heading only. This is the approximation argument of §1.4.2 to §1.4.3.</td></tr>
+    <tr><td>Theorem 13.3.1.1, Trace Formula restated (p. 522)</td><td><span class="chip warn">flagged</span> Footnote: “Correct statement.”</td></tr>
+    <tr><td>Theorem 13.3.1.2, Divisor of L(s, χ) (p. 522)</td><td><span class="chip open">empty</span> No statement. Footnotes: “Insert statement.” and “State and prove the Main Theorems, also explaining how to deduce them by approximation”. It is derived from “Theorem ??”.</td></tr>
+  </tbody>
+</table></div>
+<p>So the release proves a trace formula and stops. The deduction of GRH from it exists only as the sketch in the introduction.</p>
+
+<h3>The introduction</h3>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Where</th><th>What is there</th></tr></thead>
+  <tbody>
+    <tr><td>§1.1.1 Tate's Thesis (p. 11)</td><td><span class="chip open">empty</span></td></tr>
+    <tr><td>§1.2.4 to §1.2.6: poles of S-idelic zeta functions, Sarnak's long horocycles, periodic orbits (p. 16)</td><td><span class="chip open">empty</span> Three headings in a row.</td></tr>
+    <tr><td>§1.3.3 The Shell structure, §1.3.4 Paley-Wiener Levels (p. 27)</td><td><span class="chip warn">flagged</span> Two or three sentences each, footnoted “Finish!”</td></tr>
+    <tr><td>§1.6 How this work was conducted, and why (p. 33)</td><td><span class="chip open">empty</span> Including §1.6.2, “The role of Brian Conrad”.</td></tr>
+    <tr><td>§1.7.1 (p. 33)</td><td><span class="chip warn">flagged</span> Refers to “Caveat ??”.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Elsewhere in the body</h3>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Where</th><th>What is there</th></tr></thead>
+  <tbody>
+    <tr><td>Chapter 12 (p. 514)</td><td><span class="chip warn">flagged</span> Footnote: “Include section.”</td></tr>
+    <tr><td>§14.1.2 Expected Multiplicity Bound (p. 528)</td><td><span class="chip warn">flagged</span> Footnote: “Correct this subsection.” Pages 528 and 533 cite a “Positivity Criterion … Theorem ??” that is not in the document. The introduction says positivity is not used for the main result.</td></tr>
+    <tr><td>Chapter 5 (p. 230, 234)</td><td><span class="chip warn">flagged</span> “Include version with I-exponentially decaying target”; one undefined equation reference.</td></tr>
+    <tr><td>Chapters 2, 4 (pp. 69, 88, 178)</td><td><span class="chip warn">flagged</span> Three undefined references to lemmas and a definition.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Appendices</h3>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Where</th><th>What is there</th></tr></thead>
+  <tbody>
+    <tr><td>Appendix E, Topological stacks (p. 823)</td><td><span class="chip warn">flagged</span> Footnote on the title: “Complete this Appendix, correcting it and shortening it.” Also “Check this definition is correct” (p. 862), “This proof needs correction” (p. 850), and eight undefined references.</td></tr>
+    <tr><td>Appendix B, analytic number theory (pp. 591, 603, 626, 648)</td><td><span class="chip warn">flagged</span> Four reviewer-style queries, including one asking whether a bound is meant to be uniform, and a reference to “Chapter ??”.</td></tr>
+    <tr><td>Appendices C, D (pp. 667 to 809)</td><td><span class="chip warn">flagged</span> About eight queries asking for references, expansions or clarifications.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Totals from the scan</h3>
+<ul>
+  <li>16 undefined cross-references (printed as “??”), most of them in Appendix E.</li>
+  <li>33 footnotes that are editing notes or questions to the author.</li>
+  <li>8 section headings with no text under them, all in Chapter 1 and Chapter 13.</li>
+</ul>
+<p>The scan works on extracted text and matches patterns, so it can miss gaps that are not marked, such as a proof that is present but incomplete. The script is <code>tools/gapscan.py</code> in the <a href="https://github.com/rlankenau/rh">repository</a> and the page-by-page results are in <code>notes/masullo-gaps.md</code>.</p>
+
+<h2 id="compare">Two proofs compared</h2>
+<p>Both appeared on 20 November 2026. They share a conclusion and almost nothing else. The other one has its own <a href="../alpoge/">map</a>.</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th></th><th>Alpöge with Claude</th><th>Masullo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Claim</b></td><td>RH and GRH for Dirichlet L-functions</td><td>GRH for Hecke L-functions of every number field, which includes the Dirichlet case</td></tr>
+    <tr><td><b>Form</b></td><td>Lean 4 source: 175,187 files, about 1 GB, no comments, no paper</td><td>A 940-page paper, no formalization</td></tr>
+    <tr><td><b>Made by</b></td><td>One mathematician working with an AI system over about six weeks</td><td>One mathematician over about twelve years, advised by Brian Conrad</td></tr>
+    <tr><td><b>Tradition</b></td><td>Stepanov's elementary proof for curves over finite fields, carried to number fields</td><td>Tate's thesis, Weil's explicit formulas, Connes's trace formula</td></tr>
+    <tr><td><b>Key device</b></td><td>A chain of about √x theta lifts between unitary groups, standing in for “vanishing to high order”</td><td>A function space that only registers zeros in a thin strip, plus explicit bases that split a kernel prime by prime</td></tr>
+    <tr><td><b>How zeros are excluded</b></td><td>Landau: a one-sided bound on a smoothed prime sum</td><td>The logarithmic derivative of L is shown to have no poles right of ½</td></tr>
+    <tr><td><b>Heavy inputs</b></td><td>Galois representations, base change, about 195 theorems from the literature re-proved in Lean</td><td>Functional analysis of nuclear spaces, non-vanishing on Re s = 1, growth bounds for L</td></tr>
+    <tr><td><b>Function fields</b></td><td>The method descends from the function-field proof</td><td>The author explains why the method does not work for function fields (§1.7.1, §14.2)</td></tr>
+    <tr><td><b>What is checkable today</b></td><td>Everything, by machine, once the kernel replay finishes. Nobody yet understands it.</td><td>The trace formula can be read by experts. The final deduction is not written.</td></tr>
+    <tr><td><b>Status</b></td><td><span class="chip warn">kernel check in progress</span></td><td><span class="chip open">incomplete manuscript</span></td></tr>
+  </tbody>
+</table></div>
+<p>If both were right they would be independent proofs by unrelated methods, and Masullo's would be the more general theorem. Neither has been verified.</p>
+
+<h2 id="lean">Lean notes</h2>
+<p>Small pieces of the argument stated, and where possible proved, in Lean 4 with Mathlib. The aim is to pin down exactly what each step says. It is not an attempt to formalize the paper.</p>
+<p class="note">The files are in the <a href="https://github.com/rlankenau/rh/tree/main/lean/RH">repository</a> under <code>lean/RH/</code>, built against Lean 4.29.0 and Mathlib v4.29.0. A statement followed by <code>sorry</code> has been checked to make sense to Lean but has no proof yet.</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>File</th><th>What it says</th><th>State</th></tr></thead>
+  <tbody>
+    <tr><td><code>Targets.lean</code></td><td>The target for the rationals: <code>DirichletGRH</code>, every zero of a Dirichlet L-function in the open strip has real part ½. Also <code>NoZerosRightOfHalf</code>, what step 7 delivers before reflection; it is the same statement the Alpöge proof calls <code>EveryCharacter</code>.</td><td><span class="chip ok">compiles</span> definitions only</td></tr>
+    <tr><td><code>Toy.lean</code></td><td><code>trace_identity</code>: the toy trace computed two ways, \(\sum_{m} M(\varphi)(2\pi i m/\ln\gamma) = \ln\gamma \cdot \sum_{k} \varphi(\gamma^{k})\).</td><td><span class="chip warn">stated</span> proof is <code>sorry</code></td></tr>
+    <tr><td><code>Toy.lean</code></td><td><code>trace_eq_zero</code>: if \(\varphi\) is supported strictly between 1 and \(\gamma\), the trace is 0.</td><td><span class="chip ok">proved</span> from <code>trace_identity</code></td></tr>
+    <tr><td><code>Slots.lean</code></td><td><code>mellin_sub_scaled_eq_zero</code>: the Mellin transform of \(\varphi(t) - \varphi(\gamma t)\) is zero at every mode \(2\pi i m/\ln\gamma\) of the circle. This is the statement tested in the lab of chapter @@ch:circle-slots@@.</td><td><span class="chip ok">proved</span></td></tr>
+    <tr><td><code>LogDeriv.lean</code></td><td><code>ne_zero_of_logDeriv_analyticAt</code>: if the logarithmic derivative of an analytic function extends analytically across a point, the function is not zero there. This is how step 7 turns “no poles” into “no zeros”.</td><td><span class="chip warn">stated</span> proof is <code>sorry</code></td></tr>
+  </tbody>
+</table></div>
+
+<h3>What Mathlib has and lacks for this paper</h3>
+<ul>
+  <li><b>Has:</b> the Riemann zeta function and Dirichlet L-functions with their functional equations, the statement <code>RiemannHypothesis</code>, the Mellin transform, Fourier analysis and Poisson summation on the real line, adele rings of number fields.</li>
+  <li><b>Lacks, as far as I can tell:</b> Hecke characters with their L-functions for general number fields, Tate's thesis, Schwartz–Bruhat spaces on adeles, nuclear spaces and trace-class operators at the generality the paper needs.</li>
+</ul>
+<p>So the target theorem can be stated today only for the rationals. The toy example and the final complex-analysis step need nothing beyond what Mathlib has.</p>
+
+<h3>Candidates for next</h3>
+<ul>
+  <li>Prove the toy trace identity from Mathlib's Poisson summation.</li>
+  <li>State the Hardy–Sobolev norm on the positive reals and prove that evaluation of the Mellin transform at a point outside the strip is not continuous for it. This is step 3 in miniature.</li>
+  <li>State the trace formula for \(F = \mathbb{Q}\) and the trivial character as a hypothesis, and derive RH from it formally. That would write down the missing Chapter 13 in the simplest case and show exactly what it needs.</li>
+</ul>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Weil's explicit formula and Masullo's trace formula have the same prime side. Subtract one from the other. What statement is left?<details><summary>Solution</summary><p>The prime sides and the two pole terms cancel. What is left is that the sum of \(N(\rho)\cdot M(\varphi)(\rho - \tfrac12)\) over the zeros <em>outside</em> the strip is 0 for every allowed \(\varphi\) and every \(a \gt 0\). Chapter @@ch:trace-formula@@ argues that this can hold only if there are no such zeros.</p></details></li>
+    <li>A test function \(\varphi\) is zero outside the interval \([2, 30]\), and \(F\) is the rationals. Which primes can belong to the finite set \(S\) of step 5?<details><summary>Solution</summary><p>Only primes with a power inside \([2, 30]\), which means the primes up to 29: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. For \(p \ge 31\) every power of \(p\) misses the interval, and the piece belonging to \(p\) has trace 0.</p></details></li>
+    <li>Using the tables under <a href="#gaps">What is missing</a>: for which of the seven steps does this release contain a full chapter, and what is the only source for the rest?<details><summary>Solution</summary><p>Steps 1 to 6 each have chapters, ending in Theorem 12.5.1.1. Step 7 has only the two-page sketch in §1.4.2 to §1.4.5 of the introduction: Chapter 13 is two empty headings, a restated theorem marked for correction, and a theorem with no statement.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-masullo">
+  <li data-a="2"><p>Step 7 is the one this release does not contain. Why does this map still say a reader should look hardest at steps 4 to 6?</p>
+    <ul><li>Because steps 4 to 6 are the longest chapters</li><li>Because the trace formula with only the strip's zeros already implies the hypothesis by a short argument, so everything depends on whether that formula is really derived inside the thin-strip space</li><li>Because step 7 uses no known facts about \(L\)</li></ul>
+    <p class="why">Subtracting Masullo's formula from Weil's leaves “the zeros outside the band contribute nothing”. Step 7 is a short deduction from the formula; the formula itself is where the weight of the proof sits.</p></li>
+  <li data-a="3"><p>The argument is run for one value of \(a\), say \(a = 0.1\). What does it show on its own?</p>
+    <ul><li>The full hypothesis</li><li>Nothing about the zeros</li><li>That no zero has real part beyond \(0.6\); the hypothesis needs the same conclusion for every \(a \gt 0\)</li></ul>
+    <p class="why">For a fixed \(a\) the logarithmic derivative has no poles with real part beyond \(\tfrac12 + a\). Only by letting \(a\) shrink toward 0 does the bound become \(\tfrac12\).</p></li>
+  <li data-a="1"><p>A test function \(\varphi\) reaches up to \(T = 10\). It is replaced by one that reaches up to \(T = 100\). What changes on the geometric side?</p>
+    <ul><li>The finite set \(S\) of contributing primes grows, but it is still finite</li><li>Every prime now contributes</li><li>Nothing: the geometric side does not depend on \(\varphi\)</li></ul>
+    <p class="why">A prime contributes only if one of its powers lies where \(\varphi\) is nonzero. A longer reach admits more primes, never infinitely many.</p></li>
+</ol>
