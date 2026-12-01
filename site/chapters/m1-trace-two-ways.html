@@ -22,6 +22,36 @@
   </ol>
 </div>
 
+<h2>Where the eigenvectors came from</h2>
+<p>The vectors \((1, 1)\) and \((1, -1)\) were handed over above. Here is how to find them for any 2 × 2 matrix. There are two stages: first the eigenvalues, then the vectors.</p>
+<h3>Stage 1. The eigenvalues</h3>
+<p>An eigenvector is a nonzero vector \(v\) with \(Av = \lambda v\) for some number \(\lambda\). Move everything to one side: \((A - \lambda I)\,v = 0\), where \(I\) is the identity matrix, so \(A - \lambda I\) is \(A\) with \(\lambda\) subtracted from both diagonal entries. A matrix sends some nonzero vector to zero exactly when its determinant is 0. For</p>
+<p class="note">$$A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}: \qquad \det(A - \lambda I) \;=\; (a - \lambda)(d - \lambda) - bc \;=\; \lambda^{2} - (a + d)\,\lambda + (ad - bc) \;=\; 0$$</p>
+<p>This is a quadratic equation for \(\lambda\). Its two roots are the eigenvalues.</p>
+<p>For the matrix above, \(a + d = 6\) and \(ad - bc = 9 - 1 = 8\). The equation is \(\lambda^{2} - 6\lambda + 8 = 0\), which factors as \((\lambda - 4)(\lambda - 2) = 0\). So \(\lambda = 4\) or \(\lambda = 2\).</p>
+<h3>Stage 2. The vector for each eigenvalue</h3>
+<p>Put one eigenvalue back into \((A - \lambda I)\,v = 0\) and solve for \(v = (x, y)\).</p>
+<ul>
+  <li>For \(\lambda = 4\): \(A - 4I = \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}\). The first row says \(-x + y = 0\), so \(y = x\). Taking \(x = 1\) gives \((1, 1)\).</li>
+  <li>For \(\lambda = 2\): \(A - 2I = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}\). The first row says \(x + y = 0\), so \(y = -x\). Taking \(x = 1\) gives \((1, -1)\).</li>
+</ul>
+<p>The second row always says the same thing as the first: that is what determinant 0 means. So each eigenvalue gives a whole line of solutions, and any nonzero vector on that line is an eigenvector. \((2, 2)\) would do as well as \((1, 1)\).</p>
+<p class="note"><b>Why the two sums agree.</b> The roots of \(\lambda^{2} - (a + d)\lambda + (ad - bc) = 0\) add up to the coefficient \(a + d\), because \((\lambda - \lambda_1)(\lambda - \lambda_2) = \lambda^{2} - (\lambda_1 + \lambda_2)\lambda + \lambda_1\lambda_2\). And \(a + d\) is the sum of the diagonal. So “sum of the eigenvalues = sum of the diagonal” is built into the equation.</p>
+<p>For the circle, nobody solves a determinant equation, because the table has infinitely many rows. The eigenvectors are guessed and then checked. Step 3 below does the check.</p>
+
+<div class="practice" id="prE">
+  <h3>Practice 2 · find the eigenvalues and eigenvectors</h3>
+  <p>Take the matrix whose first row is <b data-v="a"></b>, <b data-v="b"></b> and whose second row is <b data-v="c"></b>, <b data-v="d"></b>.</p>
+  <ol>
+    <li>The sum of the diagonal, \(a + d\): <span class="ans" data-k="tr"></span></li>
+    <li>The determinant, \(ad - bc\): <span class="ans" data-k="det"></span></li>
+    <li>The larger root of \(\lambda^{2} - (a + d)\lambda + (ad - bc) = 0\): <span class="ans" data-k="l1"></span></li>
+    <li>The smaller root: <span class="ans" data-k="l2"></span></li>
+    <li>The eigenvector for the larger root can be written \((1, y)\). Its \(y\): <span class="ans" data-k="y1"></span></li>
+    <li>The eigenvector for the smaller root can be written \((1, y)\). Its \(y\): <span class="ans" data-k="y2"></span></li>
+  </ol>
+</div>
+
 <h2>Step 1. Wrap the positive numbers into a circle</h2>
 <p>Fix a number \(\gamma \gt 1\), say \(\gamma = 2\). Declare that multiplying by \(\gamma\) brings you back to where you started: \(t\) and \(\gamma t\) count as the same point, for every \(t \gt 0\). So \(5\), \(10\), \(20\), \(2.5\) and \(1.25\) are all one point.</p>
 <p>Every positive number has exactly one copy between 1 and \(\gamma\). So the points are the numbers from 1 to \(\gamma\), with the two ends joined: a circle. Going once around the circle means multiplying by \(\gamma\).</p>
@@ -40,7 +70,7 @@
 </figure>
 
 <div class="practice" id="prW">
-  <h3>Practice 2 · where does a number land on the circle?</h3>
+  <h3>Practice 3 · where does a number land on the circle?</h3>
   <p>Take \(\gamma =\) <b data-v="g"></b> and \(t =\) <b data-v="t"></b>.</p>
   <ol>
     <li>The copy of \(t\) that lies between 1 and \(\gamma\) (multiply or divide by \(\gamma\) until it does): <span class="ans" data-k="rep"></span></li>
@@ -286,6 +316,18 @@ theorem trace_eq_zero … (hs : tsupport φ ⊆ Ioo 1 γ) :
       hint: 'To apply the matrix to a vector, each row gives one entry: (first row) · vector, then (second row) · vector. Apply it to (1, 1) and see what multiple of (1, 1) comes out.',
       sol: 'The diagonal is ' + a + ' + ' + a + ' = <b>' + 2 * a + '</b>. Applied to (1, 1) the matrix gives (' + (a + b) + ', ' + (a + b) + '), so the factor is <b>' + m(a + b, 0) + '</b>. Applied to (1, −1) it gives (' + m(a - b, 0) + ', ' + m(b - a, 0) + '), which is <b>' + m(a - b, 0) + '</b> times (1, −1). Their sum is ' + m(a + b, 0) + ' + ' + m(a - b, 0) + ' = <b>' + 2 * a + '</b>.',
       after: 'The off-diagonal entry ' + String(b).replace('-', '−') + ' moved the two eigenvalues apart, to ' + m(a + b, 0) + ' and ' + m(a - b, 0) + ', but their sum stayed equal to the diagonal sum. That is the whole idea of the chapter.' };
+  });
+  Practice.add('prE', function () {
+    // built backwards from whole-number eigenvalues p > q with eigenvectors (1, u) and (1, u + 1)
+    var p, q, u = pick([1, 2, -2, -3]);
+    do { p = pick([1, 2, 3, 4, 5, 6]); q = pick([-2, -1, 0, 1, 2, 3]); } while (p <= q);
+    var a = p * (u + 1) - q * u, b = q - p, c = u * (u + 1) * (p - q), d = q * (u + 1) - p * u, w = u + 1;
+    function n(v) { return String(v).replace('-', '−'); }
+    function pr(v) { return v < 0 ? '(' + n(v) + ')' : n(v); }
+    return { v: { a: n(a), b: n(b), c: n(c), d: n(d) }, a: { tr: a + d, det: a * d - b * c, l1: p, l2: q, y1: u, y2: w }, tol: 0,
+      hint: 'For the roots, look for two numbers that add up to a + d and multiply to ad − bc, or use the quadratic formula. For a vector, subtract the root from both diagonal entries and read the first row: (a − λ)·1 + b·y = 0.',
+      sol: 'a + d = <b>' + n(a + d) + '</b> and ad − bc = ' + pr(a) + '·' + pr(d) + ' − ' + pr(b) + '·' + pr(c) + ' = <b>' + n(a * d - b * c) + '</b>. The equation λ² − ' + pr(a + d) + 'λ + ' + pr(a * d - b * c) + ' = 0 has roots <b>' + n(p) + '</b> and <b>' + n(q) + '</b> (they add up to ' + n(p + q) + ' and multiply to ' + n(p * q) + '). For λ = ' + n(p) + ' the first row of A − λI gives ' + pr(a - p) + ' + ' + pr(b) + '·y = 0, so y = <b>' + n(u) + '</b>. For λ = ' + n(q) + ' it gives ' + pr(a - q) + ' + ' + pr(b) + '·y = 0, so y = <b>' + n(w) + '</b>.',
+      after: 'Check: the matrix sends (1, ' + n(u) + ') to (' + n(a + b * u) + ', ' + n(c + d * u) + '), which is ' + n(p) + ' times it, and (1, ' + n(w) + ') to (' + n(a + b * w) + ', ' + n(c + d * w) + '), which is ' + n(q) + ' times it. The eigenvalues add up to ' + n(p + q) + ', the diagonal sum.' };
   });
   Practice.add('prW', function () {
     var g = pick([2, 3, 4, 5, 10]), k = pick([-2, -1, 1, 2, 3]), rep = pick([1.2, 1.5, 1.25, 1.6, 1.8]);
