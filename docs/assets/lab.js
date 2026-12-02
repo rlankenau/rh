@@ -161,13 +161,70 @@
     go();
   }
 
-  // A matrix (or, with one column, a column vector) as HTML, for readouts and practice solutions: mx([[3, 1], [1, 3]]).
+  // ---- components ---------------------------------------------------------
+  // Shared building blocks for labs and practice boxes. A chapter script should use these rather than
+  // carry its own copy; add to this list when a second chapter needs the same thing.
+
+  // num(v, d): a number to d decimals (default 2) with a proper minus sign and no "−0.00".
+  function num(v, d) { var t = v.toFixed(d == null ? 2 : d); return (+t === 0 ? t.replace('-', '') : t).replace('-', '−'); }
+  // put(id, parts): fill a .readout with one <span> per part.
+  function put(id, parts) { document.getElementById(id).innerHTML = parts.map(function (t) { return '<span>' + t + '</span>'; }).join(''); }
+  // mx(rows): a matrix (or, with one column, a column vector) as HTML, for readouts and practice
+  // solutions: mx([[3, 1], [1, 3]]). The same markup written by hand is <span class="mx">…</span>.
   function mx(rows) {
     return '<span class="mx" style="--c:' + rows[0].length + '">' + rows.map(function (r) { return r.map(function (v) { return '<span>' + String(v).replace(/^-/, '−') + '</span>'; }).join(''); }).join('') + '</span>';
+  }
+  // plane(W, H, sc): a drawing of the plane for an <svg viewBox="0 0 W H">, origin in the middle, sc pixels
+  // per unit. Returns helpers that each give an SVG string: grid() (grid lines, axes, tick labels),
+  // arrow(x0, y0, x1, y1, color, width, dashed), line(x0, y0, x1, y1, cls) (cls "rf" is the dashed
+  // reference style), poly([[x, y], …], style), and the coordinate maps X(x), Y(y).
+  function plane(W, H, sc) {
+    var cx = W / 2, cy = H / 2, P = {};
+    P.X = function (a) { return cx + a * sc; }; P.Y = function (b) { return cy - b * sc; };
+    P.grid = function () {
+      var h = '', k, nx = Math.floor(cx / sc), ny = Math.floor(cy / sc);
+      for (k = -nx; k <= nx; k++) h += '<line class="gr" x1="' + P.X(k) + '" x2="' + P.X(k) + '" y1="0" y2="' + H + '"/>';
+      for (k = -ny; k <= ny; k++) h += '<line class="gr" x1="0" x2="' + W + '" y1="' + P.Y(k) + '" y2="' + P.Y(k) + '"/>';
+      h += '<line x1="0" x2="' + W + '" y1="' + cy + '" y2="' + cy + '" style="stroke:var(--muted);stroke-width:1"/><line x1="' + cx + '" x2="' + cx + '" y1="0" y2="' + H + '" style="stroke:var(--muted);stroke-width:1"/>';
+      for (k = 1; k <= nx; k++) h += '<text class="tk" text-anchor="middle" x="' + P.X(k) + '" y="' + (cy + 14) + '">' + k + '</text>';
+      for (k = 1; k <= ny; k++) h += '<text class="tk" text-anchor="end" x="' + (cx - 5) + '" y="' + (P.Y(k) + 4) + '">' + k + '</text>';
+      return h;
+    };
+    P.arrow = function (x0, y0, x1, y1, col, wd, dash) {
+      var dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), s = 9, hx = P.X(x1), hy = P.Y(y1), ux, uy, h;
+      h = '<line x1="' + P.X(x0) + '" y1="' + P.Y(y0) + '" x2="' + hx + '" y2="' + hy + '" style="stroke:' + col + ';stroke-width:' + wd + (dash ? ';stroke-dasharray:5 4' : '') + '"/>';
+      if (len * sc < 4) return h + '<circle cx="' + hx + '" cy="' + hy + '" r="3.5" style="fill:' + col + '"/>';
+      ux = dx / len; uy = dy / len;
+      return h + '<path d="M' + hx + ' ' + hy + 'L' + (hx - s * ux + s * 0.5 * uy) + ' ' + (hy + s * uy + s * 0.5 * ux) + 'L' + (hx - s * ux - s * 0.5 * uy) + ' ' + (hy + s * uy - s * 0.5 * ux) + 'z" style="fill:' + col + '"/>';
+    };
+    P.line = function (x0, y0, x1, y1, cls) { return '<line class="' + (cls || 'rf') + '" x1="' + P.X(x0) + '" y1="' + P.Y(y0) + '" x2="' + P.X(x1) + '" y2="' + P.Y(y1) + '"/>'; };
+    P.poly = function (pts, style) { return '<path d="M' + pts.map(function (q) { return P.X(q[0]) + ' ' + P.Y(q[1]); }).join('L') + 'z" style="' + style + '"/>'; };
+    return P;
+  }
+  // play(buttonId, inputId, o): a Play/Pause button that drives a range input.
+  //   o.loop: step the slider by o.step (default 1) every o.every ms (default 50), wrapping at its maximum;
+  //   otherwise sweep once from o.from to o.to in o.ms milliseconds.
+  function play(btnId, inputId, o) {
+    var btn = document.getElementById(btnId), inp = document.getElementById(inputId), timer = null;
+    o = o || {};
+    function fire() { inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    function stop() { clearInterval(timer); timer = null; btn.textContent = '▶ Play'; }
+    btn.addEventListener('click', function () {
+      if (timer) return stop();
+      btn.textContent = '❚❚ Pause';
+      if (o.loop) {
+        var lo = +inp.min, hi = +inp.max, st = o.step || 1;
+        timer = setInterval(function () { var x = +inp.value + st; inp.value = x > hi ? lo : x; fire(); }, o.every || 50);
+        return;
+      }
+      var step = +inp.step || 1, n = Math.round(Math.abs(o.to - o.from) / step), i = 0, every = Math.max(1, Math.round(n / (o.ms / 40)));
+      inp.value = o.from; fire();
+      timer = setInterval(function () { i = Math.min(n, i + every); inp.value = o.from + (o.to - o.from) * i / n; fire(); if (i >= n) stop(); }, o.ms / Math.ceil(n / every));
+    });
   }
 
   var Lab = { ZEROS: ZEROS, NMAX: NMAX, EULER: EULER, LOG2PI: LOG2PI, primes: primes, lam: lam, psiP: psiP,
     psi: psi, primePi: primePi, gz: gz, psiWaves: psiWaves, gzWaves: gzWaves, li: li, zeta: zeta, zetaAbs: zetaAbs,
-    sample: sample, steps: steps, ticks: ticks, fmt: fmt, plot: plot, bind: bind, mx: mx };
+    sample: sample, steps: steps, ticks: ticks, fmt: fmt, plot: plot, bind: bind, num: num, put: put, mx: mx, plane: plane, play: play };
   if (typeof module !== 'undefined' && module.exports) module.exports = Lab; else root.Lab = Lab;
 })(typeof window !== 'undefined' ? window : this);

@@ -263,3 +263,10 @@ main [id]{scroll-margin-top:1rem}
 .mx::before{left:0;border-right:0;border-radius:.45em 0 0 .45em/50% 0 0 50%;border-top-color:transparent;border-bottom-color:transparent}
 .mx::after{right:0;border-left:0;border-radius:0 .45em .45em 0/0 50% 50% 0;border-top-color:transparent;border-bottom-color:transparent}
 .practice .mx{margin:.25em .35em}
+
+/* practice: an equation line, and matrix cells that show the reader's answers as they are typed */
+.practice .eq{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .35rem;font-size:1.05rem}
+.mx [data-show]{min-width:1.6em;text-align:center;font-weight:600;border-bottom:1.5px solid var(--rule)}
+.mx [data-show].q{color:var(--muted);font-weight:400}
+.mx [data-show].ok{color:var(--ok);border-bottom-color:var(--ok)}
+.mx [data-show].no{color:var(--warn);border-bottom-color:var(--warn)}

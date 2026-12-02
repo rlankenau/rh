@@ -8,6 +8,9 @@
 // v fills the data-v slots, a holds the right answer for each data-k blank, tol is how far off an answer may be
 // (one number, or one per blank; 0 means exact). hint, sol and after are HTML: a nudge, the worked solution, and
 // a remark shown once every blank is right.
+// An element with data-show="key" anywhere in the box displays whatever is typed in the blank with that key, so the
+// answers can be laid out as a matrix or an equation: <span class="mx"><span data-show="p1"></span>…</span>. It shows
+// "?" while the blank is empty and takes the blank's right/wrong color after Check.
 (function (root) {
   'use strict';
   function el(name, cls, text) { var e = document.createElement(name); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -28,6 +31,17 @@
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
       return { k: span.getAttribute('data-k'), inp: inp, mark: mark };
     });
+    var shows = Array.prototype.slice.call(box.querySelectorAll('[data-show]'));
+    function mirror() {
+      shows.forEach(function (sp) {
+        var b = null, i; for (i = 0; i < blanks.length; i++) if (blanks[i].k === sp.getAttribute('data-show')) b = blanks[i];
+        if (!b) return;
+        var raw = b.inp.value.trim();
+        sp.textContent = raw ? raw.replace(/^-/, '−') : '?';
+        sp.className = raw ? (b.inp.className === 'ok' ? 'ok' : b.inp.className === 'no' ? 'no' : '') : 'q';
+      });
+    }
+    blanks.forEach(function (b) { b.inp.addEventListener('input', function () { b.inp.className = ''; b.mark.textContent = ''; b.mark.className = 'mk'; mirror(); }); });
     var row = el('div', 'prow'), bCheck = el('button', 'check', 'Check'), bHint = el('button', '', 'Hint'), bSol = el('button', '', 'Show solution'),
       bNew = el('button', '', 'New numbers'), stat = el('span', 'pstat'), fb = el('p', 'pfb'), sol = el('div', 'psol');
     [bCheck, bHint, bSol, bNew].forEach(function (b) { b.type = 'button'; row.appendChild(b); });
@@ -42,7 +56,7 @@
       do { cur = gen(); } while (JSON.stringify(cur.v) === prev && ++tries < 8);
       Array.prototype.forEach.call(box.querySelectorAll('[data-v]'), function (s) { s.textContent = cur.v[s.getAttribute('data-v')]; });
       blanks.forEach(function (b) { b.inp.value = ''; b.inp.className = ''; b.inp.disabled = false; b.mark.textContent = ''; b.mark.className = 'mk'; });
-      done = false; bCheck.disabled = false; say(''); sol.hidden = true; sol.innerHTML = ''; bHint.hidden = !cur.hint; showStat();
+      done = false; bCheck.disabled = false; say(''); sol.hidden = true; sol.innerHTML = ''; bHint.hidden = !cur.hint; showStat(); mirror();
     }
     function check() {
       if (done) return;
@@ -57,6 +71,7 @@
         note = Math.abs(got + want) <= tol && Math.abs(want) > tol ? 'check the sign' : Math.abs(got - want) <= 20 * tol && tol > 1e-6 ? 'close: check the rounding' : got > want ? 'too high' : 'too low';
         b.inp.className = 'no'; b.mark.className = 'mk no'; b.mark.textContent = '✗ ' + note;
       });
+      mirror();
       if (right === blanks.length) {
         done = true; bCheck.disabled = true; blanks.forEach(function (b) { b.inp.disabled = true; });
         if (sol.hidden) { try { localStorage.setItem(key, String(solved() + 1)); } catch (e) {} }
