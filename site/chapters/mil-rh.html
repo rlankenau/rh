@@ -1,0 +1,88 @@
+<h1>Three routes to RH</h1>
+<p class="lede">Alpöge's proof bounds a smoothed prime sum from one side. Masullo's compares the two sides of a trace formula. OpenAI's counts primes the way Stepanov and Bombieri counted points on curves over finite fields. Only the first is both complete and checked; the third is complete in Lean and rests on a theory nobody yet understands.</p>
+<p class="note">Based on Rubinstein's guide to the Alpöge–Claude proof and its 61-page outline, the Lean FRO and Mathlib Initiative statement, Sutherland's verification page, the XenoSpectrum report on Masullo's draft, and Sections 1–2 of OpenAI's paper "The extended Riemann hypothesis for Dedekind zeta functions" (145 pages), which I read closely. The lab computes the paper's inequality (1.5) from its definition.</p>
+
+<h2>Alpöge with Claude</h2>
+<p>Part IV of this site starts this proof, and this is where it is heading. The route has three stages.</p>
+<ol>
+  <li><strong>Reduce RH to one side.</strong> Chapter @@ch:a1-smoothed-error@@ showed the smoothed error \(\mathrm{Gz}\) and Landau's theorem: an upper bound \(s_0\,\mathrm{Gz}(x) \le C x^{\theta}\) alone rules out zeros with real part above \(\theta\). The formalization works with a twisted version of this sum, restricted to primes that stay prime (are <em>inert</em>) in an imaginary quadratic field, and needs the bound only on a sparse sequence of \(x\). Rubinstein's outline proves this reduction (Steps 1–3) and outlines a zero-density estimate (Step 4).</li>
+  <li><strong>Get the bound from three theorems.</strong> Steps 5–10 deduce the one-sided bound from Theorems A, B and C of the Lean development. This deduction is also proved on paper.</li>
+  <li><strong>Prove the three theorems.</strong> This is the chain of theta lifts: lattices of rank two over \(\mathbb Q(\sqrt{-23})\) in the worked examples, lifted step by step. Here the paper stops. In the outline's words, Theorems A, B and C "rest on the formal proof".</li>
+</ol>
+<p>The Lean side is about as solid as a proof can be. The statement is Mathlib's <code>RiemannHypothesis</code>, which experts had vetted before the proof existed. The original development compiled 175,187 modules; the community-condensed version is 806 modules and about 477,000 lines. Lean's kernel, a paranoid kernel, nanoda (in Rust), lean4lean and con-leche (with a formal soundness proof relative to set theory) all accept it, using only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p>Alpöge has suggested that the chain of theta lifts should be viewed as analogous to multiplicity in Stepanov's method. That remark connects this proof to OpenAI's, below.</p>
+
+<h2>Masullo</h2>
+<p>A trace formula in which only zeros near the critical line appear, applied to the logarithmic derivative of Hecke L-functions; the functional equation then pins the real part at \(\tfrac12\). Parts II and III of this site follow it. Ravi Vakil, who released the draft, says no AI was used. The draft is 940 pages and incomplete: Sections 13.1 and 13.2, where the trace formula is turned into the statement about zeros, are headings only. There is no Lean.</p>
+
+<h2>OpenAI: primes counted like points</h2>
+<p>OpenAI's paper proves RH for the Dedekind zeta function of every number field, with \(\zeta\) as the case \(K = \mathbb Q\). Its model is the Stepanov–Bombieri proof of the Riemann Hypothesis for curves over a finite field \(\mathbb F_Q\): build a nonzero function \(f\) that vanishes to order \(r\) at each of the \(N\) rational points, and compare zeros with poles. If the poles have total degree at most \(D\), then $$rN \;\le\; D, \qquad\text{so}\qquad N \le D/r.$$</p>
+<p>Over the integers, "vanishes at \(p\)" becomes "is divisible by \(p\)", and the degree becomes \(\log|n|\) (the product formula). The first trick is Fermat's congruence \(a^p \equiv a \pmod p\). Take the Vandermonde matrix with rows \((1, y, y^2, \dots, y^M)\) for \(M+1\) distinct integers \(y \in [0, H]\). Its determinant \(n\) is nonzero, and it is divisible by every prime \(p \le M\), because the columns for \(y\) and \(y^p\) agree mod \(p\). Changing basis column by column at each prime does better: replacing \(y^{2p}\) by \((y^p - y)^2\), for instance, makes that column divisible by \(p^2\), and in general column \(j\) contributes at least \(\lfloor j/p \rfloor\) factors of \(p\). With \(d = \binom{M+1}{2}\) differences, each at most \(H\), $$\sum_{p \le M}\Big(\frac1d\sum_{j=1}^{M}\Big\lfloor\frac jp\Big\rfloor\Big)\log p \;\le\; \frac{\log|n|}{d} \;\le\; \log H. \tag{1.5}$$ The coefficient of \(\log p\) is about \(1/p\), so with \(H = M\) this is Mertens' bound \(\sum_{p\le M} (\log p)/p \le \log M + O(1)\).</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>the Vandermonde bound (1.5) and Mertens' sum</small></div>
+  <div class="ctl"><label>Largest M shown <input type="range" id="m1" min="50" max="5000" step="50" value="2000"><output id="m1v"></output></label></div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>left side of (1.5): primes counted with forced multiplicity</span><span><i style="background:var(--s2)"></i>Mertens' sum Σ (log p)/p</span></div>
+  <div class="tw"><div class="plot" id="p1"><svg role="img" aria-label="The left side of the Vandermonde inequality and Mertens' sum, against log M"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="r1"></div>
+  <figcaption>The dashed line is the upper bound \(\log H = \log M\). The blue curve, computed exactly from the floors, stays under it for every \(M\), as (1.5) says it must. Mertens' sum runs parallel to \(\log M\), a constant below it.</figcaption>
+</figure>
+
+<p>To reach RH, the paper needs much more: multiplicity \(m\) at every prime in \((x, qx]\) while keeping the bound near \(m\log q\). A zero off the line would give an excess \(\varepsilon\) in \(\sum (\log p)/p\) over such intervals, and \(m\varepsilon \to \infty\) would beat the slack. The multiplicity comes from a fixed auxiliary prime \(q\), with \(m\) a power of \(q\), using \(b^m \equiv b \pmod q\) as "Frobenius at \(q\)". Keeping the determinant from collapsing as \(m\) grows is where tensors replace the single matrix, and where chapter @@ch:mil-tensor@@'s bound is used.</p>
+<p>The Lean development (1,077 modules, about 199,000 lines beyond Mathlib) proves Mathlib's <code>RiemannHypothesis</code>, GRH for primitive Dirichlet characters and the extended RH. Michael Rubinstein checked it on December 12 and Andrew Sutherland replayed it on December 14–15; Sutherland noted that the checks do not establish that the formal statements match the preprints' claims. Baiying Liu (Purdue) has since posted two alternative proofs of the extended RH using the same tensor inequalities.</p>
+
+<div class="try">
+  <h3>Things to try</h3>
+  <ul>
+    <li>Read the gap between the blue curve and \(\log M\): about 1.8 at \(M = 50\) and 2.2 at \(M = 5{,}000\). Inequality (1.5) with \(H = M\) is never tight; it is a tool for the real argument, not the goal.</li>
+    <li>Read the gap between the orange curve and \(\log M\) at the right edge. Mertens proved it tends to a constant, about \(-1.33\).</li>
+    <li>Compare the blue and orange curves: at \(M = 2{,}000\) they differ by about 0.9. The coefficient \(\tfrac1d\sum_j\lfloor j/p\rfloor\) lies between \(1/p - M/d\) and \(1/p\), and the small losses add up over all the primes.</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Show that \(\sum_{j=1}^{M}\lfloor j/p\rfloor = p\binom{k}{2} + k(M - kp + 1)\), where \(k = \lfloor M/p\rfloor\).<details><summary>Solution</summary><p>\(\lfloor j/p\rfloor = i\) for the \(p\) values \(j = ip, \dots, ip + p - 1\). The full blocks \(i = 1, \dots, k-1\) contribute \(p(1 + \dots + (k-1)) = p\binom{k}{2}\). The last block \(i = k\) runs from \(j = kp\) to \(M\), which is \(M - kp + 1\) values of \(k\) each.</p></details></li>
+    <li>In the curve case, why does Stepanov need \(f\) to be nonzero, and what plays that role over the integers?<details><summary>Solution</summary><p>The zero function vanishes to every order everywhere, so \(rN \le D\) says nothing. Over the integers the Vandermonde determinant must be nonzero, which holds because the \(y\) are distinct. In the full proof this becomes an increase in rank when you pass from residues mod \(q^m\) to the integers themselves.</p></details></li>
+    <li>Why is Alpöge's remark about theta lifts and multiplicity interesting, given the paper's own description of its method?<details><summary>Solution</summary><p>OpenAI's paper is built on multiplicity in Stepanov's method, and it says its argument is "very different" from Alpöge's even over \(\mathbb Q\). If the theta lifts really play the role of multiplicity, the two proofs may share a skeleton under very different machinery. Nobody has shown this yet.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-mil-rh">
+  <li data-a="2"><p>In the integer version of Stepanov's method, what plays the role of the degree of the poles?</p>
+    <ul><li>The number of primes</li><li>\(\log|n|\), bounded by the sizes of the factors of the determinant</li><li>The genus</li></ul>
+    <p class="why">By the product formula, \(\log|n|\) is the sum of \(\log p\) over the prime factors of \(n\), with multiplicity, just as the degree of the zeros equals the degree of the poles for a rational function.</p></li>
+  <li data-a="3"><p>Why is Masullo's draft not yet checkable?</p>
+    <ul><li>It is in Lean</li><li>It uses AI</li><li>The sections that turn the trace formula into the statement about zeros are headings only</li></ul>
+    <p class="why">The method may well work, but the decisive step is not written. Conrad has said judging it needs the revisions now under way.</p></li>
+  <li data-a="1"><p>The blue curve in Lab @@n@@.1 stays about 2 below \(\log M\). Why does that slack not matter for the paper?</p>
+    <ul><li>The argument only needs the main terms to cancel as the sizes grow, with the excess from an off-line zero multiplied by \(m\)</li><li>Because small primes do not count</li><li>It does matter; the paper fails there</li></ul>
+    <p class="why">Like Stepanov's \(rN \le D\), the contradiction comes in the limit: main terms cancel, and \(m\varepsilon\) grows faster than the slack \(A\log q\).</p></li>
+</ol>
+
+<script>
+(function () {
+  var L = Lab, P = L.primes;
+  // Left side of (1.5) with H = M: sum over p <= M of (1/d) sum_j floor(j/p) log p, d = M(M+1)/2.
+  function lhs(M) {
+    var d = M * (M + 1) / 2, s = 0, i, p, k;
+    for (i = 0; i < P.length && (p = P[i]) <= M; i++) { k = Math.floor(M / p); s += (p * k * (k - 1) / 2 + k * (M - k * p + 1)) / d * Math.log(p); }
+    return s;
+  }
+  function mertens(M) { var s = 0, i, p; for (i = 0; i < P.length && (p = P[i]) <= M; i++) s += Math.log(p) / p; return s; }
+  L.bind({ m1: null }, function (v) {
+    var hi = v.m1, A = L.sample(10, hi, 260, true, function (M) { return lhs(Math.round(M)); }),
+      B = L.sample(10, hi, 260, true, function (M) { return mertens(Math.round(M)); }),
+      C = L.sample(10, hi, 2, true, function (M) { return Math.log(M); });
+    L.plot('p1', { x: [10, hi], log: true, y: [0, Math.log(hi) + 0.5], xt: [10, 100, 1000].filter(function (t) { return t <= hi; }).concat([hi]),
+      yt: L.ticks(0, Math.log(hi) + 0.5, 5), xl: 'M (log scale)', xn: 'M', dp: 3,
+      series: [{ n: 'left side of (1.5)', c: 'var(--s1)', pts: A }, { n: 'Mertens', c: 'var(--s2)', pts: B },
+               { n: 'log M', c: 'var(--muted)', dash: 1, pts: C }] });
+    var a = lhs(hi), b = mertens(hi), l = Math.log(hi);
+    L.put('r1', ['at M = ' + hi.toLocaleString() + ': left side <b>' + L.num(a, 3) + '</b>', 'Mertens <b>' + L.num(b, 3) + '</b>',
+      'log M <b>' + L.num(l, 3) + '</b>', 'Mertens − log M <b>' + L.num(b - l, 3) + '</b>']);
+  });
+})();
+</script>

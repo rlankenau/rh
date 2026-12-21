@@ -767,5 +767,99 @@
   ],
   "def": "The matrix that leaves every vector as it is: 1 in every diagonal position and 0 everywhere else.",
   "wiki": "Identity_matrix"
+ },
+ {
+  "term": "Millennium Prize Problems",
+  "match": [
+   "Millennium Prize Problems",
+   "Millennium Prize problem",
+   "Millennium problem"
+  ],
+  "def": "Seven problems the Clay Mathematics Institute posed in 2000, each with a one-million-dollar prize. The prize needs publication in a qualifying journal and two years of general acceptance.",
+  "wiki": "Millennium_Prize_Problems"
+ },
+ {
+  "term": "elliptic curve",
+  "match": [
+   "elliptic curves",
+   "elliptic curve"
+  ],
+  "def": "A smooth curve given by a cubic equation such as y² = x³ + ax + b, with one extra point at infinity. Its points can be added to each other, so they form a group.",
+  "wiki": "Elliptic_curve"
+ },
+ {
+  "term": "rank (of an elliptic curve)",
+  "match": [
+   "Mordell–Weil",
+   "rank of E"
+  ],
+  "def": "The rational points of an elliptic curve over Q form a finitely generated group (the Mordell–Weil theorem). The rank is the number of independent points of infinite order.",
+  "wiki": "Mordell%E2%80%93Weil_theorem"
+ },
+ {
+  "term": "Birch and Swinnerton-Dyer conjecture",
+  "match": [
+   "Birch and Swinnerton-Dyer"
+  ],
+  "def": "The conjecture that the rank of an elliptic curve over Q equals the order of vanishing of its L-function at s = 1, with a formula for the leading coefficient.",
+  "wiki": "Birch_and_Swinnerton-Dyer_conjecture"
+ },
+ {
+  "term": "Navier–Stokes equations",
+  "match": [
+   "Navier–Stokes"
+  ],
+  "def": "The equations of motion of a viscous fluid. The Millennium problem asks whether smooth starting data always give a smooth solution for all time in three dimensions.",
+  "wiki": "Navier%E2%80%93Stokes_existence_and_smoothness"
+ },
+ {
+  "term": "blowup",
+  "match": [
+   "blowup",
+   "blow up"
+  ],
+  "def": "A solution of a differential equation blows up when some quantity, such as the speed or its gradient, becomes infinite at a finite time.",
+  "wiki": "Finite-time_singularity"
+ },
+ {
+  "term": "self-similar solution",
+  "match": [
+   "self-similar"
+  ],
+  "def": "A solution that keeps the same shape while it is rescaled in space and time, like a picture zooming in on itself.",
+  "wiki": "Self-similar_solution"
+ },
+ {
+  "term": "tensor",
+  "match": [
+   "tensors",
+   "tensor"
+  ],
+  "def": "An array of numbers with several indices: a vector has one, a matrix two, and a tensor any number.",
+  "wiki": "Tensor"
+ },
+ {
+  "term": "Dedekind zeta function",
+  "match": [
+   "Dedekind zeta"
+  ],
+  "def": "The zeta function of a number field, a sum over its ideals. For the rational numbers it is the Riemann zeta function.",
+  "wiki": "Dedekind_zeta_function"
+ },
+ {
+  "term": "Frobenius",
+  "match": [
+   "Frobenius"
+  ],
+  "def": "Over a finite field with p elements, the map x ↦ x^p. It fixes exactly the elements of the field itself, which is why counting its fixed points counts points over finite fields.",
+  "wiki": "Frobenius_endomorphism"
+ },
+ {
+  "term": "Comparator",
+  "match": [
+   "Comparator"
+  ],
+  "def": "A Lean tool that checks a proof against a separate statement file and reports every axiom the proof depends on.",
+  "wiki": "Lean_(proof_assistant)"
  }
 ]

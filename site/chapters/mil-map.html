@@ -1,0 +1,62 @@
+<h1>Map: three problems, seven claims</h1>
+<p class="lede">In 2026, AI-assisted work produced claimed solutions to three Millennium Prize problems: the Riemann Hypothesis, the Birch and Swinnerton-Dyer conjecture and Navier–Stokes regularity. Most come with Lean proofs that pass outside checks. None is accepted yet, and the Clay Mathematics Institute still lists all three as unsolved.</p>
+<p class="note">Based on the repositories and papers themselves (read on December 21, 2026), plus the verification pages and news reports named in each chapter. The archives of the Lean code are in the project folder, not in this repository.</p>
+
+<h2>The claims</h2>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Problem</th><th>Who, when</th><th>What is claimed</th><th>Lean</th></tr></thead>
+  <tbody>
+    <tr><td>RH</td><td>Alpöge with Claude, Nov 20</td><td>RH, and GRH for Dirichlet L-functions</td><td>Complete; Mathlib's own RH statement; checked by several independent kernels</td></tr>
+    <tr><td>RH</td><td>Masullo (no AI), Nov 20</td><td>GRH for Hecke L-functions, by a trace formula</td><td>None; the 940-page draft is still being written</td></tr>
+    <tr><td>RH</td><td>OpenAI, Dec 11</td><td>The extended RH: every Dedekind zeta function, every number field</td><td>Complete; replayed by Sutherland, checked by Rubinstein</td></tr>
+    <tr><td>BSD</td><td>OpenAI, Dec 19</td><td>Rank of \(E(\mathbb Q)\) = order of vanishing of \(L(E,s)\) at 1, for every \(E\)</td><td>Complete; 48 checks passed on Dec 20</td></tr>
+    <tr><td>Navier–Stokes</td><td>OpenAI, Sep 8</td><td>Blowup in finite time, with a smooth external force</td><td>Complete; disputes about how faithfully it follows the paper</td></tr>
+    <tr><td>Navier–Stokes</td><td>Buckmaster and Alpöge, Sep 8</td><td>Blowup with smooth force for Euler, Boussinesq and porous-medium flow</td><td>Complete</td></tr>
+    <tr><td>Navier–Stokes</td><td>Alpöge and Buckmaster, Nov 20</td><td>Blowup with <em>no</em> force, on \(\mathbb R^3\) and the torus</td><td>Conditional on a certificate that has not been released</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Three layers of "verified"</h2>
+<p>A Lean check answers a narrow question, and it helps to keep three separate questions in view for every claim.</p>
+<ol>
+  <li><strong>Does the proof check?</strong> The Lean kernel, and independent re-implementations of it, accept every step, from only the three standard axioms. For the complete developments above, the answer is yes, as far as outside checkers have reported.</li>
+  <li><strong>Does the statement say what we mean?</strong> The kernel checks the proof of whatever statement was written. If a definition in the statement is wrong, or a quantifier makes it vacuous, the check proves nothing useful. Chapter @@ch:mil-lean@@ reads the statements line by line.</li>
+  <li><strong>Do people understand why it is true?</strong> For Alpöge's RH, the heart of the argument exists only in Lean: Rubinstein's outline says its key theorems "rest on the formal proof". For OpenAI's results, a new theory (chapter @@ch:mil-tensor@@) is not yet understood by anyone outside the model that wrote it.</li>
+</ol>
+<p>Clay's own rules add a fourth layer: publication in a qualifying journal and two years of general acceptance. None of these claims has started that clock.</p>
+
+<h2>How the chapters go</h2>
+<ul>
+  <li>Chapter @@ch:mil-rh@@ takes the three RH routes, with most space for Alpöge's, the one that is both complete and checked.</li>
+  <li>Chapter @@ch:mil-tensor@@ is the one new idea behind OpenAI's RH and BSD work: a cost for sharing an index among points in the plane.</li>
+  <li>Chapter @@ch:mil-bsd@@ is OpenAI's BSD argument, starting from the point counts Birch and Swinnerton-Dyer computed in the 1960s.</li>
+  <li>Chapter @@ch:mil-navier-stokes@@ is the two kinds of blowup, forced and unforced.</li>
+  <li>Chapter @@ch:mil-lean@@ reads the Lean statements and the audit of the downloaded code.</li>
+</ul>
+
+<div class="box">
+  <h3>Where the RH study goes from here</h3>
+  <p>Masullo's draft is still being revised; Brian Conrad has said that judging whether the method works will require the revisions now under way. Alpöge's proof is complete in Lean and checked, so Part IV continues with it. Parts II and III stay as they are.</p>
+</div>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Which of the seven claims could be wrong even though every Lean check passes, and how?<details><summary>Solution</summary><p>All of them, in the second layer: a statement can be checked and still not say what the paper or Clay says. The unforced Navier–Stokes claim can also fail in a way Lean cannot see at all: its certificate might not satisfy the inequalities, and that check is a separate numerical computation outside Lean.</p></details></li>
+    <li>OpenAI's Navier–Stokes result uses an external force. Is that allowed by the Clay problem?<details><summary>Solution</summary><p>Yes. Clay's statements (C) and (D) ask for smooth, rapidly decaying initial data <em>and force</em> with no smooth bounded-energy solution. A force built for the purpose still counts. The unforced claim matters because it would also settle the physical question, where nothing stirs the fluid.</p></details></li>
+    <li>Why might a Lean-checked result still be far from "accepted"?<details><summary>Solution</summary><p>Acceptance needs people to agree the statement is the right one and, in practice, to understand the argument well enough to build on it. A 2-million-line proof with module names like "Fiscal/Ledger" can be correct and still teach nobody anything.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-mil-map">
+  <li data-a="2"><p>What does a passing Comparator check establish?</p>
+    <ul><li>That the paper is correct</li><li>That the Lean proof proves exactly the given challenge statement from the three standard axioms</li><li>That the Clay prize will be awarded</li></ul>
+    <p class="why">Comparator matches the proved theorem against a separate statement file and audits the axioms. Whether that statement file says the right thing is a human question.</p></li>
+  <li data-a="3"><p>Which claim's Lean proof is explicitly conditional?</p>
+    <ul><li>OpenAI's BSD</li><li>Alpöge's RH</li><li>Alpöge and Buckmaster's unforced Navier–Stokes</li></ul>
+    <p class="why">It proves "a certificate meeting these inequalities gives a profile, and a profile gives blowup". The certificate itself is not in the repository.</p></li>
+  <li data-a="1"><p>Why is Alpöge's RH proof unusual even among checked proofs?</p>
+    <ul><li>Its central theorems are established only in Lean; the human-readable texts prove the reduction but not the core</li><li>It has no Lean code</li><li>It uses a force</li></ul>
+    <p class="why">Rubinstein's outline proves the steps around Theorems A, B and C and outlines those three, which "rest on the formal proof".</p></li>
+</ol>
