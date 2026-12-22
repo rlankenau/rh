@@ -1,0 +1,61 @@
+<h1>What the Lean statements say</h1>
+<p class="lede">A kernel check proves the statement that was written, and nothing else. So the most useful hour you can spend on any of these proofs is reading the statement file: whose definitions it uses, where Mathlib's junk values could hide, which quantifier it starts with, and whether the theorem is conditional.</p>
+<p class="note">Based on the statement and Comparator files of the six repositories, downloaded on December 21, 2026 and kept as archives in the project folder. I scanned every proof tree for unsafe constructs but did not build any of them: each needs Mathlib's cache and hours to days of compute.</p>
+
+<h2>The audit</h2>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Repository</th><th>Proves</th><th>Size beyond Mathlib</th></tr></thead>
+  <tbody>
+    <tr><td>Deicyde/riemann-hypothesis (Alpöge, community edition)</td><td>RH, GRH for Dirichlet L-functions</td><td>806 modules, 477k lines</td></tr>
+    <tr><td>openai/math, extended RH</td><td>RH, GRH (primitive Dirichlet), ERH</td><td>1,077 modules, 199k lines</td></tr>
+    <tr><td>openai/math, BSD</td><td>weak BSD, Sha finite for E over Q</td><td>14,684 modules, 2.09M lines</td></tr>
+    <tr><td>openai/NavierStokesAndEuler</td><td>Clay (C) and (D) with force; unforced Euler blowup</td><td>609 + 1,829 modules, 593k lines</td></tr>
+    <tr><td>tristanbuckmaster/navier-stokes</td><td>certificate ⇒ profile ⇒ unforced blowup</td><td>2,257 modules, 601k lines</td></tr>
+    <tr><td>tristanbuckmaster/fluid_lean</td><td>forced Euler, Boussinesq, porous-medium blowup</td><td>three packages, about 1.8M lines</td></tr>
+  </tbody>
+</table></div>
+<p>In every one, <code>sorry</code> appears only in the statement files, where it marks the theorem to be proved; there are no <code>axiom</code> declarations, no <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code> or <code>unsafe</code> code. Every Comparator configuration permits only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The OpenAI BSD tree also has module names like <code>Fiscal/Ledger</code> and <code>Crash/Good</code> that have nothing to do with their contents; Quanta reported this may be deliberate obfuscation.</p>
+
+<h2>Whose definitions?</h2>
+<p>Alpöge's statement is Mathlib's own:</p>
+<pre>RiemannHypothesis :
+  ∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2</pre>
+<p>Experts had vetted it long before any proof existed. That is the best case. Everything else here defines some of its objects inside the challenge file (the Dedekind continuation, the Tate–Shafarevich group via continuous Galois cohomology, the whole Navier–Stokes solution class), so trusting the theorem means reading those definitions too. The Navier–Stokes ones are copied from Google DeepMind's formal-conjectures project, which was written before the proofs.</p>
+
+<h2>Junk values</h2>
+<p>Mathlib makes every function total. <code>fderiv</code> is 0 where a function is not differentiable, <code>NumberField.dedekindZeta</code> is 0 outside \(\operatorname{Re}s \gt 1\) (it is only the series), and <code>Module.finrank</code> is 0 for a module of infinite rank. A careless statement can be true for a silly reason. The ERH file works around the Dedekind junk value by quantifying over continuations:</p>
+<pre>def IsDedekindZeta (K) (Z : ℂ → ℂ) : Prop :=
+  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s, 1 &lt; s.re → Z s = NumberField.dedekindZeta K s
+def ExtendedRiemannHypothesis (K) : Prop :=
+  ∀ Z, IsDedekindZeta K Z → ∀ s, 0 &lt; s.re → s.re &lt; 1 → Z s = 0 → s.re = 1 / 2</pre>
+
+<h2>Which quantifier?</h2>
+<p>"For every continuation \(Z\)" is true if there is no \(Z\) at all. The ERH statement means what it should only because Hecke proved \(\zeta_K\) does continue, and by the identity theorem the continuation is unique. The BSD statement goes the other way:</p>
+<pre>def WeakBSD : Prop :=
+  ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point</pre>
+<p>An existential has to be witnessed, so the proof must build the continuation of \(L(E,s)\), which classically is the modularity theorem. The OpenAI development calls its own <code>RankCircuits.LT.modularity</code> to do it.</p>
+
+<h2>Conditional theorems</h2>
+<p>The unforced Navier–Stokes package proves statements of the form "if data of these kinds satisfy this condition, then blowup holds". The data, a certificate of finitely many functions and numbers, are not in the package. A conditional theorem can be perfectly checked and still leave the main claim open.</p>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Suppose someone wrote ERH as <code>∀ s, 0 &lt; s.re → s.re &lt; 1 → NumberField.dedekindZeta K s = 0 → s.re = 1/2</code>. What would be wrong?<details><summary>Solution</summary><p><code>dedekindZeta</code> is the series, with junk value 0 outside \(\operatorname{Re}s \gt 1\). Then every \(s\) in the strip would be a "zero", and the statement would claim every point of the strip has real part 1/2, which is false. Such a statement would be unprovable, not vacuous; the actual file avoids it by quantifying over continuations.</p></details></li>
+    <li>Which definitions does the Navier–Stokes statement <code>navier_stokes_breakdown_R3</code> rely on that come from outside Mathlib, and where were they written?<details><summary>Solution</summary><p>The divergence, the conditions on initial data and force (smoothness and decay), and the solution structures with the bounded-energy condition. They are copied, with small adaptations, from Google DeepMind's formal-conjectures repository at a fixed commit, written as a statement of the Clay problem before the proof.</p></details></li>
+    <li>A Lean library imports a dependency that contains a <code>sorry</code>. Would Comparator notice?<details><summary>Solution</summary><p>Yes. <code>sorry</code> elaborates to the axiom <code>sorryAx</code>, and Comparator reports every axiom the theorem depends on, through all imports. It is not on the permitted list of three, so the check fails.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-mil-lean">
+  <li data-a="3"><p>Why is Alpöge's RH statement the easiest of these to trust?</p>
+    <ul><li>It is the shortest proof</li><li>It was proved first</li><li>It is Mathlib's <code>RiemannHypothesis</code>, written and vetted independently of any proof</li></ul>
+    <p class="why">A statement written before the proof, by people with no stake in it, is the strongest guard against a mismatch.</p></li>
+  <li data-a="1"><p>The ERH statement begins "for every Z with IsDedekindZeta K Z". What makes that meaningful?</p>
+    <ul><li>Hecke's theorem that such a continuation exists, and the identity theorem that it is unique</li><li>Nothing; it is vacuous</li><li>The Lean kernel</li></ul>
+    <p class="why">Without an existing Z the statement would be vacuously true. Mathematics outside the file guarantees there is exactly one.</p></li>
+  <li data-a="2"><p>What can a scan for <code>sorry</code> and <code>axiom</code> tell you that a kernel check cannot?</p>
+    <ul><li>Whether the statement is right</li><li>Nothing more: the kernel check with Comparator already reports every axiom; the scan is a quick first look before building</li><li>Whether the paper is right</li></ul>
+    <p class="why">The scan is cheap and catches obvious problems, but Comparator's axiom report on the built proof is the real test.</p></li>
+</ol>

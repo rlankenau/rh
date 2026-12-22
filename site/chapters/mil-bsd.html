@@ -1,0 +1,110 @@
+<h1>Rank from point counts</h1>
+<p class="lede">Birch and Swinnerton-Dyer noticed that curves with many rational points also have many points modulo p, on average. OpenAI's claimed proof turns that observation into intersection theory: a point count over a finite field is an intersection number, and intersection numbers can detect independent directions in the lattice of rational points.</p>
+<p class="note">Based on the introduction and sketch (Sections 1.1–1.3) of OpenAI's "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q" (896 pages, December 19, 2026), its Lean statement, and the report of Sutherland's checks. I have not read the proof beyond the sketch. The lab counts points by brute force from the equations.</p>
+
+<h2>The conjecture</h2>
+<p>An elliptic curve \(E\) over \(\mathbb Q\) is a smooth cubic such as \(y^2 + y = x^3 - x\). Its rational points form a finitely generated abelian group (Mordell–Weil): \(E(\mathbb Q) \cong E(\mathbb Q)_{\text{tors}} \oplus \mathbb Z^{r}\), and \(r\) is the <em>rank</em>. For a prime \(p\) not dividing the conductor \(N\), let \(N_p = \#E(\mathbb F_p)\) and \(a_p = p + 1 - N_p\). The L-function is $$L(E,s) \;=\; \prod_{p\,\nmid\, N}\big(1 - a_p p^{-s} + p^{1-2s}\big)^{-1}\prod_{p \mid N}\big(1 - a_p p^{-s}\big)^{-1},$$ and at \(s = 1\) the good factors are \(p/N_p\). Modularity (Wiles, Taylor, Breuil–Conrad–Diamond) continues it to all of \(\mathbb C\). The rank conjecture, which is how Wiles stated the Millennium problem, says $$\operatorname{rank} E(\mathbb Q) \;=\; \operatorname{ord}_{s=1} L(E,s).$$ The original heuristic: \(\prod_{p\le x} N_p/p\) should grow like \(C(\log x)^{r}\).</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>Birch and Swinnerton-Dyer's experiment, recomputed</small></div>
+  <div class="ctl">
+    <label>Curve <select id="cv">
+      <option value="0">rank 0: y² = x³ − x (conductor 32)</option>
+      <option value="1" selected>rank 1: y² + y = x³ − x (conductor 37)</option>
+      <option value="2">rank 2: y² + y = x³ + x² − 2x (conductor 389)</option>
+      <option value="3">rank 3: y² + y = x³ − 7x + 6 (conductor 5077)</option>
+    </select></label>
+    <label>Primes up to <input type="range" id="px" min="500" max="20000" step="500" value="10000"><output id="pxv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>log of the product of N_p / p over good primes p ≤ x</span><span><i style="background:var(--s2)"></i>a line of slope r, for comparison</span></div>
+  <div class="tw"><div class="plot" id="p1"><svg role="img" aria-label="Logarithm of the Birch and Swinnerton-Dyer partial product against log log x"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="r1"></div>
+  <figcaption>The horizontal axis is \(\log\log x\), so growth like \((\log x)^r\) is a line of slope \(r\). The orange line has slope equal to the known rank and is placed to match at the right end. The match is good but not exact: the error terms shrink only slowly.</figcaption>
+</figure>
+
+<h2>The idea: point counts are intersection numbers</h2>
+<p>On \(C \times C\) for a curve \(C\) over \(\mathbb F_p\), the diagonal meets the graph of the \(j\)-th power of Frobenius exactly at the points of \(C\) over \(\mathbb F_{p^j}\), each once. So \(\#C(\mathbb F_{p^j})\) is an intersection number, and \(-A(p^j) = \#C(\mathbb F_{p^j}) - 1 - p^j\), the coefficient in \(L'/L\), is one after subtracting the fiber classes. This is the same geometry behind Weil's and Bombieri's proofs of RH for curves.</p>
+<p>The paper computes intersection numbers by counting linear conditions: for sections of a high power of an ample line bundle, prescribing restrictions to two transverse curves at once costs exactly \(C_1\cdot C_2\) dimensions. Restriction maps have an arithmetic analogue in which agreement at an intersection point becomes a congruence. Because all the congruences live on one space of sections, conditions at many primes can be imposed together. Then:</p>
+<ol>
+  <li><strong>Points give vanishing.</strong> Given \(m\) independent rational points, translate vanishing conditions by them and track the heights of the subspaces they cut out. An upper bound \(m + Q\) (one per direction, plus a correction \(Q\) from coincidences mod primes) and a lower bound \(2m\) from the canonical height give \(Q \ge m\). Averaged over auxiliary choices, \(Q\) tends to a weighted point count, which by the explicit formula is the analytic rank. So \(r \le \operatorname{ord}_{s=1}L\).</li>
+  <li><strong>Vanishing gives points.</strong> Vary orders of vanishing along the diagonal and the Frobenius graph in proportion to a parameter \(t\). The quadratic term tends to \(r_{\text{an}}\,t^2\). Varying two conditions together gives cross terms, hence Gram matrices, whose ranks yield \(r_{\text{an}}\) orthogonal directions; from each, a rational point. So \(\operatorname{ord}_{s=1}L \le r\).</li>
+</ol>
+<p>The two inequalities are proved separately, for every curve, with no hypothesis on the rank. Before this, rank equality was known when the analytic rank is 0 or 1 (Gross–Zagier and Kolyvagin) and for a majority of curves (Bhargava–Skinner–Zhang).</p>
+
+<h2>What the Lean proves, and what it does not</h2>
+<pre>theorem weakBSD : NumberField.WeakBSD E
+-- WeakBSD E := ∃ L : ℂ → ℂ, (Meromorphic L ∧ ∀ s, 3/2 &lt; s.re → L s = E.LSeries s)
+--                ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point</pre>
+<p>Two things are worth noticing. The statement asks for the continuation \(L\) to exist, so the proof has to build it, which classically takes the modularity theorem; the Lean development contains its own, <code>RankCircuits.LT.modularity</code>. And it says nothing about the leading coefficient: the full BSD formula (periods, regulator, Tamagawa numbers, the order of Sha) is not claimed in general. Companion papers claim Sha is finite for every abelian variety over a number field (also in Lean, for \(E\) over \(\mathbb Q\)), RH for \(L(E,s)\), and the full formula over function fields. Andrew Sutherland ran 48 checks across six challenges on December 20; all passed. The proof is about 14,700 modules and 2.1 million lines beyond Mathlib, and no one has reviewed the mathematics yet.</p>
+
+<div class="try">
+  <h3>Things to try</h3>
+  <ul>
+    <li>Switch between the curves with primes up to 20,000. The fitted slopes come out near 0, 1.1, 2.1 and 3.4: close to the ranks, never exact.</li>
+    <li>Take the rank-3 curve and move the range. Its fitted slope is about 3.7 at 1,000, 3.2 at 3,000 and 3.4 at 20,000. The error terms shrink slowly, which is why the original numerics were suggestive rather than conclusive.</li>
+    <li>Look at the left end of any curve. For small \(p\) a single factor \(N_p/p\) can be far from 1, so the first few primes make large jumps.</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Count the points of \(y^2 = x^3 - x\) over \(\mathbb F_5\), including the point at infinity, and find \(a_5\).<details><summary>Solution</summary><p>\(x^3 - x\) at \(x = 0,1,2,3,4\) is \(0, 0, 6 \equiv 1, 24 \equiv 4, 60 \equiv 0\). The squares mod 5 are 0, 1, 4. Values 0 give one point each (\(x = 0, 1, 4\)); values 1 and 4 are nonzero squares and give two each. Total \(3 + 2 + 2 + 1 = 8\), so \(a_5 = 5 + 1 - 8 = -2\).</p></details></li>
+    <li>Why does \(\prod N_p/p\) growing like \((\log x)^r\) suggest that \(L(E,s)\) vanishes to order \(r\) at \(s=1\)?<details><summary>Solution</summary><p>Formally, \(\prod_p N_p/p = \prod_p (\text{Euler factor at } s=1)^{-1}\), so the partial products approximate \(1/L(E,1)\). A zero of order \(r\) makes \(1/L(E,s)\) blow up like \((s-1)^{-r}\), and a partial product up to \(x\) acts roughly like \(s - 1 \approx 1/\log x\). This is only a heuristic; Goldfeld showed the asymptotic would even imply RH for \(L(E,s)\).</p></details></li>
+    <li>Why does the Lean statement compare with <code>Module.finrank ℤ E.Point</code>, and what would go wrong if \(E(\mathbb Q)\) were not finitely generated?<details><summary>Solution</summary><p><code>Module.finrank</code> counts the maximal number of independent points over \(\mathbb Z\), ignoring torsion, which is the rank. Mathlib returns 0 for a module of infinite rank, so the statement relies on Mordell–Weil (which is a theorem) to mean what it says.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-mil-bsd">
+  <li data-a="3"><p>Which part of BSD does OpenAI's December paper claim?</p>
+    <ul><li>The full leading-coefficient formula for every curve</li><li>Only rank 0 and 1</li><li>The equality of rank and order of vanishing for every curve over \(\mathbb Q\)</li></ul>
+    <p class="why">This is the rank conjecture, Wiles's formulation of the Millennium problem. The October papers give the full formula only when some Selmer corank is at most one.</p></li>
+  <li data-a="1"><p>On \(C \times C\) over \(\mathbb F_p\), what does the diagonal meet the graph of \(\mathrm{Frob}^j\) in?</p>
+    <ul><li>The points of \(C\) defined over \(\mathbb F_{p^j}\)</li><li>The rational points over \(\mathbb Q\)</li><li>Nothing</li></ul>
+    <p class="why">A point \((P, P)\) lies on the graph exactly when \(\mathrm{Frob}^j(P) = P\), that is, when \(P\) is defined over \(\mathbb F_{p^j}\).</p></li>
+  <li data-a="2"><p>Why must the Lean proof of <code>weakBSD</code> construct a continuation of \(L(E,s)\)?</p>
+    <ul><li>Lean cannot use Euler products</li><li>The statement says "there exists a meromorphic L agreeing with the L-series for Re s &gt; 3/2", and the order at 1 only makes sense for that continuation</li><li>It does not need to</li></ul>
+    <p class="why">An existential statement must be witnessed. Producing the witness is the modularity theorem's job, and the development contains its own version.</p></li>
+</ol>
+
+<script>
+(function () {
+  var L = Lab, P = L.primes;
+  // [a1, a2, a3, a4, a6, conductor, rank]
+  var CURVES = [[0, 0, 0, -1, 0, 32, 0], [0, 0, 1, -1, 0, 37, 1], [0, 1, 1, -2, 0, 389, 2], [0, 0, 1, -7, 6, 5077, 3]];
+  var cache = {};
+  function mod(a, p) { a %= p; return a < 0 ? a + p : a; }
+  // N_p for odd p of good reduction: complete the square, then p + 1 + sum over x of the Legendre symbol of f(x).
+  function series(c) {
+    if (cache[c]) return cache[c];
+    var C = CURVES[c], b2 = C[0] * C[0] + 4 * C[1], b4 = 2 * C[3] + C[0] * C[2], b6 = C[2] * C[2] + 4 * C[4], out = [], acc = 0, i, p, x, sq, chi, s, f;
+    for (i = 0; i < P.length; i++) {
+      p = P[i];
+      if (p === 2 || C[5] % p === 0) continue;
+      sq = new Int8Array(p).fill(-1); sq[0] = 0;
+      for (x = 1; x < p; x++) sq[(x * x) % p] = 1;
+      s = 0;
+      for (x = 0; x < p; x++) { f = mod(mod(mod(4 * x, p) * x % p * x + mod(b2, p) * x % p * x, p) + mod(2 * b4, p) * x + b6, p); s += sq[f]; }
+      acc += Math.log((p + 1 + s) / p);
+      out.push([p, acc]);
+    }
+    return (cache[c] = out);
+  }
+  L.bind({ cv: function (v) { return ''; }, px: function (v) { return v.toLocaleString(); } }, function (v) {
+    var c = v.cv, r = CURVES[c][6], all = series(c), pts = all.filter(function (q) { return q[0] <= v.px; })
+      .map(function (q) { return [Math.log(Math.log(q[0])), q[1]]; });
+    var end = pts[pts.length - 1], x0 = Math.log(Math.log(5)), x1 = end[0];
+    var ref = [[x0, end[1] - r * (x1 - x0)], [x1, end[1]]];
+    var n = pts.length, sx = 0, sy = 0, sxx = 0, sxy = 0, k = 0;
+    pts.forEach(function (q) { if (q[0] > (x0 + x1) / 2) { sx += q[0]; sy += q[1]; sxx += q[0] * q[0]; sxy += q[0] * q[1]; k++; } });
+    var slope = (k * sxy - sx * sy) / (k * sxx - sx * sx);
+    var lo = Math.min(0, ref[0][1], Math.min.apply(null, pts.map(function (q) { return q[1]; }))) - 0.3,
+      hi = Math.max(ref[1][1], Math.max.apply(null, pts.map(function (q) { return q[1]; }))) + 0.3;
+    L.plot('p1', { x: [x0, Math.log(Math.log(20000))], y: [lo, hi], xt: [Math.log(Math.log(10)), Math.log(Math.log(100)), Math.log(Math.log(1000)), Math.log(Math.log(10000))],
+      xf: function (t) { return 'x=' + Math.round(Math.exp(Math.exp(t))).toLocaleString(); }, yt: L.ticks(lo, hi, 5), xl: 'log log x', xn: 'log log x', xdp: 3, dp: 3,
+      series: [{ n: 'log of the product', c: 'var(--s1)', pts: pts }, { n: 'slope ' + r, c: 'var(--s2)', dash: 1, pts: ref }] });
+    L.put('r1', ['known rank <b>' + r + '</b>', 'good primes used <b>' + n.toLocaleString() + '</b>', 'fitted slope over the right half <b>' + L.num(slope, 2) + '</b>']);
+  });
+})();
+</script>

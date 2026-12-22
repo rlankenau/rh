@@ -1,0 +1,83 @@
+<h1>The cost of sharing an index</h1>
+<p class="lede">OpenAI's RH and BSD papers both rest on one new inequality. Put the factors of a tensor at points in the plane. An index shared by a set of points costs half the perimeter of their convex hull, times the number of bits the index carries. The theorem is that no cheap construction can fake that cost, even approximately.</p>
+<p class="note">Based on Section 1 of OpenAI's "Arithmetic tensor geometry" (104 pages, December 9, 2026 edition) and the Wikipedia article on it. I read the introduction closely and have not checked the proofs. The lab computes the cost function from its definition; the theorem itself is not something a lab can show.</p>
+
+<h2>Indices as wires</h2>
+<p>A matrix product \(\sum_j x_j y_j\) shares one summation index \(j\) between two factors. Put the factor \(x\) at one point of the plane and \(y\) at another, one unit away, and draw the index as a wire between them. If \(j\) takes 2 values it carries one bit. The form \(\sum_j x_j w_j y_j\) shares the same \(j\) among three factors. Place \(w\) at the third corner of an equilateral triangle.</p>
+<p>The cost of a shared index on a set \(I\) of points is $$\Delta(I)\cdot\log_2 d,$$ where \(\Delta(I)\) is half the perimeter of the convex hull of \(I\) (the length, for two points; zero, for one point) and \(d\) is the number of values the index takes. For the wire it is 1. For the triangle it is \(3/2\). Costs add under tensor product, so \(n\) independent copies cost \(n\) times as much.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>move the third factor and read off the cost of sharing one bit</small></div>
+  <div class="ctl">
+    <label>w, across <input type="range" id="wx" min="-2" max="2" step="0.05" value="0"><output id="wxv"></output></label>
+    <label>w, up <input type="range" id="wy" min="-2" max="2" step="0.05" value="0.866"><output id="wyv"></output></label>
+    <label>Bits n <input type="range" id="nb" min="1" max="20" step="1" value="1"><output id="nbv"></output></label>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>the wire from x to y</span><span><i style="background:var(--accent-soft)"></i>the convex hull of x, y, w</span><span><i style="background:var(--s2)"></i>the detour through w</span></div>
+  <div class="tw"><div class="plot"><svg id="sv1" viewBox="0 0 640 360" role="img" aria-label="Three points in the plane with the triangle they span"></svg></div></div>
+  <div class="readout" id="r1"></div>
+  <figcaption>x and y sit one unit apart. Half the perimeter of the triangle is the wire's length plus half the extra length of going from x to y by way of w. Put w on the segment and the extra cost is zero; put it at the equilateral point and one bit costs 3/2.</figcaption>
+</figure>
+
+<h2>Why this is a theorem and not a definition</h2>
+<p>Linear maps applied separately at each point (a <em>tensor restriction</em>) can turn one product of shared indices into another, but they cannot lower the total cost. That much follows from Strassen's asymptotic spectrum of tensors, built in the late 1980s to study the complexity of matrix multiplication: there are monotone, multiplicative functionals on tensors, and the cost is their value on shared indices. OpenAI's November paper places these functionals in the plane, and the December paper adds number theory.</p>
+<p>The new content is stability under two kinds of error at once. Write \(Y^{\otimes n} = Z_n + G_n + L_n\), where \(Z_n\) is a sum of \(2^{o(n)}\) cheap pieces (wire products after restrictions), \(G_n\) has all entries divisible by \(2^{q_n}\), and \(L_n\) is small in Euclidean norm relative to \(Y^{\otimes n}\). If \(Z_n\) has few binary fractional places compared with \(q_n\), then some piece still costs at least \(n\,w(Y) - o(n)\). For the triangle: sharing \(n\) bits among the three corners needs at least \(3n/2 - o(n)\) bits of wire capacity in some summand, whether you allow a small real error, an error divisible by a power of 2, or both.</p>
+<p>Why two errors? In the RH proof, a tensor built from integers is examined at two kinds of place of a number field at the same time: an archimedean one, where "close" means small in absolute value, and places above a fixed prime, where "close" means divisible by a high power. A field trace turns the two local estimates into a bound on one integer, which is how the inequality enters the Stepanov-style count of chapter @@ch:mil-rh@@.</p>
+
+<div class="box">
+  <h3>Related claims from the same theory</h3>
+  <p>OpenAI's November papers used the planar spectrum for complexity: they claim the matrix multiplication exponent is 9/4 (a tripod with three unit arms enters the lower bound) and lower bounds separating Valiant's classes. The December papers claim Schanuel's conjecture, Vojta's conjecture (hence abc), and the extended RH. Leslie Valiant called the common thread "mind-blowing"; David Loeffler observed that it does not use the methods of contemporary number theory.</p>
+</div>
+
+<div class="try">
+  <h3>Things to try</h3>
+  <ul>
+    <li>Drag w onto the segment between x and y (up = 0, across between −0.5 and 0.5). The hull is a segment and the cost drops to 1.</li>
+    <li>Find a position of w with cost 2. Half the perimeter is \(1 + \tfrac12(|xw| + |wy| - 1)\), so you need \(|xw| + |wy| = 3\).</li>
+    <li>Raise n. The cost scales exactly with n; the theorem says approximation cannot save more than \(o(n)\) of it.</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Show that for three points, half the perimeter equals \(|xy| + \tfrac12(|xw| + |wy| - |xy|)\), and explain the paper's phrase "half the excess length of the detour".<details><summary>Solution</summary><p>Half the perimeter is \(\tfrac12(|xy| + |yw| + |wx|)\). Subtract \(|xy|\) and you get \(\tfrac12(|xw| + |wy| - |xy|)\): going from x to y through w is longer than the straight wire by \(|xw| + |wy| - |xy|\), and copying the index to w costs half of that per bit.</p></details></li>
+    <li>For two points a unit apart, a shared index with \(d\) values is the \(d \times d\) identity matrix. Why does it make sense that its cost is \(\log_2 d\)?<details><summary>Solution</summary><p>The identity matrix has rank \(d\), and the log of the rank measures how much information passes through the wire. The cost generalizes "log rank" to more than two parties, with geometry deciding how expensive each sharing is.</p></details></li>
+    <li>Dilating the placement by a factor \(t\) multiplies every cost by \(t\). Why can the theorem afford to ignore the overall scale?<details><summary>Solution</summary><p>All the inequalities compare costs at the same placement, so they are homogeneous of degree one: both sides scale by \(t\). The paper calls functionals with this property geometric tensor functionals.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-mil-tensor">
+  <li data-a="2"><p>Sharing one bit among the corners of a unit equilateral triangle costs 3/2. What does the theorem add to that number?</p>
+    <ul><li>That it can be reduced by approximation</li><li>That no sum of subexponentially many cheap pieces can approximate the n-fold copy, up to the two kinds of error, with less than about 3n/2 in some piece</li><li>That the triangle must be equilateral</li></ul>
+    <p class="why">The cost is easy to compute; the content is that it is a true lower bound that survives approximation.</p></li>
+  <li data-a="1"><p>Why does the theorem allow an error divisible by a large power of 2 as well as a small real error?</p>
+    <ul><li>Because the RH argument looks at the same integer tensor at archimedean places and at places above a prime, where "small" means different things</li><li>Because computers work in binary</li><li>To make the statement weaker</li></ul>
+    <p class="why">A field trace combines local estimates at different places into one integer bound. Each place has its own notion of approximation.</p></li>
+  <li data-a="3"><p>What older theory does the cost function come from?</p>
+    <ul><li>Riemann surfaces</li><li>Fourier analysis</li><li>Strassen's asymptotic spectrum of tensors, from the study of matrix multiplication</li></ul>
+    <p class="why">Strassen's spectral points are monotone and multiplicative on tensors. The planar ones take the value "length times log size" on a wire.</p></li>
+</ol>
+
+<script>
+(function () {
+  var L = Lab, X = [-0.5, 0], Y = [0.5, 0];
+  function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  L.bind({ wx: function (v) { return L.num(v, 2); }, wy: function (v) { return L.num(v, 2); }, nb: null }, function (v) {
+    var W = [v.wx, v.wy], P = L.plane(640, 360, 70), h = P.grid(), a = dist(X, W), b = dist(W, Y), c = dist(X, Y),
+      area = Math.abs((Y[0] - X[0]) * (W[1] - X[1]) - (W[0] - X[0]) * (Y[1] - X[1])) / 2,
+      half = area < 1e-9 ? Math.max(a, b, c) : (a + b + c) / 2;
+    if (area > 1e-9) h += P.poly([X, Y, W], 'fill:var(--accent-soft);stroke:none');
+    h += P.line(X[0], X[1], W[0], W[1]) + P.line(W[0], W[1], Y[0], Y[1]);
+    h += '<line x1="' + P.X(X[0]) + '" y1="' + P.Y(X[1]) + '" x2="' + P.X(Y[0]) + '" y2="' + P.Y(Y[1]) + '" style="stroke:var(--s1);stroke-width:3"/>';
+    [[X, 'x'], [Y, 'y'], [W, 'w']].forEach(function (q) {
+      h += '<circle cx="' + P.X(q[0][0]) + '" cy="' + P.Y(q[0][1]) + '" r="6" style="fill:' + (q[1] === 'w' ? 'var(--s2)' : 'var(--s1)') + '"/>' +
+        '<text class="tk" x="' + (P.X(q[0][0]) + 9) + '" y="' + (P.Y(q[0][1]) - 9) + '">' + q[1] + '</text>';
+    });
+    document.getElementById('sv1').innerHTML = h;
+    L.put('r1', ['wire x–y: <b>' + L.num(v.nb * c, 2) + '</b> bits', 'shared by x, y, w: <b>' + L.num(v.nb * half, 2) + '</b> bits',
+      'extra for copying to w: <b>' + L.num(v.nb * (half - c), 2) + '</b>']);
+  });
+})();
+</script>

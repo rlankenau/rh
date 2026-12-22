@@ -1,0 +1,85 @@
+<h1>Blowup for Navier–Stokes</h1>
+<p class="lede">Every 2026 claim on Navier–Stokes goes the same way: smooth solutions can break down in finite time. OpenAI's builds the singularity with a carefully designed force. Alpöge and Buckmaster's needs no force, but its Lean proof is conditional on a numerical certificate that has not been released.</p>
+<p class="note">Based on the README and Comparator statements of openai/NavierStokesAndEuler, OpenAI's paper as summarized from its own text (I could not download the PDF here), Sections 1–2 of Alpöge and Buckmaster's 79-page paper, the NOTICE file of their Lean package, and Bastounis, Circelli and Hansen's arXiv 2610.08144. The lab plots the scaling laws from their definitions.</p>
+
+<h2>The problem</h2>
+<p>The incompressible Navier–Stokes equations for a velocity \(u(t,x)\) and pressure \(p\) in \(\mathbb R^3\) are $$\partial_t u + (u\cdot\nabla)u \;=\; \nu\,\Delta u - \nabla p + f, \qquad \operatorname{div} u = 0.$$ Clay's problem, in Fefferman's statement, offers four alternatives: (A) and (B) say smooth data with no force always give smooth solutions for all time, on \(\mathbb R^3\) with finite energy and on the torus \(\mathbb T^3\); (C) and (D) say there exist smooth data and smooth, rapidly decaying force \(f\) for which no smooth bounded-energy solution exists. Proving any one wins. All the 2026 claims target (C) and (D).</p>
+
+<h2>Scaling, and why self-similar blowup is the first thing to try</h2>
+<p>If \(u\) solves the unforced equation, so does \(u_\lambda(t,x) = \lambda u(\lambda^2 t, \lambda x)\). A solution that is its own rescaling, concentrating at time \(T\), has the form $$u(t,x) \;=\; (T-t)^{-1/2}\,U\!\Big(\frac{x}{\sqrt{T-t}}\Big),$$ so it is a fixed shape \(U\) shrinking to a point while its speed grows. Leray suggested this in 1934. In three dimensions the energy \(\int|u|^2\) of such a solution scales like \((T-t)^{1/2}\) and goes to zero, while \(\|\nabla u\|_{L^2}\) grows like \((T-t)^{-1/4}\) and \(\sup|u|\) like \((T-t)^{-1/2}\).</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>a self-similar profile shrinking toward the blowup time</small></div>
+  <div class="ctl">
+    <label>Time t (blowup at T = 1) <input type="range" id="tt" min="0" max="0.99" step="0.01" value="0.5"><output id="ttv"></output></label>
+    <button type="button" class="play" id="playT">▶ Play</button>
+  </div>
+  <div class="lg"><span><i style="background:var(--s1)"></i>speed |u| along a ray from the center, at time t</span><span><i style="background:var(--s2)"></i>the same profile at t = 0</span></div>
+  <div class="tw"><div class="plot" id="p1"><svg role="img" aria-label="A self-similar velocity profile, narrowing and growing as time approaches the blowup time"></svg><div class="tip" hidden></div></div></div>
+  <div class="readout" id="r1"></div>
+  <figcaption>The profile here is an illustrative bump, \(|U(y)| = |y|e^{-|y|^2}\), not the one in any paper. The readout gives the three norms relative to their values at \(t = 0\), from the scaling laws: energy falls, the gradient norm and the peak speed blow up.</figcaption>
+</figure>
+
+<p>Exact self-similar blowup is impossible for Navier–Stokes under natural decay conditions (Nečas, Růžička and Šverák, 1996; Tsai, 1998). Hence the forced and the discretely self-similar routes below.</p>
+
+<h2>OpenAI: blowup with a designed force (September 8)</h2>
+<p>For every viscosity \(\nu \gt 0\), the claim is a smooth force with compact support in space and time such that the flow starting from rest keeps bounded energy and \(\sup|u| \to \infty\) as \(t \uparrow 1\). The leading flow is an axisymmetric vortex in variables built from \(\tau = 1 - t\): core radius about \(\tau^{1/2}\) and axial length about \(\tau^{1/2 - h}\) with \(0 \lt h \lt 1/100\), so the vortex stretches as it spirals inward and the singularity is of Type II (faster than self-similar). The force is defined as the residual the constructed flow leaves, after oscillatory "pulses" whose averaged quadratic fluxes cancel the singular part of the stress. Repeated corrections make the residual vanish to every order at the singular point, so the force stays smooth. A uniqueness lemma shows any smooth bounded-energy solution with this force is this one, which blows up.</p>
+<ul>
+  <li><strong>Lean:</strong> 609 modules, about 383,000 lines, proving <code>navier_stokes_breakdown_R3</code> and <code>navier_stokes_breakdown_periodic</code> exactly as stated in Google DeepMind's formal-conjectures project, with the standard three axioms.</li>
+  <li><strong>Disputes:</strong> Bastounis, Circelli and Hansen showed that some Lean lemmas differ from the paper's (one more derivative of the force, an extra constant), so the Lean does not certify the written proof line by line; they do not claim the theorem is false. Lei and Ren have posted a simplified human proof (arXiv 2611.41379). There is a public dispute over credit with Buckmaster and Alpöge.</li>
+</ul>
+
+<h2>Alpöge and Buckmaster: blowup with no force (November 20)</h2>
+<p>A solution is <em>discretely</em> self-similar if it repeats its own shape after one fixed rescaling, possibly rotated. In self-similar variables \(s = \log\frac{T}{T-t}\), \(y = x/\sqrt{T-t}\), that is a profile \(W(s,y)\) solving $$\partial_s W + \tfrac12 W + \tfrac12 (y\cdot\nabla)W - \Delta W + (W\cdot\nabla)W + \nabla q = 0, \qquad W(s+S, y) = R\,W(s, R^{-1}y),$$ with \(|W| \le C(1+|y|)^{-1}\). The paper has two halves.</p>
+<ol>
+  <li><strong>Theorem 1.1:</strong> any such nonzero profile is stable in \(\dot H^1\) up to finitely many directions, so it produces blowup from smooth compactly supported data on \(\mathbb R^3\), and on \(\mathbb T^3\), at the rate \((T-t)^{-1/4}\) in \(\dot H^1\).</li>
+  <li><strong>Theorem 7.1:</strong> a profile exists near any approximate one that satisfies explicit inequalities, called a certificate.</li>
+</ol>
+<p>The Lean package (2,257 modules, about 601,000 lines) proves both implications and contains no numerical data. The certificate itself is given in the paper only by its hash, and the interval-arithmetic computation (Arb, 128 bits) that checks it against the inequalities is not public either. Until both appear, the unforced claim is a reduction to a computation nobody outside can run. Separately, in September the same authors gave complete Lean proofs of blowup with smooth force for Euler, Boussinesq and porous-medium flow.</p>
+
+<div class="try">
+  <h3>Things to try</h3>
+  <ul>
+    <li>Press Play. The bump narrows and rises; at \(t = 0.99\) the peak speed is 10 times its starting value and the energy a tenth.</li>
+    <li>Read off the gradient norm at \(t = 0.99\): only about 3.2 times its start. Blowup at the rate \((T-t)^{-1/4}\) is slow, which is why a computer-assisted certificate has to be very precise.</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Check that \(u_\lambda(t,x) = \lambda u(\lambda^2 t, \lambda x)\) solves the unforced equation with \(\nu = 1\) when \(u\) does.<details><summary>Solution</summary><p>\(\partial_t u_\lambda = \lambda^3(\partial_t u)\), \((u_\lambda\cdot\nabla)u_\lambda = \lambda^3 (u\cdot\nabla)u\), \(\Delta u_\lambda = \lambda^3\Delta u\), all evaluated at \((\lambda^2 t, \lambda x)\). With \(p_\lambda = \lambda^2 p(\lambda^2 t, \lambda x)\), \(\nabla p_\lambda = \lambda^3 \nabla p\). Every term picks up \(\lambda^3\).</p></details></li>
+    <li>For \(u = (T-t)^{-1/2}U(x/\sqrt{T-t})\) in \(\mathbb R^3\), show \(\int|u|^2\,dx = (T-t)^{1/2}\int|U|^2\,dy\).<details><summary>Solution</summary><p>Substitute \(x = \sqrt{T-t}\,y\), so \(dx = (T-t)^{3/2}dy\). Then \(\int |u|^2 dx = (T-t)^{-1}(T-t)^{3/2}\int|U|^2dy\).</p></details></li>
+    <li>Why does Clay's statement (C) allow a force at all, if the physical question is about unforced flow?<details><summary>Solution</summary><p>Fefferman's statement takes the force to be zero in (A) and (B) but allows a smooth, rapidly decaying force in (C) and (D). So a forced counterexample answers the problem as posed, while it leaves (A) and (B) themselves open: whether unforced flows can blow up is a different question, and it is the one the unforced claim addresses.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-mil-navier-stokes">
+  <li data-a="2"><p>What exactly does the Lean package for the unforced claim prove?</p>
+    <ul><li>That a certificate exists</li><li>That a certificate meeting the inequalities gives a profile, and a profile gives blowup</li><li>Nothing about Navier–Stokes</li></ul>
+    <p class="why">The certificate is the missing input. Its existence is a claim about a specific file and a numerical check outside Lean.</p></li>
+  <li data-a="1"><p>Why do the 2026 constructions avoid exactly self-similar profiles?</p>
+    <ul><li>Nečas–Růžička–Šverák and Tsai proved none exist under natural decay conditions</li><li>They are too easy</li><li>Lean cannot express them</li></ul>
+    <p class="why">So one tries discretely self-similar profiles (repeating after one rescaling), or abandons self-similarity with a designed force.</p></li>
+  <li data-a="3"><p>Bastounis, Circelli and Hansen found differences between OpenAI's Lean lemmas and the paper's. What does that imply?</p>
+    <ul><li>The theorem is false</li><li>The Lean proof does not compile</li><li>The Lean proof does not certify the paper's argument line by line, though it may still prove its own statement</li></ul>
+    <p class="why">The kernel checks the Lean proof of the Lean statement. Whether the paper is right is a separate question that people still have to read.</p></li>
+</ol>
+
+<script>
+(function () {
+  var L = Lab;
+  function speed(r) { return r * Math.exp(-r * r); }
+  L.play('playT', 'tt', { from: 0, to: 0.99, ms: 4000 });
+  L.bind({ tt: function (v) { return L.num(v, 2); } }, function (v) {
+    var tau = 1 - v.tt, sc = Math.sqrt(tau),
+      now = L.sample(0, 3, 300, false, function (r) { return speed(r / sc) / sc; }),
+      start = L.sample(0, 3, 300, false, speed);
+    L.plot('p1', { x: [0, 3], y: [0, 4.5], xt: [0, 1, 2, 3], yt: [0, 1, 2, 3, 4], xl: 'distance from the center', xn: 'r', dp: 3,
+      series: [{ n: 'at t', c: 'var(--s1)', pts: now }, { n: 'at t = 0', c: 'var(--s2)', dash: 1, pts: start }] });
+    L.put('r1', ['energy × <b>' + L.num(Math.pow(tau, 0.5), 2) + '</b>', 'gradient norm × <b>' + L.num(Math.pow(tau, -0.25), 2) + '</b>',
+      'peak speed × <b>' + L.num(Math.pow(tau, -0.5), 2) + '</b>']);
+  });
+})();
+</script>

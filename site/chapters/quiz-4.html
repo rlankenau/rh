@@ -1,0 +1,24 @@
+<h1>Quiz: Part V</h1>
+<p class="lede">Six questions that combine the chapters of Part V.</p>
+<p class="note">Choose an answer to see whether it is right and why. Your best score is kept in this browser only.</p>
+
+<ol class="quiz" data-quiz="part-4">
+  <li data-a="2"><p>Which 2026 claim has a passing Lean proof of exactly the statement experts wrote before any proof existed?</p>
+    <ul><li>OpenAI's BSD</li><li>Alpöge's RH, stated as Mathlib's <code>RiemannHypothesis</code> (OpenAI's ERH work also proves this same statement)</li><li>Alpöge and Buckmaster's unforced Navier–Stokes</li></ul>
+    <p class="why">Both RH developments prove Mathlib's RH. BSD's statement and the Navier–Stokes conditions are defined in challenge files written for the purpose.</p></li>
+  <li data-a="1"><p>What do Stepanov's method for curves and OpenAI's RH argument have in common?</p>
+    <ul><li>Both force an auxiliary object to vanish to high order at every point being counted, then compare that with a bound on its size</li><li>Both use a trace formula</li><li>Both are computer searches for zeros</li></ul>
+    <p class="why">For curves the object is a function and the size is the degree of its poles; for primes it is an integer and the size is its logarithm.</p></li>
+  <li data-a="3"><p>Sharing one bit among three points costs half the perimeter of their triangle. Where does that number enter the RH proof?</p>
+    <ul><li>It is the real part of the zeros</li><li>It counts primes directly</li><li>It gives the upper bound that keeps multiplicity from being free, stable under the errors that appear at different places of a number field</li></ul>
+    <p class="why">The Stepanov-style count needs an upper bound on the size of the auxiliary object. Arithmetic tensor geometry supplies one that survives approximation.</p></li>
+  <li data-a="2"><p>In the BSD lab, why does the curve of conductor 5077 climb faster than the one of conductor 37?</p>
+    <ul><li>Its conductor is larger</li><li>It has rank 3, so the products of \(N_p/p\) grow like \((\log x)^3\) rather than \((\log x)^1\)</li><li>It has more bad primes</li></ul>
+    <p class="why">This is the original Birch and Swinnerton-Dyer heuristic: more rational points, more points mod p on average.</p></li>
+  <li data-a="1"><p>OpenAI's forced Navier–Stokes blowup and Alpöge–Buckmaster's unforced one both target Clay's (C). What does only the unforced one also settle, if its certificate checks out?</p>
+    <ul><li>That (A) and (B), the statements with no force, are false</li><li>Nothing more</li><li>The Riemann Hypothesis</li></ul>
+    <p class="why">(A) and (B) are about flows with no force. A forced counterexample says nothing about them.</p></li>
+  <li data-a="3"><p>A proof passes every kernel and Comparator check. Which question is still open?</p>
+    <ul><li>Whether any step uses <code>sorry</code></li><li>Whether it uses extra axioms</li><li>Whether the formal statement says what the paper and the Clay problem say</li></ul>
+    <p class="why">The checks cover the first two. Statement fidelity is read by people, as in chapter @@ch:mil-lean@@.</p></li>
+</ol>

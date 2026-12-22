@@ -65,6 +65,15 @@ PARTS = [
         (None, "The squeeze"),
         ("quiz-3", "Quiz: Part IV"),
     ]),
+    ("Part V · The 2026 Millennium claims", "A broad pass over every AI-assisted claim this year on RH, Birch and Swinnerton-Dyer and Navier–Stokes: the idea of each, and what its Lean code actually proves.", [
+        ("mil-map", "Map: three problems, seven claims"),
+        ("mil-rh", "Three routes to RH"),
+        ("mil-tensor", "The cost of sharing an index"),
+        ("mil-bsd", "Rank from point counts"),
+        ("mil-navier-stokes", "Blowup for Navier–Stokes"),
+        ("mil-lean", "What the Lean statements say"),
+        ("quiz-4", "Quiz: Part V"),
+    ]),
 ]
 
 
@@ -191,7 +200,7 @@ def toc(up, current, inpage=()):
         parts.append(f"<div><h2>{html.escape(title)}</h2><ol>{''.join(items)}</ol></div>")
     cur_g = ' aria-current="page"' if current == "glossary" else ""
     cur_s = ' aria-current="page"' if current == "symbols" else ""
-    return (f'<nav class="toc" aria-label="Contents"><a class="brand" href="{up or "./"}">Two Riemann Proofs</a>'
+    return (f'<nav class="toc" aria-label="Contents"><a class="brand" href="{up or "./"}">Reading the 2026 Proofs</a>'
             f'<details open><summary>Contents</summary>{"".join(parts)}'
             f'<p class="rvkey"><span class="rvdot"></span> needs review</p>'
             f'<div class="extra"><a href="{up}glossary/"{cur_g}>Glossary</a>'
@@ -311,7 +320,7 @@ def landing(glossary):
         books.append(f'<section class="book"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p>'
                      f'<ol>{"".join(rows)}</ol></section>')
     body = link_terms(hold_math((ROOT / "site" / "index.html").read_text()), glossary).replace("{books}", "\n".join(books))
-    return HEAD.format(title="Two Riemann Proofs", fonts=FONTS, up="", toc=toc("", None)) + body + TAIL.format(up="")
+    return HEAD.format(title="Reading the 2026 Proofs", fonts=FONTS, up="", toc=toc("", None)) + body + TAIL.format(up="")
 
 
 def main():
