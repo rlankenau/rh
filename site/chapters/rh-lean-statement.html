@@ -1,0 +1,179 @@
+<h1>What Lean's RH statement says</h1>
+<p class="lede">A Lean proof proves exactly the sentence it was given, and nothing else. So before asking whether Alpöge's proof is right, read the sentence it proves. It is one line long, and two of its conditions look unnecessary. One of them keeps the statement from being false; the other is there only because of a choice Lean forces on every function.</p>
+<p class="note">Based on <code>src/Statements.lean</code>, <code>src/Main.lean</code> and <code>Challenge.lean</code> from the community edition of Alpöge's proof (Deicyde/riemann-hypothesis, December 21, 2026), and on Mathlib at the commit that edition builds against (3b556f8), where I read the definitions of <code>riemannZeta</code> and <code>RiemannHypothesis</code> and the lemmas <code>riemannZeta_one</code>, <code>riemannZeta_one_ne_zero</code> and <code>riemannZeta_neg_two_mul_nat_add_one</code>. Nothing here was built or run in Lean.</p>
+
+<h2>The sentence</h2>
+<p>Here is the statement about \(\zeta\) from Alpöge's statement file, word for word:</p>
+<pre>def RiemannZetaZerosOnLine : Prop :=
+  ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2</pre>
+<p>The file opens with three housekeeping lines (<code>module</code>, <code>public import Mathlib</code>, <code>@[expose] public section</code>). They load Mathlib and make the definitions visible to other files, and say nothing mathematical.</p>
+<p>The symbols, one at a time:</p>
+<ul>
+  <li><code>∀ s : ℂ,</code> means "for every complex number \(s\)". The rest of the line is a claim about that \(s\), and the whole statement claims it for all of them at once.</li>
+  <li><code>A → B</code> means "if A, then B". This kind of sentence is called an implication. A chain <code>A → B → C → D</code> groups to the right, as <code>A → (B → (C → D))</code>, and reads "if A, then if B, then if C, then D". That is the same as "if A and B and C, then D". Each statement before the last arrow is a hypothesis; the last one is the conclusion.</li>
+  <li><code>riemannZeta s = 0</code> is the first hypothesis: \(s\) is a zero of \(\zeta\). <code>riemannZeta</code> is Mathlib's zeta function, defined for every complex number.</li>
+  <li><code>¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)</code> reads "there is no natural number \(n\) with \(s = -2(n+1)\)". Here <code>¬</code> is "not", <code>∃</code> is "there exists" and <code>ℕ</code> is \(\{0, 1, 2, \dots\}\). As \(n\) runs over \(0, 1, 2, \dots\), the number \(-2(n+1)\) runs over \(-2, -4, -6, \dots\), the trivial zeros. The <code>(n : ℂ)</code> turns the natural number into a complex one so it can be compared with \(s\).</li>
+  <li><code>s ≠ 1</code>: \(s\) is not 1.</li>
+  <li><code>s.re = 1 / 2</code> is the conclusion: the real part of \(s\) is \(\tfrac12\).</li>
+</ul>
+<p>In English: <em>for every complex number \(s\), if \(\zeta(s) = 0\), and \(s\) is not one of \(-2, -4, -6, \dots\), and \(s \ne 1\), then \(\operatorname{Re} s = \tfrac12\).</em> That is the Riemann Hypothesis of chapter @@ch:zeta-zeros@@, with two extra conditions.</p>
+<p>This is not a sentence Alpöge wrote for the occasion. <code>Main.lean</code> proves it in one word, by citing the proof of Mathlib's own <code>RiemannHypothesis</code>:</p>
+<pre>theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := riemannHypothesis</pre>
+<p>Lean accepts that only because the two sentences are the same once their names are unfolded. Mathlib's version, written long before any proof existed, is the one chapter @@ch:mil-lean@@ quotes.</p>
+
+<h2>Naming a claim, and proving it</h2>
+<p>The line starts with <code>def RiemannZetaZerosOnLine : Prop :=</code>. In Lean, <code>Prop</code> is the type of statements: things that can be true or false. A <code>def</code> of type <code>Prop</code> only gives a sentence a name. It claims nothing. You could just as easily write <code>def Silly : Prop := 1 = 2</code>, and Lean would accept the definition, because naming a false sentence is not a mistake.</p>
+<p>A claim is made with <code>theorem</code>:</p>
+<pre>theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := (a proof)</pre>
+<p>The part after the colon is what is claimed. The part after <code>:=</code> is the proof, a long chain of steps that Lean has to accept. In <code>Challenge.lean</code>, the file given to the checking tool Comparator, the proof is just <code>sorry</code>, which marks the theorem to be proved. In <code>Main.lean</code> it is the real proof, about 477,000 lines of its own on top of Mathlib.</p>
+<p>"Proved in Lean" then means three things together:</p>
+<ol>
+  <li>Lean's kernel check accepted the proof as a proof of exactly this sentence.</li>
+  <li>The proof uses no axioms beyond Lean's standard three (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). A <code>sorry</code> anywhere in the chain would show up here as an extra axiom.</li>
+  <li>Lean's checker itself is trustworthy. Several independent checkers, written by different people in different languages, accepted this proof, so a checker bug is the least of the three worries.</li>
+</ol>
+<p>None of that says the sentence means what we want. Whether it does is called statement fidelity, and it is the part a human still has to check by reading. That is what the rest of this chapter does.</p>
+
+<h2>The trivial zeros line</h2>
+<p>\(\zeta(-2) = 0\). Mathlib proves it, for every trivial zero at once, as <code>riemannZeta_neg_two_mul_nat_add_one</code>: \(\zeta(-2(n+1)) = 0\) for every natural number \(n\). Now delete the second hypothesis and try \(s = -2\):</p>
+<ul>
+  <li>\(\zeta(-2) = 0\): true.</li>
+  <li>\(-2 \ne 1\): true.</li>
+  <li>\(\operatorname{Re}(-2) = \tfrac12\): false, since the real part is \(-2\).</li>
+</ul>
+<p>Both hypotheses hold and the conclusion fails, so the implication is false at \(s = -2\). A "for every \(s\)" statement with even one such \(s\) is false. Without this line the statement would be false, and no proof could exist. The line is how a careful author writes "the nontrivial zeros" without having to define the word.</p>
+
+<h2>The s ≠ 1 line and junk values</h2>
+<p>In ordinary mathematics \(\zeta(1)\) is undefined: \(\zeta\) has a pole there, and the series \(1 + \tfrac12 + \tfrac13 + \dots\) diverges. Lean cannot leave it undefined. Every Lean function is total: it returns a value at every input of its type, and <code>riemannZeta</code> takes every complex number. So the people who built it had to pick a value at 1, and whatever they picked has no mathematical meaning. A value like this is called a junk value.</p>
+<p>Mathlib defines <code>riemannZeta</code> as <code>hurwitzZetaEven 0</code>, which in turn is built from the completed zeta function divided by a Gamma factor. At \(s = 1\) that recipe produces a definite number, and Mathlib proves which one, in <code>Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean</code>:</p>
+<pre>/-- Formula for `ζ 1`. Note that mathematically `ζ 1` is undefined, but our construction ascribes
+this particular value to it. -/
+lemma riemannZeta_one : riemannZeta 1 = (γ - log (4 * π)) / 2</pre>
+<p>Here \(\gamma \approx 0.5772\) is Euler's constant, so $$\zeta(1) \;=\; \frac{\gamma - \log 4\pi}{2} \;\approx\; -0.977 \quad\text{(in Mathlib, by convention)}.$$ The next lemma in the same file is <code>riemannZeta_one_ne_zero</code>, whose comment reads "With Mathlib's particular conventions, we have <code>ζ 1 ≠ 0</code>."</p>
+<p>So with Mathlib as it is, check \(s = 1\) against the full statement. The first hypothesis, \(\zeta(1) = 0\), is false. An implication with a false hypothesis is true no matter what the conclusion says, so the statement holds at \(s = 1\) automatically. The line <code>s ≠ 1</code> does no work today.</p>
+<p>It is there for the day the convention is different. Suppose Mathlib had picked 0 as the junk value, and the author had left the line out. At \(s = 1\):</p>
+<ul>
+  <li>\(\zeta(1) = 0\): true, by the junk value.</li>
+  <li>\(1\) is not a trivial zero: true.</li>
+  <li>\(\operatorname{Re} 1 = \tfrac12\): false.</li>
+</ul>
+<p>Hypotheses true, conclusion false: a counterexample, and the statement would be false. Nobody could prove it, and anyone could prove its negation from one line of Mathlib, a "disproof of RH" that says nothing about primes. The guard <code>s ≠ 1</code> makes the statement mean the same thing whatever value sits at 1, now or after any future change to Mathlib.</p>
+
+<figure class="lab">
+  <div class="title">Lab @@n@@.1 <small>test the statement at one point</small></div>
+  <div class="ctl">
+    <label>Point s <select id="pt">
+      <option value="z1">½ + 14.1347i (first nontrivial zero)</option>
+      <option value="m2">−2 (trivial zero)</option>
+      <option value="m4">−4 (trivial zero)</option>
+      <option value="one" selected>1 (the pole)</option>
+      <option value="two">2</option>
+      <option value="zero">0</option>
+      <option value="off">0.7 + 20i (an imagined zero off the line)</option>
+    </select></label>
+    <label>Value Lean gives ζ(1) <select id="junk">
+      <option value="m">Mathlib's, (γ − log 4π)/2 ≈ −0.977</option>
+      <option value="z">0 (a different convention)</option>
+    </select></label>
+  </div>
+  <div class="ctl">
+    <label><input type="checkbox" id="g1" checked> keep the trivial zeros line</label>
+    <label><input type="checkbox" id="g2" checked> keep the s ≠ 1 line</label>
+  </div>
+  <div class="tw"><table class="tbl" id="tt"></table></div>
+  <div class="readout" id="r1"></div>
+  <figcaption>Each row is one condition of the statement, evaluated at the chosen point. The verdict is the value of the whole implication there. The imagined zero is not a real zero of \(\zeta\); it shows what a counterexample to RH itself would look like.</figcaption>
+</figure>
+
+<div class="try">
+  <h3>Things to try</h3>
+  <ul>
+    <li>At \(s = 1\), switch the junk value to 0 and then untick the \(s \ne 1\) line. The verdict turns into a counterexample. Tick the line again and it goes back to "holds".</li>
+    <li>At \(s = -2\), untick the trivial zeros line. This counterexample does not depend on any convention: \(\zeta(-2) = 0\) is real mathematics.</li>
+    <li>At \(s = 2\) and \(s = 0\), every setting gives "holds, vacuously": neither point is a zero, since \(\zeta(2) = \pi^2/6\) and \(\zeta(0) = -\tfrac12\). Most points of the plane are like this.</li>
+    <li>The imagined zero at \(0.7 + 20i\) fails with every setting. That is the only kind of counterexample the guards are meant to leave possible, and RH says there are none.</li>
+  </ul>
+</div>
+
+<h2>Vacuous truth and counterexamples</h2>
+<p>Everything above comes down to how an implication is evaluated:</p>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>Hypothesis A</th><th>Conclusion B</th><th>A → B</th></tr></thead>
+  <tbody>
+    <tr><td>true</td><td>true</td><td>true</td></tr>
+    <tr><td>true</td><td>false</td><td><strong>false</strong></td></tr>
+    <tr><td>false</td><td>true</td><td>true</td></tr>
+    <tr><td>false</td><td>false</td><td>true</td></tr>
+  </tbody>
+</table></div>
+<p>The last two rows are vacuous truth: when the hypothesis is false, the implication is true and the conclusion is never consulted. "If \(\zeta(2) = 0\), then the moon is cheese" is true. The second row is the only way to be false, and a "for every" statement is false exactly when some single input lands in that row.</p>
+<p>A junk value can push a statement into either case. If it makes a hypothesis false, the statement is true at that point for a silly reason. Here that is harmless, but a statement whose hypotheses are false everywhere says nothing at all; chapter @@ch:mil-lean@@ shows how the extended RH file has to argue its way around that. If a junk value makes the hypotheses true while the conclusion fails, the statement is false for a silly reason. A guard such as <code>s ≠ 1</code> fences the junk value off so neither can happen.</p>
+<div class="box">
+  <h3>How to read any Lean statement</h3>
+  <p>Translate it into one English sentence. For each hypothesis, ask what goes wrong if you delete it: does some honest input become a counterexample, or does nothing change? Then find every place where the mathematics says "undefined" and Lean must have a value, and check that a guard keeps that value out of the statement.</p>
+</div>
+
+<h2>Looking ahead</h2>
+<p>The same file states four more things. Here is one of them:</p>
+<pre>def DirichletLZerosOnLine : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+    0 &lt; s.re → s.re &lt; 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2</pre>
+<p>It has the same shape, with two differences you can already read. The guards are now <code>0 &lt; s.re → s.re &lt; 1</code>: instead of listing the trivial zeros and the pole, it only asks about points in the critical strip, which leaves both out at once. And it is claimed for every modulus \(N\) and every Dirichlet character \(\chi\), with an L-function for each. What those are, and why the same Euler product trick builds them, is the subject of a later chapter. The next one asks a different question: if a zero did sit off the line, how would anyone notice in the primes?</p>
+
+<div class="ex">
+  <h3>Exercises</h3>
+  <ol>
+    <li>Suppose the trivial zeros line were written <code>¬∃ n : ℕ, s = -2 * (n : ℂ)</code>, with \(n\) instead of \(n + 1\). Would the statement change in meaning?<details><summary>Solution</summary><p>Now \(n = 0\) gives \(s = 0\) too, so the line also excludes \(s = 0\). But \(\zeta(0) = -\tfrac12 \ne 0\), so at \(s = 0\) the first hypothesis is already false and the statement holds there vacuously either way. The meaning is the same. The version with \(n + 1\) is better only because it lists exactly the trivial zeros, so a reader does not have to stop and check.</p></details></li>
+    <li>Write RH in the "critical strip" form used by the Dirichlet statements: <code>∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → riemannZeta s = 0 → s.re = 1 / 2</code>. Does it need an <code>s ≠ 1</code> guard? Is it the same claim as <code>RiemannZetaZerosOnLine</code>?<details><summary>Solution</summary><p>No guard is needed: \(\operatorname{Re} 1 = 1\), so \(s = 1\) fails <code>s.re &lt; 1</code> and the junk value is never consulted. The two statements are equivalent, but proving that takes real mathematics, not just logic: you need to know that \(\zeta\) has no zeros with \(\operatorname{Re} s \ge 1\) (a theorem of Hadamard and de la Vallée Poussin) and that its only zeros with \(\operatorname{Re} s \le 0\) are the trivial ones. A statement file wants as little of that as possible standing between you and the meaning, which is one reason to keep Mathlib's form for \(\zeta\).</p></details></li>
+    <li>Lean also gives division a junk value: for real numbers, \(x / 0 = 0\). Write a short statement about \(x \cdot (1/x)\) that is false only because of this, and fix it with a guard.<details><summary>Solution</summary><p><code>∀ x : ℝ, x * (1 / x) = 1</code> is false, because at \(x = 0\) Lean computes \(0 \cdot 0 = 0\). With a guard, <code>∀ x : ℝ, x ≠ 0 → x * (1 / x) = 1</code>, it is true and provable, and \(x = 0\) is now a vacuous case.</p></details></li>
+  </ol>
+</div>
+
+<h2>Check your understanding</h2>
+<ol class="quiz" data-quiz="ch-rh-lean-statement">
+  <li data-a="2"><p>With Mathlib as it is, what happens to <code>RiemannZetaZerosOnLine</code> at \(s = 1\)?</p>
+    <ul><li>It fails, so the line <code>s ≠ 1</code> is needed to save it</li><li>It holds vacuously, because Mathlib's \(\zeta(1) \approx -0.977\) is not 0, so the first hypothesis is false</li><li>Lean cannot evaluate \(\zeta(1)\), so the statement is undefined there</li></ul>
+    <p class="why">Lean has a value for \(\zeta(1)\), and the lemma <code>riemannZeta_one_ne_zero</code> says it is not 0. The guard only matters under a convention where the junk value is 0.</p></li>
+  <li data-a="1"><p>What would happen if the trivial zeros line were deleted?</p>
+    <ul><li>The statement would be false: \(s = -2\) is a zero, is not 1, and has real part \(-2\)</li><li>Nothing, because trivial zeros are junk values</li><li>The statement would become vacuously true</li></ul>
+    <p class="why">\(\zeta(-2) = 0\) is real mathematics, not a convention. Without the line, every trivial zero is a counterexample.</p></li>
+  <li data-a="3"><p>Lean's kernel accepted a proof of this statement, using only the standard axioms. What is left for a person to check?</p>
+    <ul><li>Every step of the 477,000 lines</li><li>Nothing at all</li><li>That the sentence, and the definitions it uses such as <code>riemannZeta</code>, really say what the Riemann Hypothesis says</li></ul>
+    <p class="why">The kernel checks that the proof proves the sentence. Whether the sentence is the right one is statement fidelity, and only reading it can settle that.</p></li>
+</ol>
+
+<script>
+(function () {
+  // Each point: label, the value of zeta there as text, whether zeta(s) = 0 (null at s = 1: depends on the junk value),
+  // whether s is a trivial zero, whether s = 1, and its real part.
+  var P = {
+    z1: { s: '½ + 14.1347i', z: '= 0 (a zero)', zero: true, triv: false, one: false, re: 0.5 },
+    m2: { s: '−2', z: '= 0 (trivial zero)', zero: true, triv: true, one: false, re: -2 },
+    m4: { s: '−4', z: '= 0 (trivial zero)', zero: true, triv: true, one: false, re: -4 },
+    one: { s: '1', z: null, zero: null, triv: false, one: true, re: 1 },
+    two: { s: '2', z: '= π²/6 ≈ 1.645', zero: false, triv: false, one: false, re: 2 },
+    zero: { s: '0', z: '= −½', zero: false, triv: false, one: false, re: 0 },
+    off: { s: '0.7 + 20i', z: '= 0 (imagined for the experiment)', zero: true, triv: false, one: false, re: 0.7 }
+  };
+  var ids = ['pt', 'junk', 'g1', 'g2'];
+  function tf(b) { return b ? 'true' : '<strong>false</strong>'; }
+  function draw() {
+    var p = P[document.getElementById('pt').value], junk0 = document.getElementById('junk').value === 'z',
+      g1 = document.getElementById('g1').checked, g2 = document.getElementById('g2').checked;
+    var zero = p.zero === null ? junk0 : p.zero, zval = p.z === null ? (junk0 ? '= 0 (junk value)' : '≈ −0.977 (junk value)') : p.z;
+    var rows = [['riemannZeta s = 0', 'ζ(s) ' + zval, zero]];
+    if (g1) rows.push(['¬∃ n, s = −2(n+1)', p.triv ? 's is a trivial zero' : 's is not a trivial zero', !p.triv]);
+    if (g2) rows.push(['s ≠ 1', p.one ? 's is 1' : 's is not 1', !p.one]);
+    var hyp = rows.every(function (r) { return r[2]; }), concl = p.re === 0.5;
+    var html = '<thead><tr><th>Condition</th><th>At s = ' + p.s + '</th><th>Value</th></tr></thead><tbody>';
+    rows.forEach(function (r) { html += '<tr><td><code>' + r[0] + '</code></td><td>' + r[1] + '</td><td>' + tf(r[2]) + '</td></tr>'; });
+    html += '<tr><td><code>s.re = 1 / 2</code> (conclusion)</td><td>Re s = ' + Lab.num(p.re, p.re % 1 ? 1 : 0) + '</td><td>' + tf(concl) + '</td></tr></tbody>';
+    document.getElementById('tt').innerHTML = html;
+    var verdict = !hyp ? 'holds, vacuously: a hypothesis is false' : concl ? 'holds: every hypothesis is true and so is the conclusion'
+      : '<span style="color:var(--warn)">fails: a counterexample, so the whole statement is false</span>';
+    Lab.put('r1', ['<b>Statement at this point:</b> ' + verdict]);
+  }
+  ids.forEach(function (k) { var el = document.getElementById(k); el.addEventListener('change', draw); el.addEventListener('input', draw); });
+  draw();
+})();
+</script>

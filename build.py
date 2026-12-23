@@ -74,6 +74,14 @@ PARTS = [
         ("mil-lean", "What the Lean statements say"),
         ("quiz-4", "Quiz: Part V"),
     ]),
+    ("Part VI · Toward RH, one idea at a time", "The ideas that “Three routes to RH” rushes through, one per chapter, each defined before it is used. Start here if Part V went too fast.", [
+        ("rh-lean-statement", "What Lean's RH statement says"),
+        (None, "Zeros off the line show up in prime counts"),
+        (None, "Dirichlet L-functions"),
+        (None, "Quadratic fields: split, inert and ramified primes"),
+        (None, "Zero-density: counting zeros instead of ruling them out"),
+        (None, "Theta lifts"),
+    ]),
 ]
 
 
