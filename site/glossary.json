@@ -861,5 +861,43 @@
   ],
   "def": "A Lean tool that checks a proof against a separate statement file and reports every axiom the proof depends on.",
   "wiki": "Lean_(proof_assistant)"
+ },
+ {
+  "term": "implication (→)",
+  "match": [
+   "implication"
+  ],
+  "def": "A statement of the form “if A, then B”, written A → B in Lean. It is false only when A is true and B is false; in every other case it is true."
+ },
+ {
+  "term": "vacuous truth",
+  "match": [
+   "vacuous truth",
+   "vacuously"
+  ],
+  "def": "An implication whose hypothesis is false is true automatically, whatever the conclusion says. “If 2 + 2 = 5, then pigs fly” is vacuously true.",
+  "wiki": "Vacuous_truth"
+ },
+ {
+  "term": "junk value",
+  "match": [
+   "junk values",
+   "junk value"
+  ],
+  "def": "The value Lean gives a function at an input where the mathematics says “undefined”, because every Lean function must return something everywhere. In Mathlib x / 0 = 0, and ζ(1) = (γ − log 4π)/2 ≈ −0.977. A junk value means nothing, so a careful statement keeps it out with a guard such as s ≠ 1."
+ },
+ {
+  "term": "statement fidelity",
+  "match": [
+   "statement fidelity"
+  ],
+  "def": "Whether a formal statement says what the mathematics it stands for says. A kernel check can confirm that a proof proves the statement, but only a person reading the statement can confirm its fidelity."
+ },
+ {
+  "term": "Prop (Lean)",
+  "match": [
+   "Prop"
+  ],
+  "def": "Lean's type of statements: things that can be true or false. Defining a name of type Prop only names a sentence; claiming it needs a theorem with a proof."
  }
 ]
